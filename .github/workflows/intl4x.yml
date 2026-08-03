@@ -42,6 +42,24 @@ jobs:
 
       - run: dart test
 
+      - name: Verify ICU4X binary artifact attestations
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          found=0
+          while IFS= read -r -d '' lib; do
+            found=1
+            echo "Verifying attestation for $lib"
+            gh attestation verify "$lib" --repo unicode-org/icu4x
+          done < <(find .dart_tool -type f \( -name '*icu4x*.so' -o -name '*icu4x*.dylib' -o -name '*icu4x*.dll' \) -print0)
+          if [ "$found" -eq 0 ]; then
+            echo "Error: No ICU4X native binaries found under .dart_tool"
+            exit 1
+          fi
+        continue-on-error: true
+
       - run: dart test -p chrome
 
       # The CI machines run in UTC, which has no DST transitions. Run the
