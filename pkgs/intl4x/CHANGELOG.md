@@ -18,6 +18,7 @@
   `numeric` is `null`.
 - Fix `NumberFormat` ignoring the `numberingSystem` option on native platforms.
 - Add experimental `formatRange` method to `DateTimeFormat`.
+- Add `Locale.maximized`, `Locale.minimized`, and `Locale.canonicalized` getters.
 
 ## 1.0.1
 
