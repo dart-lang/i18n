@@ -74,7 +74,11 @@ class Locale4x implements Locale {
   );
 }
 
-Locale parseLocale(String s) => Locale4x(icu.Locale.fromString(s));
+Locale parseLocale(String s) {
+  final locale = icu.Locale.fromString(s);
+  _canonicalizer.canonicalize(locale);
+  return Locale4x(locale);
+}
 
 final icu.LocaleExpander _expander = icu.LocaleExpander.extended();
 final icu.LocaleCanonicalizer _canonicalizer =

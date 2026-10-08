@@ -112,12 +112,6 @@ void main() {
 
       final indonesian = Locale.parse('in');
       expect(indonesian.canonicalized.toLanguageTag(), 'id');
-      // On native (ICU4X), parsing does not canonicalize, so the original
-      // locale is not mutated and stays 'in'. On web, ECMA Intl.Locale
-      // canonicalizes at construction time.
-      if (!const bool.fromEnvironment('dart.library.js_interop')) {
-        expect(indonesian.toLanguageTag(), 'in');
-      }
 
       final hebrew = Locale.parse('iw');
       expect(hebrew.canonicalized.toLanguageTag(), 'he');
@@ -129,6 +123,23 @@ void main() {
       expect(
         withExtension.canonicalized.toLanguageTag(),
         'en-US-u-ca-buddhist',
+      );
+    });
+
+    test('canonicalization', () {
+      expect(Locale.parse('iw-IL').toLanguageTag(), 'he-IL');
+      expect(Locale.parse('in-ID').toLanguageTag(), 'id-ID');
+      expect(Locale.parse('eng-US').toLanguageTag(), 'en-US');
+      expect(Locale.parse('deu-DE').toLanguageTag(), 'de-DE');
+      expect(Locale.parse('en-UK').toLanguageTag(), 'en-GB');
+      expect(Locale.parse('de-DD').toLanguageTag(), 'de-DE');
+      expect(Locale.parse('no-BOKMAL').toLanguageTag(), 'nb');
+      expect(Locale.parse('no-NYNORSK').toLanguageTag(), 'nn');
+      expect(Locale.parse('sv-AALAND').toLanguageTag(), 'sv-AX');
+      expect(Locale.parse('el-POLYTONI').toLanguageTag(), 'el-polyton');
+      expect(
+        Locale.parse('ja-Latn-hepburn-heploc').toLanguageTag(),
+        'ja-Latn-alalc97',
       );
     });
   });
