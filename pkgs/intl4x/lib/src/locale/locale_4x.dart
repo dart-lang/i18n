@@ -76,7 +76,9 @@ class Locale4x implements Locale {
 
 Locale parseLocale(String s) {
   try {
-    return Locale4x(icu.Locale.fromString(s.replaceAll('_', '-')));
+    final locale = icu.Locale.fromString(s.replaceAll('_', '-'));
+    _canonicalizer.canonicalize(locale);
+    return Locale4x(locale);
   } on icu.LocaleParseError catch (e) {
     throw FormatException('Invalid locale identifier: ${e.name}', s);
   }

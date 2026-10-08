@@ -1,5 +1,7 @@
 ## 2.0.0-wip
 
+- Canonicalize locales parsed via `Locale.parse` on native (ICU4X) using
+  `LocaleCanonicalizer` to match web (`Intl.Locale`) behavior.
 - **Breaking**: Split `DisplayNames` into typed `DisplayNames.locale(...)` and
   `DisplayNames.region(...)` constructors returning `DisplayNames<T>` with a
   single `.of(T)` method. This avoids eagerly instantiating both ICU4X
