@@ -1,5 +1,7 @@
 ## 0.20.4-wip
  * Validate locale paths in `FileDataReader` to ensure they remain inside the target data directory.
+ * Fix `NumberFormat.parse` rejecting numbers with a suffix, such as a currency
+   symbol after the number, e.g. `'12,50 €'` for `it_IT`.
 
 ## 0.20.3
  * Updated the Turkish Lira (TRY) currency symbol in `simpleCurrencySymbols`
