@@ -1,5 +1,7 @@
 ## 2.0.0-wip
 
+- Add migration guide from `package:intl` (`README.md` and
+  `example/intl_to_intl4x.dart`).
 - **Breaking**: Split `DisplayNames` into typed `DisplayNames.locale(...)` and
   `DisplayNames.region(...)` constructors returning `DisplayNames<T>` with a
   single `.of(T)` method. This avoids eagerly instantiating both ICU4X
