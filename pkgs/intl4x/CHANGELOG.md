@@ -19,6 +19,9 @@
 - Fix `NumberFormat` ignoring the `numberingSystem` option on native platforms.
 - Add experimental `formatRange` method to `DateTimeFormat`.
 - Add `Locale.maximized`, `Locale.minimized`, and `Locale.canonicalized` getters.
+- Fix `NumberFormat` significant digits for numbers with `|x| < 1`, trailing
+  zero trimming after rounding, `RoundingPriority`, and
+  `TrailingZeroDisplay.stripIfInteger` on native platforms.
 
 ## 1.0.1
 
