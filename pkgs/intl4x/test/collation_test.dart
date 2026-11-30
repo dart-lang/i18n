@@ -37,6 +37,17 @@ void main() {
     );
   });
 
+  testWithFormatting(
+    'Respects locale -u-kn extension when numeric is null',
+    () {
+      expect(
+        ['0', '1', '10', '2']
+          ..sort(Collation(locale: Locale.parse('en-US-u-kn')).compare),
+        orderedEquals(['0', '1', '2', '10']),
+      );
+    },
+  );
+
   testWithFormatting('Search vs. Sort', () {
     final list = ['AE', 'Ä'];
 
