@@ -21,7 +21,6 @@ class NumberFormat4X extends NumberFormatImpl {
     : _formatter = icu.DecimalFormatter.withGroupingStrategy(
         (options.numberingSystem != null
                 ? locale.withNumberingSystem(options.numberingSystem!)
-                      as Locale4x
                 : locale)
             .get4X,
         options.toX,
