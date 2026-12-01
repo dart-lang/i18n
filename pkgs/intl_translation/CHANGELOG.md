@@ -1,3 +1,7 @@
+## 0.22.2-wip
+  * Declare `extract_to_arb`, `generate_from_arb`, `make_examples_const`, and
+    `rewrite_intl_messages` under `executables` in `pubspec.yaml`.
+
 ## 0.22.1
   * Emit `if (dart.library.js_interop)` instead of `if (dart.library.js)` in
     generated `messages_all.dart` files when `--flutter` is enabled.
