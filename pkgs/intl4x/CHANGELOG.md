@@ -1,5 +1,6 @@
 ## 1.0.2-wip
 
+- Update `package:icu4x` to `2.4.0`.
 - Export `NumberingSystem` from `package:intl4x/number_format.dart`.
 - Fix `YearStyle.withEra` on web (ECMA) formatting a 2-digit year instead of a
   full year when `length` is `DateTimeLength.short` or omitted.
