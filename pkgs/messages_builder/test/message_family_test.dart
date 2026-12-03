@@ -208,15 +208,16 @@ void main() {
     });
   });
 
-  test('files are grouped by context', () {
+  test('files are grouped by context deterministically regardless of order',
+      () {
     final families = groupIntoFamilies([
-      _parse('fruits.arb', _fruits),
       _parse('greeting.arb', _greeting),
       _parse('fruits_de.arb', {
         '@@locale': 'de',
         '@@context': 'Fruits',
         'apple': 'Apfel',
       }),
+      _parse('fruits.arb', _fruits),
     ]);
 
     expect(families.map((family) => family.template.path),

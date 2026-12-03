@@ -45,8 +45,9 @@ List<MessageFamily> groupIntoFamilies(
   List<LocatedMessageFile> messageFiles, {
   void Function(String message)? warn,
 }) {
-  final groups = messageFiles
-      .groupListsBy((messageFile) => findTemplate(messageFiles, messageFile));
+  final sortedFiles = messageFiles.sortedBy((file) => file.path);
+  final groups = sortedFiles
+      .groupListsBy((messageFile) => findTemplate(sortedFiles, messageFile));
   return [
     for (final MapEntry(key: template, value: members) in groups.entries)
       _alignFamily(template, members, warn),
