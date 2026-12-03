@@ -6,8 +6,7 @@ environment:
   sdk: ^3.0.0
 
 dependencies:
-  intl: '>=0.19.0 <0.21.0'
-  messages: 
+  messages:
     path: ../../messages
 
 dev_dependencies:
@@ -20,10 +19,6 @@ dev_dependencies:
 
 package_options:
   messages_builder:
-    generate_methods: true
-    generate_find_by_id: true
-    generate_find_by: integer
-    plural_selector: intl
     arb_input_folder: assets/l10n/
     message_output_folder: assets/
     generated_code_files: lib/
