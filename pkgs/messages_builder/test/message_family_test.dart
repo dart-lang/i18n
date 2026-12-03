@@ -4,23 +4,12 @@
 
 import 'dart:convert';
 
-import 'package:messages/messages_json.dart';
+import 'package:messages/messages.dart';
 import 'package:messages_builder/arb_parser.dart';
 import 'package:messages_builder/located_message_file.dart';
 import 'package:messages_builder/message_family.dart';
 import 'package:messages_serializer/messages_serializer.dart';
 import 'package:test/test.dart';
-
-Message _otherSelector(
-  num howMany,
-  String locale, {
-  Map<int, Message>? numberCases,
-  Map<int, Message>? wordCases,
-  Message? few,
-  Message? many,
-  required Message other,
-}) =>
-    other;
 
 /// Parses [arb] the same way as an ARB file read from disk.
 LocatedMessageFile _parse(String path, Map<String, Object?> arb) =>
@@ -34,12 +23,12 @@ LocatedMessageFile _parse(String path, Map<String, Object?> arb) =>
 /// the generated code does.
 String _lookup(LocatedMessageFile file, int index,
     [List<Object> args = const []]) {
-  final data = JsonSerializer()
-      .serialize(file.hash, file.locale,
-          file.file.messages.map((message) => message.message).toList())
-      .data;
-  return MessageListJson.fromString(data, _otherSelector)
-      .generateStringAtIndex(index, args);
+  final data = const JsonSerializer().serialize(
+    file.hash,
+    file.locale,
+    file.file.messages.map((message) => message.message).toList(),
+  );
+  return MessageBundle.fromJson(data).format(index, args);
 }
 
 final _fruits = {

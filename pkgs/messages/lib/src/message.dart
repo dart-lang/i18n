@@ -2,153 +2,151 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'plural_selector.dart';
+import 'plural_rule.dart';
 
+/// A localized message that can be formatted with positional arguments.
 sealed class Message {
-  final String? id;
+  const Message();
 
-  Message(this.id);
-
-  /// Generates the string for this message, inserting [allArgs].
+  /// Formats this message with [args] for [locale].
   ///
-  /// If a [cleaner] is given, it is applied to the literal text of the
-  /// message, but not to the inserted arguments.
-  String generateString(
-    List allArgs, {
-    required PluralSelector pluralSelector,
-    String? locale,
-    String Function(String p1)? cleaner,
+  /// Uses [pluralRule] to select CLDR plural categories when formatting a
+  /// [PluralMessage]. When [cleaner] is provided, it is applied to each literal
+  /// text segment without modifying interpolated arguments.
+  String format(
+    List<Object?> args, {
+    required String locale,
+    required PluralRule pluralRule,
+    String Function(String)? cleaner,
   });
 }
 
-final class CombinedMessage extends Message {
-  final List<Message> messages;
+/// A message made of literal [String] segments and [int] argument indices.
+final class StringMessage extends Message {
+  final List<Object> parts;
 
-  CombinedMessage(super.id, this.messages);
+  const StringMessage(this.parts);
+
+  StringMessage.literal(String value) : parts = [value];
+
+  static const int type = 0;
 
   @override
-  String generateString(
-    List allArgs, {
-    required PluralSelector pluralSelector,
-    String Function(String p1)? cleaner,
-    String? locale,
-  }) =>
-      messages
-          .map((e) => e.generateString(
-                allArgs,
-                pluralSelector: pluralSelector,
-                cleaner: cleaner,
-                locale: locale,
-              ))
-          .join();
-  static const int type = 6;
+  String format(
+    List<Object?> args, {
+    required String locale,
+    required PluralRule pluralRule,
+    String Function(String)? cleaner,
+  }) {
+    if (parts.length == 1 && parts[0] is String) {
+      final value = parts[0] as String;
+      return cleaner?.call(value) ?? value;
+    }
+    final buffer = StringBuffer();
+    for (final part in parts) {
+      if (part is String) {
+        buffer.write(cleaner?.call(part) ?? part);
+      } else {
+        buffer.write(args[part as int]);
+      }
+    }
+    return buffer.toString();
+  }
 }
 
-final class StringMessage extends Message {
-  final String value;
+/// A pluralized message selecting by exact numeric match first, then by CLDR
+/// plural category, falling back to [other].
+final class PluralMessage extends Message {
+  final int argIndex;
+  final Map<int, Message> exactCases;
+  final Map<PluralCategory, Message> categoryCases;
+  final Message other;
 
-  /// Maps argument indices to their position in the string, where they are to
-  /// be inserted.
-  ///
-  /// This list is expected to be sorted by `argPositions.stringIndex`
-  final List<({int stringIndex, int argIndex})> argPositions;
-
-  StringMessage(this.value, {this.argPositions = const [], String? id})
-      : super(id);
+  const PluralMessage({
+    required this.argIndex,
+    required this.other,
+    this.exactCases = const {},
+    this.categoryCases = const {},
+  });
 
   static const int type = 1;
 
   @override
-  String generateString(
-    List allArgs, {
-    required PluralSelector pluralSelector,
-    String Function(String p1)? cleaner,
-    String? locale,
+  String format(
+    List<Object?> args, {
+    required String locale,
+    required PluralRule pluralRule,
+    String Function(String)? cleaner,
   }) {
-    String clean(String text) => cleaner?.call(text) ?? text;
-    if (argPositions.isEmpty) {
-      return clean(value);
-    }
-    // Clean each literal segment on its own: the argument positions index into
-    // the original [value], and the arguments are inserted unchanged.
-    final sb = StringBuffer();
-    var start = 0;
-    for (final position in argPositions) {
-      sb.write(clean(value.substring(start, position.stringIndex)));
-      sb.write(allArgs[position.argIndex]);
-      start = position.stringIndex;
-    }
-    sb.write(clean(value.substring(start)));
-    return sb.toString();
+    final count = args[argIndex] as num;
+    final message =
+        exactCases[count] ?? categoryCases[pluralRule(count, locale)] ?? other;
+    return message.format(
+      args,
+      locale: locale,
+      pluralRule: pluralRule,
+      cleaner: cleaner,
+    );
   }
 }
 
-final class PluralMessage extends Message {
-  final Map<int, Message> numberCases;
-  final Map<int, Message> wordCases;
-  final Message? few;
-  final Message? many;
-  final Message other;
+/// A message switching on a string case, falling back to [other].
+final class SelectMessage extends Message {
   final int argIndex;
+  final Map<String, Message> cases;
+  final Message other;
 
-  PluralMessage({
-    this.numberCases = const {},
-    this.wordCases = const {},
-    this.few,
-    this.many,
-    required this.other,
+  const SelectMessage({
     required this.argIndex,
-    String? id,
-  }) : super(id);
+    required this.cases,
+    required this.other,
+  });
+
+  static const int type = 2;
+
+  @override
+  String format(
+    List<Object?> args, {
+    required String locale,
+    required PluralRule pluralRule,
+    String Function(String)? cleaner,
+  }) {
+    final message = cases[args[argIndex]] ?? other;
+    return message.format(
+      args,
+      locale: locale,
+      pluralRule: pluralRule,
+      cleaner: cleaner,
+    );
+  }
+}
+
+/// A sequence of submessages concatenated in order.
+final class CombinedMessage extends Message {
+  final List<Message> messages;
+
+  const CombinedMessage(this.messages);
 
   static const int type = 3;
 
   @override
-  String generateString(
-    List allArgs, {
-    required PluralSelector pluralSelector,
-    String Function(String p1)? cleaner,
-    String? locale,
+  String format(
+    List<Object?> args, {
+    required String locale,
+    required PluralRule pluralRule,
+    String Function(String)? cleaner,
   }) {
-    return pluralSelector(
-      allArgs[argIndex] as num,
-      locale!,
-      numberCases: numberCases,
-      wordCases: wordCases,
-      few: few,
-      many: many,
-      other: other,
-    ).generateString(allArgs,
-        pluralSelector: pluralSelector, cleaner: cleaner, locale: locale);
-  }
-}
-
-final class SelectMessage extends Message {
-  final Message other;
-  final Map<String, Message> cases;
-  final int argIndex;
-  SelectMessage(
-    this.other,
-    this.cases,
-    this.argIndex, [
-    super.id,
-  ]);
-
-  static const int type = 4;
-
-  @override
-  String generateString(
-    List allArgs, {
-    required PluralSelector pluralSelector,
-    String Function(String p1)? cleaner,
-    String? locale,
-  }) {
-    final selected = cases[allArgs[argIndex]!] ?? other;
-    return selected.generateString(
-      pluralSelector: pluralSelector,
-      allArgs,
-      cleaner: cleaner,
-      locale: locale,
-    );
+    final buffer = StringBuffer();
+    for (final message in messages) {
+      buffer.write(
+        message.format(
+          args,
+          locale: locale,
+          pluralRule: pluralRule,
+          cleaner: cleaner,
+        ),
+      );
+    }
+    return buffer.toString();
   }
 }
