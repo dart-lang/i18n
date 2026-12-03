@@ -24,10 +24,6 @@
   - changed-files:
     - any-glob-to-any-file: 'pkgs/messages_builder/**'
 
-'package:messages_serializer':
-  - changed-files:
-    - any-glob-to-any-file: 'pkgs/messages_serializer/**'
-
 'package:messages_shrinker':
   - changed-files:
     - any-glob-to-any-file: 'pkgs/messages_shrinker/**'

@@ -11,7 +11,7 @@ import 'dart:io';
 import 'package:intl/intl.dart' as old_intl;
 import 'package:messages/messages.dart';
 import 'package:messages_builder/arb_parser.dart';
-import 'package:messages_serializer/messages_serializer.dart';
+import 'package:messages_builder/serializer.dart';
 import 'package:messages_shrinker/messages_shrinker.dart';
 import 'package:test/test.dart';
 

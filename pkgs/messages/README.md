@@ -28,10 +28,7 @@ The package is partitioned to allow a package to consume some parts of the libra
 ### `messages`
 Contains the interface for a `MessageList` and the different subtypes of `Message`s as well as the functionality to parse a data file into a `MessageList`.
 ### `messages_builder`
-The `builder` to generate the named methods and data files from the input `arb` translation files. Has a dependency on `messages_serializer` and `messages`.
-
-### `messages_serializer`
-The logic for serializing `arb` message files into data files.
+The `builder` to parse `.arb` files, serialize `.json` message data files, and generate typed `.g.dart` accessors. Has a dependency on `messages`.
 
 ## Example
 Add `package:messages` to your dependencies:
