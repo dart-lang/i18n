@@ -5,7 +5,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:messages/messages_json.dart';
+import 'package:messages/messages.dart';
 import 'package:messages_serializer/messages_serializer.dart';
 
 class MessageShrinker {
@@ -32,20 +32,13 @@ class MessageShrinker {
   /// message indices in [messagesToKeep].
   String shrinkJson(String buffer, List<int> messagesToKeep) {
     final sizeBefore = buffer.length;
-    final json = JsonDeserializer(buffer).deserialize(
-      (howMany, locale, {few, many, numberCases, required other, wordCases}) {
-        throw StateError('As the deserialized MessageList is not used, but '
-            'just immediately reserialized, this selector will not be called.');
-      },
+    final bundle = MessageBundle.fromJson(buffer);
+    final data = const JsonSerializer().serialize(
+      bundle.hash,
+      bundle.locale,
+      bundle.messages,
+      messagesToKeep.toSet(),
     );
-    final data = JsonSerializer(json.preamble.hasIds)
-        .serialize(
-          json.preamble.hash,
-          json.preamble.locale,
-          json.messages,
-          messagesToKeep,
-        )
-        .data;
     final sizeAfter = data.length;
     final change = (sizeBefore - sizeAfter) / sizeBefore;
     final changeInPercent = (change * 100).toStringAsFixed(2);

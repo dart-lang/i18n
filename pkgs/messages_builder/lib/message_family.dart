@@ -173,34 +173,21 @@ Message remapArguments(Message message, List<int> newIndices) {
   Map<K, Message> remapAll<K>(Map<K, Message> submessages) =>
       submessages.map((key, submessage) => MapEntry(key, remap(submessage)));
   return switch (message) {
-    StringMessage(:final value, :final argPositions, :final id) =>
-      StringMessage(
-        value,
-        argPositions: [
-          for (final position in argPositions)
-            (
-              stringIndex: position.stringIndex,
-              argIndex: newIndices[position.argIndex],
-            ),
-        ],
-        id: id,
-      ),
-    CombinedMessage(:final id, :final messages) =>
-      CombinedMessage(id, messages.map(remap).toList()),
+    StringMessage(:final parts) => StringMessage([
+        for (final part in parts) part is int ? newIndices[part] : part,
+      ]),
+    CombinedMessage(:final messages) =>
+      CombinedMessage(messages.map(remap).toList()),
     PluralMessage() => PluralMessage(
-        numberCases: remapAll(message.numberCases),
-        wordCases: remapAll(message.wordCases),
-        few: message.few == null ? null : remap(message.few!),
-        many: message.many == null ? null : remap(message.many!),
-        other: remap(message.other),
         argIndex: newIndices[message.argIndex],
-        id: message.id,
+        exactCases: remapAll(message.exactCases),
+        categoryCases: remapAll(message.categoryCases),
+        other: remap(message.other),
       ),
     SelectMessage() => SelectMessage(
-        remap(message.other),
-        remapAll(message.cases),
-        newIndices[message.argIndex],
-        message.id,
+        argIndex: newIndices[message.argIndex],
+        cases: remapAll(message.cases),
+        other: remap(message.other),
       ),
   };
 }

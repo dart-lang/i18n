@@ -3,38 +3,29 @@
 // BSD-style license that can be found in the LICENSE file.
 
 import 'package:intl/intl.dart' as old_intl;
-import 'package:messages/messages_json.dart';
+import 'package:messages/messages.dart';
 import 'package:messages_builder/message_parser/icu_message_parser.dart';
 import 'package:messages_builder/message_parser/message_parser.dart';
 import 'package:test/test.dart';
 
-Message _intlPluralSelector(
-  num howMany,
-  String locale, {
-  Map<int, Message>? numberCases,
-  Map<int, Message>? wordCases,
-  Message? few,
-  Message? many,
-  required Message other,
-}) {
-  return old_intl.Intl.pluralLogic(
-    howMany,
-    few: few,
-    many: many,
-    zero: numberCases?[0] ?? wordCases?[0],
-    one: numberCases?[1] ?? wordCases?[1],
-    two: numberCases?[2] ?? wordCases?[2],
-    other: other,
-    locale: locale,
-  );
-}
+PluralCategory _intlPluralRule(num count, String locale) =>
+    old_intl.Intl.pluralLogic(
+      count,
+      zero: PluralCategory.zero,
+      one: PluralCategory.one,
+      two: PluralCategory.two,
+      few: PluralCategory.few,
+      many: PluralCategory.many,
+      other: PluralCategory.other,
+      locale: locale,
+    );
 
 String _render(String template, List<Object?> args, {String locale = 'en'}) {
   final parsed = MessageParser.parse('test.arb', template, 'msg');
-  return parsed.message.generateString(
+  return parsed.message.format(
     args,
-    pluralSelector: _intlPluralSelector,
     locale: locale,
+    pluralRule: _intlPluralRule,
   );
 }
 

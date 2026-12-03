@@ -37,7 +37,7 @@ class FieldGeneration {
     final messages = Field(
       (fb) => fb
         ..modifier = FieldModifier.final$
-        ..type = const Reference('Map<String, MessageList>')
+        ..type = const Reference('Map<String, MessageBundle>')
         ..name = '_messages'
         ..assignment = const Code('{}'),
     );
@@ -57,8 +57,7 @@ class FieldGeneration {
     final pluralSelector = Field(
       (fb) => fb
         ..name = 'pluralSelector'
-        ..type = const Reference(
-            '''Message Function(num howMany, {Map<int, Message>? numberCases, Map<int, Message>? wordCases, Message? few, Message? many, Message other, String? locale})'''),
+        ..type = const Reference('PluralRule'),
     );
     final fields = [
       loadingStrategy,

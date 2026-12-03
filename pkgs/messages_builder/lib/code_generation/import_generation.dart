@@ -15,7 +15,7 @@ class ImportGeneration {
   List<Directive> generate() {
     final serializationImports = switch (options.deserialization) {
       DeserializationType.web => [
-          Directive.import('package:messages/messages_json.dart')
+          Directive.import('package:messages/messages.dart')
         ],
     };
     final pluralImports = switch (options.pluralSelector) {
