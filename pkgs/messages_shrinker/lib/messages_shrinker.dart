@@ -6,7 +6,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:messages/messages.dart';
-import 'package:messages_serializer/messages_serializer.dart';
+import 'package:messages_builder/serializer.dart';
 
 class MessageShrinker {
   void shrink(

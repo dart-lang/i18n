@@ -14,8 +14,6 @@ dependencies:
   dart_style: ^2.2.4
   messages:
     path: ../messages
-  messages_serializer:
-    path: ../messages_serializer
   path: ^1.8.2
   yaml: ^3.1.1
 

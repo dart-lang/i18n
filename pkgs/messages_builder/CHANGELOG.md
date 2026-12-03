@@ -18,6 +18,8 @@
 - Simplify code generation to emit immutable per-locale classes with static
   `load` and `fromJson`, deterministic `<context>_<locale>.json` data file
   names, and minimal `GenerationOptions`.
+- Fold `JsonSerializer` from `package:messages_serializer` into
+  `package:messages_builder`.
 
 ## 0.2.1
 
