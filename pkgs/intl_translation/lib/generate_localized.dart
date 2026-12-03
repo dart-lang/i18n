@@ -345,7 +345,7 @@ MessageLookupByLibrary? _findGeneratedMessagesFor(String locale) {
     if (flutter) {
       output.write(
         "export '${generatedFilePrefix}messages_flutter.dart'\n"
-        "  if (dart.library.js) '${generatedFilePrefix}messages_all_locales.dart'\n"
+        "  if (dart.library.js_interop) '${generatedFilePrefix}messages_all_locales.dart'\n"
         '  show initializeMessages;\n\n',
       );
     } else {
@@ -565,7 +565,7 @@ Future<bool> initializeMessages(String? localeName) async {
     }
   }
 
-  if (message == null || message.isEmpty) {
+  if (message.isEmpty) {
     // On Android we include an empty string in the default locale resource,
     // otherwise loading all the other locales would fail. When we encounter an
     // empty string here, we treat it as locale not found. The intl package will
