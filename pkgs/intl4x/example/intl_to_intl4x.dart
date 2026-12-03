@@ -16,7 +16,6 @@ library;
 import 'package:convert/convert.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart' as intl;
-
 import 'package:intl4x/calendar.dart';
 import 'package:intl4x/case_mapping.dart';
 import 'package:intl4x/collation.dart';
@@ -25,6 +24,8 @@ import 'package:intl4x/display_names.dart';
 import 'package:intl4x/list_format.dart';
 import 'package:intl4x/number_format.dart';
 import 'package:intl4x/plural_rules.dart';
+import 'package:timezone/data/latest_all.dart' show initializeTimeZones;
+import 'package:timezone/timezone.dart' show TZDateTime, getLocation;
 
 Future<void> main(List<String> args) async {
   final rawLocale = args.isNotEmpty ? args.first : 'en-US';
@@ -99,7 +100,7 @@ void _exampleLocaleHandling(Locale locale, String rawLocale) {
 
   // NOW (intl4x): Strongly-typed Locale instances with BCP-47 tag parsing.
   // Omit `locale:` in formatters to follow `Locale.system` (OS/browser locale)
-  // rather than hardcoding `'en-US'`.
+  // rather than implicit `en-US`.
   final parsedLocale = Locale.parse(locale.toLanguageTag());
   print(
     'intl4x (now):  Locale object = $parsedLocale '
@@ -127,8 +128,7 @@ void _exampleNumberFormatting(Locale locale, String intlLocale) {
   print('intl (before): $intlFormatted');
 
   // NOW (intl4x):
-  final intl4xFormatter = NumberFormat(locale: locale);
-  final intl4xFormatted = intl4xFormatter.format(number);
+  final intl4xFormatted = NumberFormat(locale: locale).format(number);
   print('intl4x (now):  $intl4xFormatted');
   print('');
 }
@@ -214,11 +214,10 @@ void _exampleTimeAndTimeZoneFormatting(Locale locale, String intlLocale) {
   print('--- 6. Time & TimeZone Formatting ---');
   // Start from a UTC instant so both examples represent the same moment:
   // 2026-07-09T08:45:00Z == 2026-07-09T14:30:00+05:45 (Asia/Kathmandu).
+  initializeTimeZones();
   final instantUtc = DateTime.utc(2026, 7, 9, 8, 45);
   const timeZone = 'Asia/Kathmandu'; // UTC+5:45
-  final kathmanduWallTime = instantUtc.add(
-    const Duration(hours: 5, minutes: 45),
-  );
+  final kathmanduWallTime = TZDateTime.from(instantUtc, getLocation(timeZone));
 
   // BEFORE (intl): `package:intl` formats a DateTime in its own UTC/local
   // wall clock and cannot format localized IANA time zone names.
@@ -302,12 +301,14 @@ void _exampleFixedPatternsAndParsing(String intlLocale) {
   print('');
 }
 
-/// 9. Plural Rules & Ordinals [NEW IN INTL4X]
+/// 9. Standalone Plural Rules & Ordinals
 void _examplePluralRules(Locale locale) {
-  print('--- 9. Plural Rules & Ordinals [NEW IN INTL4X] ---');
+  print('--- 9. Standalone Plural Rules & Ordinals ---');
 
-  // Use `PluralRules` for non-message plural category selection (for example,
-  // ordinal suffixes or implementing a message formatting library).
+  // Cardinal plurals already exist in `package:intl` as part of message syntax
+  // (`Intl.plural`). What is new in `intl4x` is standalone `PluralRules` and
+  // ordinal plural rules (`PluralType.ordinal`) for non-message use cases such
+  // as ordinal suffixes or implementing a message formatting library.
   const ordinalCount = 152;
   final category = PluralRules(locale: locale, type: PluralType.ordinal).select(
     ordinalCount,
@@ -319,7 +320,7 @@ void _examplePluralRules(Locale locale) {
     other: 'other',
   );
   print(
-    'intl4x [NEW]:  Ordinal category for $ordinalCount in '
+    'intl4x:        Ordinal category for $ordinalCount in '
     '${locale.toLanguageTag()} -> "$category"',
   );
 
@@ -335,7 +336,7 @@ void _examplePluralRules(Locale locale) {
         other: '${ordinalCount}th',
       );
   print(
-    'intl4x [NEW]:  English ordinal for $ordinalCount -> "$englishOrdinal"',
+    'intl4x:        English ordinal for $ordinalCount -> "$englishOrdinal"',
   );
   print('');
 }
@@ -357,7 +358,7 @@ void _exampleListFormatting(Locale locale) {
   print('');
 }
 
-/// 11. Display Names [NEW IN INTL4X — @experimental]
+/// 11. Display Names [NEW IN INTL4X, @experimental]
 void _exampleDisplayNames(Locale locale) {
   print('--- 11. Display Names [NEW IN INTL4X, @experimental] ---');
 

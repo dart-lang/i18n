@@ -70,9 +70,9 @@ dart pub add intl4x
 
 ## Migration Guide from `package:intl`
 
-For a runnable side-by-side comparison of `package:intl` and `package:intl4x` APIs, see [`example/intl_to_intl4x.dart`](example/intl_to_intl4x.dart).
-
-Run the example locally (optionally passing a BCP-47 locale tag, defaulting to `en-US`):
+See [`example/intl_to_intl4x.dart`](example/intl_to_intl4x.dart) for a runnable
+side-by-side comparison of `package:intl` and `package:intl4x`. You can run it
+with an optional BCP-47 locale tag (defaulting to `en-US`):
 
 ```shell
 dart run example/intl_to_intl4x.dart
@@ -81,36 +81,80 @@ dart run example/intl_to_intl4x.dart de-DE
 
 ### Migrating existing `package:intl` formatting APIs
 
-* **Zero Async Initialization**: No `await initializeDateFormatting(...)` needed; formatting works synchronously out of the box with pre-bundled ICU4X data (native) or browser `Intl` (web).
-* **Locale Handling**: Replace `String` tags (`'de_DE'`) with strongly-typed `Locale.parse('de-DE')`. Omit `locale:` to follow `Locale.system` (the OS or browser locale) rather than hardcoding `'en-US'`.
-* **Number Formatting**: Replace `NumberFormat.decimalPattern()` with `NumberFormat(...)` (supported on both native and web). `NumberFormat.compact()`, `NumberFormat.percent()`, `NumberFormat.currency()`, and `UnitStyle` are supported on **web (ECMA)**; on native (ICU4X) they currently fall back to plain decimal formatting.
-* **Date, Time & TimeZone Formatting**: Replace string patterns and skeleton factories (`DateFormat.yMMMMd()`, `DateFormat.yMMMd().add_jm()`) with typed constructors such as `DateTimeFormat.yearMonthDay(length: DateTimeLength.long, yearStyle: YearStyle.full)` and `DateTimeFormat.yearMonthDayTime(timePrecision: TimePrecision.minute)` (plus `.withTimeZoneLong()` / `.withTimeZoneShort()` for explicit IANA time zones). Use a full `intl4x` skeleton for localized output rather than combining localized pieces with manual layouts, and expect minor CLDR formatting updates (such as narrow no-break spaces `U+202F` before AM/PM, `" at "` connectors, or commas) compared to `package:intl`.
+- Formatting works synchronously out of the box, as data is pre-bundled via
+  ICU4X on native platforms or provided by the browser on web. Calls to
+  `await initializeDateFormatting(...)` can be removed.
+- Replace string locale tags such as `'de_DE'` by `Locale.parse('de-DE')`.
+  Omit `locale:` to follow `Locale.system` (the OS or browser locale) rather
+  than implicit `en-US`.
+- Replace `NumberFormat.decimalPattern()` by `NumberFormat(...)` (works on
+  both native and web). `NumberFormat.compact()`, `NumberFormat.percent()`,
+  `NumberFormat.currency()`, and `UnitStyle` work on web (ECMA) - on native
+  (ICU4X) they currently fall back to plain decimal formatting.
+- Replace date pattern strings and skeleton factories (`DateFormat.yMMMMd()`,
+  `DateFormat.yMMMd().add_jm()`) by typed constructors such as
+  `DateTimeFormat.yearMonthDay(length: DateTimeLength.long, yearStyle: YearStyle.full)`
+  and `DateTimeFormat.yearMonthDayTime(timePrecision: TimePrecision.minute)`,
+  plus `.withTimeZoneLong()` / `.withTimeZoneShort()` for explicit IANA time
+  zones. Prefer a full `intl4x` skeleton over combining localized pieces into a
+  manual layout, and expect minor CLDR differences compared to `package:intl`
+  (such as narrow no-break spaces `U+202F` before AM/PM, `" at "` connectors,
+  or commas).
 
 ### What stays on `package:intl` (or moves to `package:convert`)
 
-* **Translatable Messages (`Intl.message`, `Intl.plural`, `Intl.select`, `Intl.gender`)**: **Do not migrate messages to `intl4x` or `PluralRules`.** Message localization belongs to a translation pipeline (`package:intl` or `package:messages`). Rewriting `Intl.plural` into `PluralRules.select` removes strings from translation extraction and applies runtime plural rules to untranslated text.
-* **Non-Localized / Fixed-Pattern Formatting & Parsing**: `intl4x` focuses strictly on locale-sensitive display formatting (the only parser it provides is `Locale.parse()`). For fixed machine-readable patterns (e.g. `yyyy-MM-dd`, `yyyyMMdd`, wire/log/API timestamps), use [`FixedDateTimeFormatter`](https://pub.dev/documentation/convert/latest/convert/FixedDateTimeFormatter-class.html) from `package:convert` (`encode`, `decode`, `tryDecode`). Use `DateTime.parse()` / `DateTime.tryParse()` for ISO-8601 strings and `num.tryParse()` / `int.tryParse()` / `double.tryParse()` for numbers.
-* **Localized User-Input Parsing, BiDi, and Symbol Accessors**: `DateFormat.parse()` / `NumberFormat.parse()` on localized user input, `Bidi` / `BidiFormatter`, and low-level symbol tables (`currencySymbol`, `dateSymbols`) are not yet in `intl4x`; keep those on `package:intl`.
+- Do not migrate translatable messages (`Intl.message`, `Intl.plural`,
+  `Intl.select`, `Intl.gender`) to `intl4x` or `PluralRules`. Message
+  localization belongs to a translation pipeline (`package:intl` or
+  `package:messages`) - rewriting `Intl.plural` to `PluralRules.select`
+  removes strings from translation extraction and applies runtime plural rules
+  to untranslated text.
+- `intl4x` only does locale-sensitive display formatting (the only parser it
+  provides is `Locale.parse()`). For fixed machine-readable date patterns such
+  as `yyyy-MM-dd` or `yyyyMMdd` (wire formats, logs, API payloads), use
+  [`FixedDateTimeFormatter`](https://pub.dev/documentation/convert/latest/convert/FixedDateTimeFormatter-class.html)
+  from `package:convert` (`encode`, `decode`, `tryDecode`). Use
+  `DateTime.parse()` / `DateTime.tryParse()` for ISO-8601 strings and
+  `num.tryParse()` / `int.tryParse()` / `double.tryParse()` for numbers.
+- Localized user-input parsing (`DateFormat.parse()`, `NumberFormat.parse()`),
+  `Bidi` / `BidiFormatter`, and low-level symbol tables (`currencySymbol`,
+  `dateSymbols`) are not in `intl4x` yet and should stay on `package:intl`.
 
-### New capabilities in `package:intl4x` (not in `package:intl`)
+### New capabilities in `package:intl4x`
 
-* **Plural Rules & Ordinals**: `PluralRules.select()` for low-level cardinal and ordinal plural category selection (non-message use cases, e.g. `1st`/`2nd`/`3rd`).
-* **List Formatting**: Locale-aware conjunctions and disjunctions with `ListFormat` / `Iterable<String>.joinAnd()` / `joinOr()`.
-* **Display Names (`@experimental`)**: Localized language/locale and region names with `DisplayNames`.
-* **Locale-Aware Collation**: `Collation.compare` instead of UTF-16 `String.compareTo()`.
-* **Locale-Aware Case Mapping**: `CaseMapping` / `toLocaleLowerCase()` / `toLocaleUpperCase()` (e.g. Turkish dotted `İ` and dotless `ı`).
-* **Calendar & First Day of Week**: `package:intl4x/calendar.dart` (`Calendar`, `Weekday.firstDayOfWeek`).
+- Standalone `PluralRules.select()` and ordinal plural rules
+  (`PluralType.ordinal`) for non-message use cases such as `1st`/`2nd`/`3rd`
+  (cardinal plurals already existed in `package:intl` as part of message
+  syntax).
+- Locale-aware list formatting with `ListFormat`, `Iterable<String>.joinAnd()`,
+  and `joinOr()`.
+- Localized locale and region names with `DisplayNames` (currently
+  `@experimental`).
+- Locale-aware string sorting with `Collation.compare` instead of UTF-16
+  `String.compareTo()`.
+- Locale-aware case mapping with `CaseMapping`, `toLocaleLowerCase()`, and
+  `toLocaleUpperCase()` (such as Turkish dotted `İ` and dotless `ı`).
+- Calendar and week-start information via `package:intl4x/calendar.dart`
+  (`Calendar`, `Weekday.firstDayOfWeek`).
 
 ### Testing in `dart test`
 
-* Real formatting is disabled by default in `dart test` (detecting `#test.declarer`) to prevent brittle tests across CLDR and browser updates. Formatters return deterministic placeholder strings such as `'$datetime//$locale'` and `'$number//$locale'`, and `PluralRules.select()` always returns `other`.
-* To opt into real formatting (e.g. for golden or screenshot tests), pass `-Dintl4x.brittle_i18n_testing=true` or wrap specific test execution in `runZoned(..., zoneValues: {#test.allowFormatting: true})`. Never use `runZoned` with `#test.allowFormatting` outside of tests (e.g. in production code).
+- Real formatting is disabled by default in `dart test` (detecting
+  `#test.declarer`) so tests do not break on CLDR or browser updates.
+  Formatters return deterministic placeholder strings such as
+  `'$datetime//$locale'` and `'$number//$locale'`, and `PluralRules.select()`
+  always returns `other`.
+- To opt into real formatting (for example in golden or screenshot tests), pass
+  `-Dintl4x.brittle_i18n_testing=true` or wrap specific tests in
+  `runZoned(..., zoneValues: {#test.allowFormatting: true})`. Do not use
+  `runZoned` with `#test.allowFormatting` outside of tests (for example in
+  production code).
 
 ## Limitations
 
 There are still some features missing:
 
- * Compact, percent, unit, and currency formatting on native (ICU4X) — these work on web (ECMA).
+ * Compact, percent, unit, and currency formatting on native (ICU4X) - these work on web (ECMA).
  * Display names for calendar, currency, date time fields, and scripts (`DisplayNames` is currently `@experimental`).
  * Localized date/number parsing, message translation, and bidirectional text (`Bidi` / `BidiFormatter`).
 
