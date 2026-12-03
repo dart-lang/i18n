@@ -15,6 +15,9 @@
   generated code.
 - Adapt parser and code generation to `MessageBundle`, `PluralRule`, and JSON
   format v1.
+- Simplify code generation to emit immutable per-locale classes with static
+  `load` and `fromJson`, deterministic `<context>_<locale>.json` data file
+  names, and minimal `GenerationOptions`.
 
 ## 0.2.1
 

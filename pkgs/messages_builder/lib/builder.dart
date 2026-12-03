@@ -2,113 +2,142 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:path/path.dart' as path;
+import 'package:messages_serializer/messages_serializer.dart';
+import 'package:path/path.dart' as p;
 
 import 'arb_parser.dart';
-import 'code_generation/classes_generation.dart';
-import 'code_generation/code_generation.dart';
+import 'code_generation.dart';
 import 'generation_options.dart';
 import 'located_message_file.dart';
 import 'message_family.dart';
 import 'message_file.dart';
 
-class MessageCallingCodeGenerator {
+/// Builds `.json` message data files and `.g.dart` accessor classes from ARB
+/// input files in a single pass.
+class MessagesBuilder {
   final GenerationOptions options;
-  final Map<String, String> mapping;
+  final Directory rootDirectory;
 
-  MessageCallingCodeGenerator({
+  MessagesBuilder({
     required this.options,
-    required this.mapping,
-  });
+    Directory? rootDirectory,
+  }) : rootDirectory = rootDirectory ?? Directory.current;
 
   Future<void> build() async {
-    final messageFiles = await _parseMessageFiles();
+    final inputFolder = Directory.fromUri(
+      rootDirectory.uri.resolve(options.arbFolder.path),
+    );
+    final outputFolder = Directory.fromUri(
+      rootDirectory.uri.resolve(options.messageFolder.path),
+    );
+    final codeFolder = Directory.fromUri(
+      rootDirectory.uri.resolve(options.generatedCodeFiles.path),
+    );
 
-    var counter = 0;
+    if (!await inputFolder.exists()) {
+      print('Input folder $inputFolder does not exist.');
+      return;
+    }
 
-    for (final MessageFamily(template: parent, files: children)
-        in groupIntoFamilies(messageFiles)) {
-      final context = parent.file.context;
+    final arbFiles = await inputFolder
+        .list()
+        .where((entity) => entity is File && p.extension(entity.path) == '.arb')
+        .map((entity) => entity.path)
+        .toList();
 
-      printIncludeFilesNotification(context, children.map((f) => f.path));
+    if (arbFiles.isEmpty) {
+      print('No `.arb` files found in $inputFolder.');
+      return;
+    }
 
-      final dummyFilePaths = Map.fromEntries(children
-          .map((e) => e.locale)
-          .map((e) => MapEntry(e, [context, e, 'empty'].join('_'))));
+    final messageFiles = [
+      for (final arbPath in arbFiles)
+        LocatedMessageFile(
+          path: arbPath,
+          file: parseMessageFile(await File(arbPath).readAsString()),
+        ),
+    ];
 
-      final library = ClassesGeneration(
+    const serializer = JsonSerializer();
+    var unnamedCounter = 0;
+
+    for (final family in groupIntoFamilies(messageFiles, warn: print)) {
+      final context = family.template.file.context;
+      final String filePrefix;
+      if (context != null) {
+        filePrefix = context;
+      } else {
+        filePrefix =
+            unnamedCounter == 0 ? 'messages' : 'm${unnamedCounter - 1}';
+        unnamedCounter++;
+      }
+
+      final writtenAssets = <String>[];
+      for (final messageFile in family.files) {
+        final data = serializer.serialize(
+          messageFile.hash,
+          messageFile.locale,
+          messageFile.file.messages.map((m) => m.message).toList(),
+        );
+        final assetName = '${filePrefix}_${messageFile.locale}'
+            '${serializer.extension}';
+        final dataFile = File.fromUri(outputFolder.uri.resolve(assetName));
+        await dataFile.create(recursive: true);
+        await dataFile.writeAsString(data);
+        writtenAssets.add(
+          p.relative(dataFile.path, from: rootDirectory.path),
+        );
+      }
+
+      final deferredImports = options.deferredComponents
+          ? {
+              for (final messageFile in family.files)
+                messageFile.locale:
+                    '${filePrefix}_${_sanitizeIdentifier(messageFile.locale)}'
+                        '_empty',
+            }
+          : const <String, String>{};
+
+      final code = generateMessagesCode(
+        family: family,
+        filePrefix: filePrefix,
         options: options,
-        context: context,
-        parent: parent,
-        children: children,
-        emptyFiles: dummyFilePaths,
-      ).generate();
+        deferredImports: deferredImports,
+      );
 
-      final code = CodeGenerator(
-        options: options,
-        classes: library,
-        emptyFilePaths: dummyFilePaths.values,
-      ).generate();
-
-      final parentPath = Directory(options.generatedCodeFiles.path);
-
-      final mainFile = File(path.join(
-          parentPath.path, '${context ?? 'm${counter++}'}_messages.g.dart'));
+      final mainFile =
+          File.fromUri(codeFolder.uri.resolve('${filePrefix}_messages.g.dart'));
       await mainFile.create(recursive: true);
       await mainFile.writeAsString(code);
 
-      for (final MapEntry(key: locale, value: emptyFilePath)
-          in dummyFilePaths.entries) {
-        final file = File(path.join(parentPath.path, '$emptyFilePath.g.dart'));
-        await file.create();
-        await file.writeAsString('''
-// This is a helper file for deferred loading of the messages for locale $locale,
-// generated by `dart run messages`.
-''');
+      for (final MapEntry(key: locale, value: stubName)
+          in deferredImports.entries) {
+        final stubFile =
+            File.fromUri(codeFolder.uri.resolve('$stubName.g.dart'));
+        await stubFile.create(recursive: true);
+        await stubFile.writeAsString(
+          '// Deferred loading stub for locale $locale, '
+          'generated by `dart run messages`.\n',
+        );
       }
+
+      final prefix =
+          context != null ? 'For the messages in $context, the' : 'The';
+      print(
+        '$prefix following data files were generated:\n'
+        '${writtenAssets.map((e) => '\t$e').join('\n')}',
+      );
     }
-  }
-
-  Future<List<LocatedMessageFile>> _parseMessageFiles() async =>
-      Future.wait(mapping.entries
-          .map((p) async => LocatedMessageFile(
-                path: path.relative(p.value, from: Directory.current.path),
-                file: await parseMessageFile(await getArbfile(p.key), options),
-              ))
-          .toList());
-
-  Future<String> getArbfile(String path) async =>
-      await File(path).readAsString();
-
-  /// Either get the referenced parent file, or try to infer which it might be.
-  static LocatedMessageFile getParentFile(
-    List<LocatedMessageFile> messageFiles,
-    LocatedMessageFile currentFile,
-  ) =>
-      findTemplate(messageFiles, currentFile);
-
-  /// Display a notification to the user to include the newly generated files
-  /// in their assets.
-  void printIncludeFilesNotification(
-    String? context,
-    Iterable<String> fileList,
-  ) {
-    final contextMessage =
-        context != null ? 'For the messages in $context, the' : 'The';
-    final fileListJoined = fileList.map((e) => '\t$e').join('\n');
-    print(
-        '''$contextMessage following files need to be declared in your assets:\n$fileListJoined''');
   }
 }
 
-Future<MessageFile> parseMessageFile(
-  String arbFile,
-  GenerationOptions options,
-) async {
+String _sanitizeIdentifier(String value) =>
+    value.replaceAll(RegExp(r'[^a-zA-Z0-9_]'), '_');
+
+MessageFile parseMessageFile(String arbFile) {
   final decoded = jsonDecode(arbFile) as Map;
   final arb = Map.castFrom<dynamic, dynamic, String, dynamic>(decoded);
   return ArbParser().parseMessageFile(arb);
