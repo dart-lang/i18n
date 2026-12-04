@@ -2,8 +2,6 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:math';
-
 import 'package:icu4x/icu4x.dart' as icu;
 import '../locale/locale.dart';
 import '../locale/locale_4x.dart';
@@ -43,58 +41,62 @@ class NumberFormat4X extends NumberFormatImpl {
   }
 
   icu.Decimal _constructDouble(icu.Decimal fixedDecimal) {
-    fixedDecimal.padStart(options.minimumIntegerDigits);
-    final minFractionDigits = options.digits?.fractionDigits.$1;
-    final maxFractionDigits = options.digits?.fractionDigits.$2;
-    final minSignificantDigits = options.digits?.significantDigits.$1;
-    final maxSignificantDigits = options.digits?.significantDigits.$2;
+    final digits = options.digits;
+    if (digits != null) {
+      final (minFraction, maxFraction) = digits.fractionDigits;
+      final (minSignificant, maxSignificant) = digits.significantDigits;
+      final hasSignificant = minSignificant != null || maxSignificant != null;
+      final maxFractionPos = maxFraction != null ? -maxFraction : null;
+      final maxSignificantPos = maxSignificant != null
+          ? fixedDecimal.nonzeroMagnitudeStart - maxSignificant + 1
+          : null;
 
-    final overhead = fixedDecimal.length - (maxSignificantDigits ?? 0);
-    final maxSignificantPosition = fixedDecimal.magnitudeStart + overhead;
-    final maxFractionPosition = max(
-      fixedDecimal.magnitudeStart,
-      -(maxFractionDigits ?? 0),
-    );
+      final useSignificant =
+          hasSignificant &&
+          switch (digits.roundingPriority) {
+            RoundingPriority.morePrecision
+                when maxSignificantPos != null && maxFractionPos != null =>
+              maxSignificantPos < maxFractionPos,
+            RoundingPriority.lessPrecision
+                when maxSignificantPos != null && maxFractionPos != null =>
+              maxSignificantPos > maxFractionPos,
+            _ => true,
+          };
 
-    final roundingPriority = options.digits?.roundingPriority;
-    final bool? useSignificant;
-    if (maxFractionDigits != null &&
-        maxSignificantDigits != null &&
-        roundingPriority != null) {
-      useSignificant = switch (roundingPriority) {
-        RoundingPriority.auto => true,
-        RoundingPriority.morePrecision =>
-          maxSignificantPosition < maxFractionPosition,
-        RoundingPriority.lessPrecision =>
-          maxSignificantPosition > maxFractionPosition,
-      };
-    } else {
-      useSignificant = null;
-    }
-
-    if (minFractionDigits != null) {
-      fixedDecimal.padEnd(-minFractionDigits);
-    }
-    if (maxFractionDigits != null && !(useSignificant ?? false)) {
-      final int position;
-      if (minFractionDigits != null) {
-        position = min(maxFractionPosition, -minFractionDigits);
+      if (useSignificant) {
+        if (maxSignificant != null && !fixedDecimal.isZero) {
+          final top = fixedDecimal.nonzeroMagnitudeStart;
+          _roundDecimal(fixedDecimal, top - maxSignificant + 1);
+          // Re-round if rounding carried into a higher magnitude
+          // (e.g. 9.99 -> 10.0).
+          if (!fixedDecimal.isZero &&
+              fixedDecimal.nonzeroMagnitudeStart > top) {
+            _roundDecimal(
+              fixedDecimal,
+              fixedDecimal.nonzeroMagnitudeStart - maxSignificant + 1,
+            );
+          }
+        }
+        fixedDecimal.trimEnd();
+        if (minSignificant != null) {
+          final minPos =
+              fixedDecimal.nonzeroMagnitudeStart - minSignificant + 1;
+          if (minPos < 0) fixedDecimal.padEnd(minPos);
+        }
       } else {
-        position = maxFractionPosition;
+        if (maxFraction != null) {
+          _roundDecimal(fixedDecimal, -maxFraction);
+          fixedDecimal.trimEnd();
+        }
+        if (minFraction != null && minFraction > 0) {
+          fixedDecimal.padEnd(-minFraction);
+        }
       }
-      _roundDecimal(fixedDecimal, position);
     }
-    if (minSignificantDigits != null &&
-        fixedDecimal.length < minSignificantDigits) {
-      final missingZeroes = minSignificantDigits - fixedDecimal.length;
-      fixedDecimal.padEnd(fixedDecimal.magnitudeStart - missingZeroes);
+    if (options.trailingZeroDisplay == TrailingZeroDisplay.stripIfInteger) {
+      fixedDecimal.trimEndIfInteger();
     }
-    if (maxSignificantDigits != null &&
-        fixedDecimal.length > maxSignificantDigits &&
-        (useSignificant ?? true)) {
-      _roundDecimal(fixedDecimal, maxSignificantPosition);
-    }
-    return fixedDecimal;
+    return fixedDecimal..padStart(options.minimumIntegerDigits);
   }
 
   void _roundDecimal(icu.Decimal fixedDecimal, int maxSignificantPosition) {
@@ -130,10 +132,4 @@ extension on NumberFormatOptions {
     Grouping.never => icu.DecimalGroupingStrategy.never,
     Grouping.min2 => icu.DecimalGroupingStrategy.min2,
   };
-}
-
-extension on icu.Decimal {
-  int get length => fractionLength + integerLength;
-  int get fractionLength => max(0, -magnitudeStart);
-  int get integerLength => max(0, magnitudeEnd + 1);
 }

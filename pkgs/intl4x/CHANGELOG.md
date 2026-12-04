@@ -14,6 +14,9 @@
   formatting numbers that round to zero (e.g. `-0.4` with no fraction digits)
   as `-0` or `+0`. The sign display is now applied after rounding, matching
   ECMA-402.
+- Fix `NumberFormat` significant digits for numbers with `|x| < 1`, trailing
+  zero trimming after rounding, `RoundingPriority`, and
+  `TrailingZeroDisplay.stripIfInteger` on native platforms.
 
 ## 1.0.1
 

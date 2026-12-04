@@ -122,6 +122,62 @@ void main() {
       expect(numberFormatOptions.format(3.123), '3.12');
     });
 
+    testWithFormatting('significantDigits for numbers with |x| < 1', () {
+      final fixed3 = NumberFormat(
+        locale: Locale.parse('en-US'),
+        digits: const Digits.withSignificantDigits(minimum: 3, maximum: 3),
+      );
+      expect(fixed3.format(0.00123456), '0.00123');
+      expect(fixed3.format(0.001), '0.00100');
+      expect(fixed3.format(0), '0.00');
+
+      final range2to5 = NumberFormat(
+        locale: Locale.parse('en-US'),
+        roundingMode: RoundingMode.halfEven,
+        digits: const Digits.withSignificantDigits(minimum: 2, maximum: 5),
+      );
+      expect(range2to5.format(0.0012345678), '0.0012346');
+      expect(range2to5.format(0.00123), '0.00123');
+
+      final floor2 = NumberFormat(
+        locale: Locale.parse('en-US'),
+        roundingMode: RoundingMode.floor,
+        digits: const Digits.withSignificantDigits(minimum: 2, maximum: 2),
+      );
+      expect(floor2.format(-0.22222), '-0.23');
+
+      final carry2 = NumberFormat(
+        locale: Locale.parse('en-US'),
+        digits: const Digits.withSignificantDigits(minimum: 2, maximum: 2),
+      );
+      expect(carry2.format(9.99), '10');
+      expect(carry2.format(0.00999), '0.010');
+    });
+
+    testWithFormatting(
+      'fractionDigits trims trailing zeros after rounding',
+      () {
+        final formatter = NumberFormat(
+          locale: Locale.parse('en-US'),
+          roundingMode: RoundingMode.halfEven,
+          digits: const Digits.withFractionDigits(minimum: 1, maximum: 3),
+        );
+        expect(formatter.format(1.00001), '1.0');
+        expect(formatter.format(1.20001), '1.2');
+      },
+    );
+
+    testWithFormatting('trailingZeroDisplay stripIfInteger', () {
+      final formatter = NumberFormat(
+        locale: Locale.parse('en-US'),
+        trailingZeroDisplay: TrailingZeroDisplay.stripIfInteger,
+        digits: const Digits.withFractionDigits(minimum: 2, maximum: 2),
+      );
+      expect(formatter.format(1.0), '1');
+      expect(formatter.format(1.0001), '1');
+      expect(formatter.format(1.5), '1.50');
+    });
+
     testWithFormatting('fractionDigits min', () {
       String formatter(Object number) => NumberFormat(
         locale: Locale.parse('en-US'),
@@ -210,6 +266,18 @@ void main() {
           ),
         ),
         '1.235',
+      );
+      expect(
+        NumberFormat(
+          locale: Locale.parse('en-US'),
+          roundingMode: RoundingMode.floor,
+          digits: const Digits.withSignificantAndFractionDigits(
+            roundingPriority: RoundingPriority.morePrecision,
+            maximumSignificantDigits: 3,
+            maximumFractionDigits: 2,
+          ),
+        ).format(-0.22222),
+        '-0.223',
       );
     });
   });
