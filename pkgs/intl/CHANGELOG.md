@@ -1,4 +1,6 @@
 ## 0.20.4-wip
+ * `findSystemLocale()` now strips the codeset from POSIX locale names, so
+   `en_AU.UTF-8` resolves to `en_AU`.
  * Validate locale paths in `FileDataReader` to ensure they remain inside the target data directory.
 
 ## 0.20.3
