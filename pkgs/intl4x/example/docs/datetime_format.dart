@@ -71,7 +71,7 @@ void main() {
   {
     // #region year
     final date = DateTime(2021, 12, 17, 4, 0, 42);
-    expect(DateTimeFormat.year(locale: Locale.parse('en')).format(date), '21');
+    expect(DateTimeFormat.year(locale: Locale.parse('en')).format(date), '’21');
     // #endregion year
   }
   {
