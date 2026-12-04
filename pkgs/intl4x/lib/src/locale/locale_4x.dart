@@ -43,7 +43,7 @@ class Locale4x implements Locale {
       Locale4x(_locale.clone()..setUnicodeExtension('ca', calendar.jsName));
 
   @override
-  Locale withNumberingSystem(NumberingSystem system) =>
+  Locale4x withNumberingSystem(NumberingSystem system) =>
       Locale4x(_locale.clone()..setUnicodeExtension('nu', system.jsName));
 
   @override

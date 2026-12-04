@@ -50,6 +50,26 @@ void main() {
     });
   });
 
+  group('numberingSystem', () {
+    testWithFormatting('overrides default locale numbering system', () {
+      expect(
+        NumberFormat(
+          locale: Locale.parse('bn-BD'),
+          numberingSystem: NumberingSystem.latin,
+        ).format(1234),
+        '1,234',
+      );
+      expect(
+        NumberFormat(
+          locale: Locale.parse('en-US'),
+          numberingSystem: NumberingSystem.arabic,
+          useGrouping: Grouping.never,
+        ).format(1234),
+        '١٢٣٤',
+      );
+    });
+  });
+
   group('signDisplay', () {
     // Expectations match ECMA-402 (`Intl.NumberFormat`): the sign display is
     // evaluated on the *rounded* value, so -0.4 rounded to 0 fraction digits
