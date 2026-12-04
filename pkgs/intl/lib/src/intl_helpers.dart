@@ -180,9 +180,15 @@ int _scriptSeparatorIndex(String region) {
 }
 
 /// Canonicalizes a locale identifier supplied by the operating system.
+///
+/// POSIX locale names can include a codeset that identifies the text encoding.
+/// Removes the codeset before locale lookup and preserves any `@modifier`.
+///
+/// ```dart
+/// canonicalizedSystemLocale('en_AU.UTF-8'); // 'en_AU'
+/// canonicalizedSystemLocale('sr_RS.UTF-8@latin'); // 'sr_RS@latin'
+/// ```
 String canonicalizedSystemLocale(String locale) {
-  // POSIX names can include a codeset before an optional @modifier.
-  // The codeset describes the text encoding, not the locale.
   final codeset = locale.indexOf('.');
   if (codeset != -1) {
     final modifier = locale.indexOf('@');
