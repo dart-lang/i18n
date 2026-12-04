@@ -75,6 +75,25 @@ void main() {
     );
   });
 
+  test('12-hour fields reject hours outside their range in strict mode', () {
+    var hour = DateFormat('h:mm a', 'en_US');
+    var zeroBasedHour = DateFormat('K:mm a', 'en_US');
+
+    for (var period in ['AM', 'PM']) {
+      expect(() => hour.parseStrict('13:00 $period'), throwsFormatException);
+      expect(zeroBasedHour.tryParseStrict('12:00 $period'), isNull);
+    }
+    expect(hour.parseStrict('12:00 AM').hour, 0);
+    expect(hour.parseStrict('12:00 PM').hour, 12);
+    expect(zeroBasedHour.parseStrict('0:00 AM').hour, 0);
+    expect(zeroBasedHour.parseStrict('11:00 PM').hour, 23);
+    expect(DateFormat.Hm('en_US').parseStrict('13:00').hour, 13);
+    expect(DateFormat.jm('en_US').tryParseStrict('13:00\u202fAM'), isNull);
+    expect(hour.tryParseLoose('13:00 am'), isNull);
+    expect(hour.parseLoose('12:00 pm').hour, 12);
+    expect(hour.parse('13:00 AM').hour, 13);
+  });
+
   test('Invalid times 24 hour', () {
     var format = DateFormat.Hms();
     void check(s) => expect(() => format.parseStrict(s), throwsFormatException);

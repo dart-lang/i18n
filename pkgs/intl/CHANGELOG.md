@@ -1,5 +1,7 @@
 ## 0.20.4-wip
  * Validate locale paths in `FileDataReader` to ensure they remain inside the target data directory.
+ * Reject out-of-range hours such as `13:00 AM` when `DateFormat.parseStrict`
+   parses a 12-hour time pattern.
 
 ## 0.20.3
  * Updated the Turkish Lira (TRY) currency symbol in `simpleCurrencySymbols`

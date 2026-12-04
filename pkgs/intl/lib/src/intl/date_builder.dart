@@ -60,7 +60,10 @@ class DateBuilder {
   /// This is normally only modified in tests that want to introduce errors.
   final _DateTimeConstructor _dateTimeConstructor;
 
-  DateBuilder(this._locale, this._dateTimeConstructor);
+  /// Whether to check numeric field ranges before normalizing their values.
+  final bool strict;
+
+  DateBuilder(this._locale, this._dateTimeConstructor, {this.strict = false});
 
   // Functions that exist just to be closurized so we can pass them to a general
   // method.
