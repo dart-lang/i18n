@@ -9,6 +9,43 @@ import '../example/docs/datetime_format.dart' as doc_examples;
 import 'utils.dart';
 
 void main() {
+  group('Types and dot shorthands', () {
+    final dateTime = DateTime(2012, 12, 20, 3, 0, 0);
+    testWithFormatting(
+      'DateTimeFormat accepts all factories and dot shorthands',
+      () {
+        final formatters = <DateTimeFormat>[
+          .year(locale: Locale.parse('en-US'), yearStyle: YearStyle.full),
+          .month(locale: Locale.parse('en-US')),
+          .yearMonthDay(
+            locale: Locale.parse('en-US'),
+            yearStyle: YearStyle.full,
+          ),
+          .time(locale: Locale.parse('fr')),
+        ];
+        expect(formatters.map((f) => f.format(dateTime)).toList(), [
+          '2012',
+          '12',
+          '12/20/2012',
+          '03:00:00',
+        ]);
+      },
+    );
+
+    testWithFormatting('ZoneableDateTimeFormat and ZonedDateTimeFormat', () {
+      final zoneable = DateTimeFormat.yearMonthDayTime(
+        locale: Locale.parse('en-US'),
+        yearStyle: YearStyle.full,
+      );
+      expect(zoneable, isA<ZoneableDateTimeFormat>());
+      expect(zoneable, isA<DateTimeFormat>());
+
+      final zoned = zoneable.withTimeZoneShort();
+      expect(zoned, isA<ZonedDateTimeFormat>());
+      expect(zoned.format(dateTime, 'UTC'), contains('2012'));
+    });
+  });
+
   group('Basic', () {
     final dateTime = DateTime(2012, 12, 20, 3, 0, 0);
     testWithFormatting(

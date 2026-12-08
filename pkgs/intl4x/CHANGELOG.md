@@ -1,5 +1,9 @@
 ## 2.0.0-wip
 
+- **Breaking**: Unify `DateTimeFormat` and `DateTimeFormatterStandalone` into
+  `DateTimeFormat` as the base formatter class (hosting all static factories),
+  rename `DateTimeFormatter` to `ZoneableDateTimeFormat`, and rename
+  `ZonedDateTimeFormatter` to `ZonedDateTimeFormat`.
 - **Breaking**: Split `DisplayNames` into typed `DisplayNames.locale(...)` and
   `DisplayNames.region(...)` constructors returning `DisplayNames<T>` with a
   single `.of(T)` method. This avoids eagerly instantiating both ICU4X
