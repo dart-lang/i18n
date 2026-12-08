@@ -181,7 +181,11 @@ int _scriptSeparatorIndex(String region) {
 
 /// Canonicalizes a locale identifier supplied by the operating system.
 ///
-/// POSIX locale names can include a codeset that identifies the text encoding.
+/// On POSIX systems, `Platform.localeName` usually comes from `LANG` or
+/// `LC_ALL`, which can include a codeset such as `.UTF-8`. The codeset names
+/// the text encoding, not the language or region, and it is not valid in a
+/// locale identifier, so leaving it in makes locale lookup fail.
+///
 /// Removes the codeset before locale lookup and preserves any `@modifier`.
 ///
 /// ```dart
