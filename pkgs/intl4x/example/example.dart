@@ -11,7 +11,7 @@ void main(List<String> arguments) {
 
   print(Locale.system);
 
-  print(NumberFormat.compact().format(3.14));
+  print(NumberFormat().format(3.14));
 
   final formatter = DateTimeFormat.yearMonthDayTime(
     locale: Locale.parse('en'),
