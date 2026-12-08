@@ -19,13 +19,38 @@ NumberFormatImpl getNumberFormatter4X(
 class NumberFormat4X extends NumberFormatImpl {
   final icu.DecimalFormatter _formatter;
   NumberFormat4X(Locale4x super.locale, super.options)
-    : _formatter = icu.DecimalFormatter.withGroupingStrategy(
-        (options.numberingSystem != null
-                ? locale.withNumberingSystem(options.numberingSystem!)
-                : locale)
-            .get4X,
-        options.toX,
+    : _formatter = _buildFormatter(locale, options);
+
+  static icu.DecimalFormatter _buildFormatter(
+    Locale4x locale,
+    NumberFormatOptions options,
+  ) {
+    if (options.style is! DecimalStyle) {
+      throw UnsupportedError(
+        'NumberFormat style "${options.style.name}" is not yet supported on '
+        'native (ICU4X).',
       );
+    }
+    if (options.notation is! StandardNotation) {
+      throw UnsupportedError(
+        'NumberFormat notation "${options.notation.name}" is not yet '
+        'supported on native (ICU4X).',
+      );
+    }
+    if (options.currency != null) {
+      throw UnsupportedError(
+        'NumberFormat currency formatting is not yet supported on native '
+        '(ICU4X).',
+      );
+    }
+    return icu.DecimalFormatter.withGroupingStrategy(
+      (options.numberingSystem != null
+              ? locale.withNumberingSystem(options.numberingSystem!)
+              : locale)
+          .get4X,
+      options.toX,
+    );
+  }
 
   @override
   String formatImpl(Object number) {

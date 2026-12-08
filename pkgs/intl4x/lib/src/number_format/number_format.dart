@@ -98,7 +98,7 @@ final class NumberFormat {
   ///   significant digits.
   ///
   /// Example:
-  /// {@example ../../../example/docs/number_format.dart#number_format_compact}
+  /// {@example ../../../example/docs/number_format_web.dart#number_format_compact}
   //TODO: implement in ICU4X
   NumberFormat.compact({
     Locale? locale,
@@ -149,7 +149,7 @@ final class NumberFormat {
   ///   significant digits.
   ///
   /// Example:
-  /// {@example ../../../example/docs/number_format.dart#number_format_percent}
+  /// {@example ../../../example/docs/number_format_web.dart#number_format_percent}
   //TODO: Implement in ICU4X
   NumberFormat.percent({
     Locale? locale,
@@ -203,7 +203,7 @@ final class NumberFormat {
   ///   significant digits.
   ///
   /// Example:
-  /// {@example ../../../example/docs/number_format.dart#number_format_currency}
+  /// {@example ../../../example/docs/number_format_web.dart#number_format_currency}
   NumberFormat.currency({
     Locale? locale,
     required String currency,

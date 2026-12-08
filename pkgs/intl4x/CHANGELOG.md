@@ -1,5 +1,10 @@
 ## 2.0.0-wip
 
+- Hide web-only `NumberFormat` constructors (`NumberFormat.compact`,
+  `NumberFormat.percent`, `NumberFormat.currency`) and unsupported
+  styles/notations on native platforms via conditional export, and throw
+  `UnsupportedError` in `NumberFormat4X` instead of silently formatting as
+  decimal.
 - **Breaking**: Split `DisplayNames` into typed `DisplayNames.locale(...)` and
   `DisplayNames.region(...)` constructors returning `DisplayNames<T>` with a
   single `.of(T)` method. This avoids eagerly instantiating both ICU4X
