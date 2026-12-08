@@ -22,7 +22,13 @@ extension type LocaleJS._(JSObject _) implements JSObject {
 @JS('Intl.getCanonicalLocales')
 external JSArray<JSString> _getCanonicalLocales(JSString locales);
 
-Locale parseLocale(String s) => LocaleEcma(LocaleJS(s));
+Locale parseLocale(String s) {
+  try {
+    return LocaleEcma(LocaleJS(s));
+  } on Object catch (e) {
+    throw FormatException('Invalid locale identifier: $e', s);
+  }
+}
 
 class LocaleEcma implements Locale {
   final LocaleJS _locale;

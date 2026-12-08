@@ -1,5 +1,7 @@
 ## 1.0.2-wip
 
+- Allow underscore separators (e.g. `en_US`) in `Locale.parse`, throw
+  `FormatException` on invalid locale identifiers, and add `Locale.tryParse`.
 - Export `NumberingSystem` from `package:intl4x/number_format.dart`.
 - Fix `YearStyle.withEra` on web (ECMA) formatting a 2-digit year instead of a
   full year when `length` is `DateTimeLength.short` or omitted.
