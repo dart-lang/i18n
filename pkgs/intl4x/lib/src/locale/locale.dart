@@ -27,8 +27,31 @@ abstract class Locale {
   /// Generate a language tag by joining the subtags with the [separator].
   String toLanguageTag([String separator = '-']);
 
-  /// Constructs a [Locale] by parsing a BCP47 language tag.
-  static Locale parse(String s) => parseLocale(s);
+  /// Constructs a [Locale] by parsing a Unicode locale identifier (BCP 47
+  /// language tag, accepting both `-` and `_` as subtag separators).
+  ///
+  /// Throws a [FormatException] if [s] is not a valid locale identifier.
+  static Locale parse(String s) {
+    final normalized = s.replaceAll('_', '-');
+    try {
+      return parseLocale(normalized);
+    } on FormatException catch (e) {
+      if (identical(normalized, s)) rethrow;
+      throw FormatException(e.message, s);
+    }
+  }
+
+  /// Parses [s] as a Unicode locale identifier, returning `null` if [s] is not
+  /// a valid locale identifier.
+  ///
+  /// Accepts both `-` and `_` as subtag separators.
+  static Locale? tryParse(String s) {
+    try {
+      return parse(s);
+    } on FormatException {
+      return null;
+    }
+  }
 
   /// Returns a new `Locale` with the given `calendar`.
   Locale withCalendar(Calendar calendar);

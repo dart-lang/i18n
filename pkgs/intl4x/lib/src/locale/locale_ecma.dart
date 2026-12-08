@@ -19,7 +19,13 @@ extension type LocaleJS._(JSObject _) implements JSObject {
   external String? get region;
 }
 
-Locale parseLocale(String s) => LocaleEcma(LocaleJS(s));
+Locale parseLocale(String s) {
+  try {
+    return LocaleEcma(LocaleJS(s));
+  } on Object catch (e) {
+    throw FormatException('Invalid locale identifier: $e', s);
+  }
+}
 
 class LocaleEcma implements Locale {
   final LocaleJS _locale;
