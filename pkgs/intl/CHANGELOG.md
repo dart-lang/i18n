@@ -1,4 +1,5 @@
 ## 0.20.4-wip
+ * Validate locale paths in `FileDataReader` to ensure they remain inside the target data directory.
  * Fix `NumberFormat` printing unrelated digits for large
    `maximumFractionDigits` values, fixes issue
    [#440](https://github.com/dart-lang/i18n/issues/440). Asking for 64 or

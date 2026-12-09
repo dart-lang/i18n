@@ -6,9 +6,12 @@ import 'package:collection/collection.dart';
 import 'package:intl4x/number_format.dart';
 import 'package:test/test.dart';
 
+import '../example/docs/number_format.dart' as doc_examples;
 import 'utils.dart';
 
 void main() {
+  testWithFormatting('doc examples', doc_examples.main);
+
   group('grouping', () {
     testWithFormatting('always', () {
       final numberFormatOptions = NumberFormat(
@@ -44,6 +47,47 @@ void main() {
       );
       expect(numberFormatOptions.format(1000), '1000');
       expect(numberFormatOptions.format(10000), '10,000');
+    });
+  });
+
+  group('signDisplay', () {
+    // Expectations match ECMA-402 (`Intl.NumberFormat`): the sign display is
+    // evaluated on the *rounded* value, so -0.4 rounded to 0 fraction digits
+    // is negative zero.
+    String format(Object number, SignDisplay signDisplay) => NumberFormat(
+      locale: Locale.parse('en-US'),
+      signDisplay: signDisplay,
+      digits: const Digits.withFractionDigits(maximum: 0),
+    ).format(number);
+
+    testWithFormatting('auto', () {
+      expect(format(-0.4, SignDisplay.auto), '-0');
+      expect(format(0.4, SignDisplay.auto), '0');
+      expect(format(-1.5, SignDisplay.auto), '-2');
+    });
+
+    testWithFormatting('always', () {
+      expect(format(-0.4, SignDisplay.always), '-0');
+      expect(format(0.4, SignDisplay.always), '+0');
+      expect(format(3, SignDisplay.always), '+3');
+    });
+
+    testWithFormatting('exceptZero', () {
+      expect(format(-0.4, SignDisplay.exceptZero), '0');
+      expect(format(0.4, SignDisplay.exceptZero), '0');
+      expect(format(3, SignDisplay.exceptZero), '+3');
+      expect(format(-1.5, SignDisplay.exceptZero), '-2');
+    });
+
+    testWithFormatting('negative', () {
+      expect(format(-0.4, SignDisplay.negative), '0');
+      expect(format(-0.0, SignDisplay.negative), '0');
+      expect(format(-1.5, SignDisplay.negative), '-2');
+    });
+
+    testWithFormatting('never', () {
+      expect(format(-0.4, SignDisplay.never), '0');
+      expect(format(-1.5, SignDisplay.never), '2');
     });
   });
 
@@ -171,6 +215,11 @@ void main() {
   });
 
   group('Some manual tests', () {
+    testWithFormatting(
+      'doc examples web only',
+      () => doc_examples.main(webOnly: true),
+    );
+
     testWithFormatting('percent', () {
       expect(
         NumberFormat.percent(locale: Locale.parse('en-US')).format(4.33),
@@ -178,10 +227,53 @@ void main() {
       );
     });
 
+    testWithFormatting('percent with digits', () {
+      expect(
+        NumberFormat.percent(
+          locale: Locale.parse('en-US'),
+          digits: const Digits.withFractionDigits(maximum: 1),
+        ).format(0.045),
+        '4.5%',
+      );
+      expect(
+        NumberFormat.percent(
+          locale: Locale.parse('en-US'),
+          digits: const Digits.withFractionDigits(minimum: 2),
+        ).format(0.5),
+        '50.00%',
+      );
+      expect(
+        NumberFormat.percent(
+          locale: Locale.parse('en-US'),
+          digits: const Digits.withSignificantDigits(maximum: 2),
+        ).format(0.01234),
+        '1.2%',
+      );
+    });
+
     testWithFormatting('compact', () {
       expect(
         NumberFormat.compact(locale: Locale.parse('en-US')).format(4.33),
         '4.3',
+      );
+    });
+
+    testWithFormatting('currency with only maximum fraction digits', () {
+      expect(
+        NumberFormat.currency(
+          locale: Locale.parse('en-US'),
+          currency: 'USD',
+          digits: const Digits.withFractionDigits(maximum: 0),
+        ).format(1.5),
+        r'$2',
+      );
+      expect(
+        NumberFormat.currency(
+          locale: Locale.parse('en-US'),
+          currency: 'USD',
+          digits: const Digits.withFractionDigits(maximum: 1),
+        ).format(1.25),
+        r'$1.3',
       );
     });
   }, tags: ['icu4xUnimplemented']);
