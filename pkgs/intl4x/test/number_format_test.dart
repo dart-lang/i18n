@@ -277,4 +277,66 @@ void main() {
       );
     });
   }, tags: ['icu4xUnimplemented']);
+
+  group('unsupported styles and notations on native', () {
+    final locale = Locale.parse('en-US');
+
+    testWithFormatting('percent throws UnsupportedError', () {
+      expect(
+        () => NumberFormat.percent(locale: locale),
+        throwsUnsupportedError,
+      );
+      expect(
+        () => NumberFormat(locale: locale, style: const PercentStyle()),
+        throwsUnsupportedError,
+      );
+    });
+
+    testWithFormatting('currency throws UnsupportedError', () {
+      expect(
+        () => NumberFormat.currency(locale: locale, currency: 'USD'),
+        throwsUnsupportedError,
+      );
+      expect(
+        () => NumberFormat(
+          locale: locale,
+          style: CurrencyStyle(currency: 'USD'),
+        ),
+        throwsUnsupportedError,
+      );
+      expect(
+        () => NumberFormat(locale: locale, currency: 'USD'),
+        throwsUnsupportedError,
+      );
+    });
+
+    testWithFormatting('unit throws UnsupportedError', () {
+      expect(
+        () => NumberFormat(
+          locale: locale,
+          style: const UnitStyle(unit: Unit.meter),
+        ),
+        throwsUnsupportedError,
+      );
+    });
+
+    testWithFormatting('non-standard notations throw UnsupportedError', () {
+      expect(
+        () => NumberFormat.compact(locale: locale),
+        throwsUnsupportedError,
+      );
+      expect(
+        () => NumberFormat(locale: locale, notation: CompactNotation()),
+        throwsUnsupportedError,
+      );
+      expect(
+        () => NumberFormat(locale: locale, notation: ScientificNotation()),
+        throwsUnsupportedError,
+      );
+      expect(
+        () => NumberFormat(locale: locale, notation: EngineeringNotation()),
+        throwsUnsupportedError,
+      );
+    });
+  }, testOn: 'vm');
 }

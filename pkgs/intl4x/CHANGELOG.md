@@ -1,5 +1,9 @@
 ## 1.0.2-wip
 
+- Throw `UnsupportedError` on native platforms for unimplemented `NumberFormat`
+  styles (`PercentStyle`, `CurrencyStyle`, `UnitStyle`), notations
+  (`CompactNotation`, `ScientificNotation`, `EngineeringNotation`), and currency
+  options instead of silently formatting as plain decimals.
 - Export `NumberingSystem` from `package:intl4x/number_format.dart`.
 - Fix `YearStyle.withEra` on web (ECMA) formatting a 2-digit year instead of a
   full year when `length` is `DateTimeLength.short` or omitted.
