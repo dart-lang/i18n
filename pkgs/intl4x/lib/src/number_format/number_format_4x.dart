@@ -49,8 +49,8 @@ class NumberFormat4X extends NumberFormatImpl {
     final minSignificantDigits = options.digits?.significantDigits.$1;
     final maxSignificantDigits = options.digits?.significantDigits.$2;
 
-    final overhead = fixedDecimal.length - (maxSignificantDigits ?? 0);
-    final maxSignificantPosition = fixedDecimal.magnitudeStart + overhead;
+    final maxSignificantPosition =
+        fixedDecimal.nonzeroMagnitudeStart - (maxSignificantDigits ?? 0) + 1;
     final maxFractionPosition = max(
       fixedDecimal.magnitudeStart,
       -(maxFractionDigits ?? 0),
@@ -58,10 +58,8 @@ class NumberFormat4X extends NumberFormatImpl {
 
     final roundingPriority = options.digits?.roundingPriority;
     final bool? useSignificant;
-    if (maxFractionDigits != null &&
-        maxSignificantDigits != null &&
-        roundingPriority != null) {
-      useSignificant = switch (roundingPriority) {
+    if (maxFractionDigits != null && maxSignificantDigits != null) {
+      useSignificant = switch (roundingPriority ?? RoundingPriority.auto) {
         RoundingPriority.auto => true,
         RoundingPriority.morePrecision =>
           maxSignificantPosition < maxFractionPosition,
@@ -72,7 +70,7 @@ class NumberFormat4X extends NumberFormatImpl {
       useSignificant = null;
     }
 
-    if (minFractionDigits != null) {
+    if (minFractionDigits != null && !(useSignificant ?? false)) {
       fixedDecimal.padEnd(-minFractionDigits);
     }
     if (maxFractionDigits != null && !(useSignificant ?? false)) {
@@ -84,15 +82,18 @@ class NumberFormat4X extends NumberFormatImpl {
       }
       _roundDecimal(fixedDecimal, position);
     }
-    if (minSignificantDigits != null &&
-        fixedDecimal.length < minSignificantDigits) {
-      final missingZeroes = minSignificantDigits - fixedDecimal.length;
-      fixedDecimal.padEnd(fixedDecimal.magnitudeStart - missingZeroes);
-    }
     if (maxSignificantDigits != null &&
-        fixedDecimal.length > maxSignificantDigits &&
+        fixedDecimal.significantLength > maxSignificantDigits &&
         (useSignificant ?? true)) {
       _roundDecimal(fixedDecimal, maxSignificantPosition);
+      fixedDecimal.trimEnd();
+    }
+    if (minSignificantDigits != null &&
+        (useSignificant ?? true) &&
+        fixedDecimal.significantLength < minSignificantDigits) {
+      fixedDecimal.padEnd(
+        fixedDecimal.nonzeroMagnitudeStart - minSignificantDigits + 1,
+      );
     }
     return fixedDecimal;
   }
@@ -133,7 +134,5 @@ extension on NumberFormatOptions {
 }
 
 extension on icu.Decimal {
-  int get length => fractionLength + integerLength;
-  int get fractionLength => max(0, -magnitudeStart);
-  int get integerLength => max(0, magnitudeEnd + 1);
+  int get significantLength => nonzeroMagnitudeStart - magnitudeStart + 1;
 }
