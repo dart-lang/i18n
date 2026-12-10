@@ -88,7 +88,7 @@ sealed class DateTimeFormat {
   ///
   /// Example:
   /// {@example ../../../example/docs/datetime_format.dart#year_month}
-  static DateTimeFormatter yearMonth({
+  static DateTimeFormatterStandalone yearMonth({
     Locale? locale,
     DateTimeAlignment? alignment,
     DateTimeLength? length,

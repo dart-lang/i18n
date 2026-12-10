@@ -115,6 +115,42 @@ void main() {
         'December 2012',
       ),
     );
+    testWithFormatting('calendar period formatters are standalone', () {
+      final locale = Locale.parse('en-US');
+      expect(
+        DateTimeFormat.year(locale: locale),
+        isNot(isA<DateTimeFormatter>()),
+      );
+      expect(
+        DateTimeFormat.month(locale: locale),
+        isNot(isA<DateTimeFormatter>()),
+      );
+      expect(
+        DateTimeFormat.yearMonth(locale: locale),
+        isNot(isA<DateTimeFormatter>()),
+      );
+    });
+    testWithFormatting('all DateTimeFormatters support time zones', () {
+      final locale = Locale.parse('en-US');
+      final formatters = <DateTimeFormatter>[
+        DateTimeFormat.day(locale: locale),
+        DateTimeFormat.weekday(locale: locale),
+        DateTimeFormat.monthDay(locale: locale),
+        DateTimeFormat.monthDayWeekday(locale: locale),
+        DateTimeFormat.yearMonthDay(locale: locale),
+        DateTimeFormat.yearMonthDayWeekday(locale: locale),
+        DateTimeFormat.monthDayTime(locale: locale),
+        DateTimeFormat.yearMonthDayTime(locale: locale),
+        DateTimeFormat.yearMonthDayWeekdayTime(locale: locale),
+        DateTimeFormat.time(locale: locale),
+      ];
+      for (final formatter in formatters) {
+        expect(
+          formatter.withTimeZoneShort().format(dateTime, 'America/Los_Angeles'),
+          isNotEmpty,
+        );
+      }
+    });
   });
 
   group('timezone ymd', () {
