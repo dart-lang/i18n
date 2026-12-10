@@ -1,5 +1,9 @@
 ## 1.0.2-wip
 
+- **BREAKING**: Change `DateTimeFormat.yearMonth` to return
+  `DateTimeFormatterStandalone` instead of `DateTimeFormatter`, as ICU4X does
+  not support formatting calendar periods (year, month, year-month) with a time
+  zone.
 - Export `NumberingSystem` from `package:intl4x/number_format.dart`.
 - Fix `YearStyle.withEra` on web (ECMA) formatting a 2-digit year instead of a
   full year when `length` is `DateTimeLength.short` or omitted.
