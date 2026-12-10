@@ -1,5 +1,9 @@
 ## 2.0.0-wip
 
+- Throw `UnsupportedError` on native platforms for unimplemented `NumberFormat`
+  styles (`PercentStyle`, `CurrencyStyle`, `UnitStyle`), notations
+  (`CompactNotation`, `ScientificNotation`, `EngineeringNotation`), and currency
+  options instead of silently formatting as plain decimals.
 - **Breaking**: Split `DisplayNames` into typed `DisplayNames.locale(...)` and
   `DisplayNames.region(...)` constructors returning `DisplayNames<T>` with a
   single `.of(T)` method. This avoids eagerly instantiating both ICU4X
