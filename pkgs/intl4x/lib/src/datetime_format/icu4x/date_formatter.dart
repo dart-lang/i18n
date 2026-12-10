@@ -26,18 +26,6 @@ class DateFormatterX extends FormatterImpl {
       ),
       super(impl);
 
-  DateFormatterX.m(
-    this.impl,
-    this.localeX,
-    icu.DateTimeAlignment? alignment,
-    icu.DateTimeLength? length,
-  ) : formatter = icu.DateFormatter.m(
-        localeX,
-        alignment: alignment,
-        length: length ?? icu.DateTimeLength.short,
-      ),
-      super(impl);
-
   DateFormatterX.md(
     this.impl,
     this.localeX,
@@ -63,34 +51,6 @@ class DateFormatterX extends FormatterImpl {
         localeX,
         alignment: alignment,
         length: length ?? icu.DateTimeLength.short,
-      ),
-      super(impl);
-
-  DateFormatterX.ym(
-    this.impl,
-    this.localeX,
-    icu.DateTimeAlignment? alignment,
-    icu.DateTimeLength? length,
-    icu.YearStyle? yearStyle,
-  ) : formatter = icu.DateFormatter.ym(
-        localeX,
-        alignment: alignment,
-        length: length ?? icu.DateTimeLength.short,
-        yearStyle: yearStyle,
-      ),
-      super(impl);
-
-  DateFormatterX.y(
-    this.impl,
-    this.localeX,
-    icu.DateTimeAlignment? alignment,
-    icu.DateTimeLength? length,
-    icu.YearStyle? yearStyle,
-  ) : formatter = icu.DateFormatter.y(
-        localeX,
-        alignment: alignment,
-        length: length ?? icu.DateTimeLength.short,
-        yearStyle: yearStyle,
       ),
       super(impl);
 
@@ -174,6 +134,20 @@ class DateFormatterUX extends FormatterStandaloneImpl {
     icu.DateTimeLength? length,
     icu.YearStyle? yearStyle,
   ) : formatter = icu.DateFormatter.y(
+        localeX,
+        alignment: alignment,
+        length: length ?? icu.DateTimeLength.short,
+        yearStyle: yearStyle,
+      ),
+      super(impl);
+
+  DateFormatterUX.ym(
+    this.impl,
+    this.localeX,
+    icu.DateTimeAlignment? alignment,
+    icu.DateTimeLength? length,
+    icu.YearStyle? yearStyle,
+  ) : formatter = icu.DateFormatter.ym(
         localeX,
         alignment: alignment,
         length: length ?? icu.DateTimeLength.short,

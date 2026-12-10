@@ -63,11 +63,11 @@ class DateTimeFormat4X extends DateTimeFormatImpl {
   );
 
   @override
-  FormatterImpl ym({
+  FormatterStandaloneImpl ym({
     DateTimeAlignment? alignment,
     DateTimeLength? length,
     YearStyle? yearStyle,
-  }) => DateFormatterX.ym(
+  }) => DateFormatterUX.ym(
     this,
     localeX,
     alignment?.toX,

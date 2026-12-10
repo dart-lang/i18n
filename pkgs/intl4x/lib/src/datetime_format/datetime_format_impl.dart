@@ -44,7 +44,7 @@ abstract class DateTimeFormatImpl {
     YearStyle? yearStyle,
   });
 
-  FormatterImpl ym({
+  FormatterStandaloneImpl ym({
     DateTimeAlignment? alignment,
     DateTimeLength? length,
     YearStyle? yearStyle,
@@ -132,8 +132,9 @@ abstract class FormatterZonedImpl extends ZonedDateTimeFormatter {
 /// A base class for formatters that can format a [DateTime] into a string.
 ///
 /// Most formatters are [DateTimeFormatter]s that can also format with time zone
-/// information. Only the formatters for year and month are standalone and do
-/// not support time zones, returning [DateTimeFormatterStandalone].
+/// information. Only the formatters for year, month, and year-month are
+/// standalone and do not support time zones, returning
+/// [DateTimeFormatterStandalone].
 ///
 /// Example:
 /// {@example ../../../example/docs/datetime_format.dart#year}
