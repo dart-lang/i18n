@@ -73,7 +73,7 @@ final class NumberFormat {
 
   /// Creates a [NumberFormat] instance for compact number formatting.
   ///
-  /// WARNING: Not implemented on native yet.
+  /// WARNING: Not implemented on native yet; throws [UnsupportedError].
   ///
   /// Compact notation is a way to format numbers that are very large or very
   /// small in a more human-readable way, e.g., "1.2M" instead of "1,200,000".
@@ -129,7 +129,7 @@ final class NumberFormat {
 
   /// Creates a [NumberFormat] instance for percent formatting.
   ///
-  /// WARNING: Not implemented on native yet.
+  /// WARNING: Not implemented on native yet; throws [UnsupportedError].
   ///
   /// * [locale]: The locale to use for formatting. Defaults to the system
   ///   locale.
@@ -177,7 +177,7 @@ final class NumberFormat {
 
   /// Creates a [NumberFormat] instance for currency formatting.
   ///
-  /// WARNING: Not implemented on native yet.
+  /// WARNING: Not implemented on native yet; throws [UnsupportedError].
   ///
   /// * [locale]: The locale to use for formatting. Defaults to the system
   ///   locale.
