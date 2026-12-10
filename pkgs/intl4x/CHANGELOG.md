@@ -1,5 +1,9 @@
 ## 2.0.0-wip
 
+- **Breaking**: Change `DateTimeFormat.yearMonth` to return
+  `DateTimeFormatterStandalone` instead of `DateTimeFormatter`, as ICU4X does
+  not support formatting calendar periods (year, month, year-month) with a time
+  zone.
 - **Breaking**: Split `DisplayNames` into typed `DisplayNames.locale(...)` and
   `DisplayNames.region(...)` constructors returning `DisplayNames<T>` with a
   single `.of(T)` method. This avoids eagerly instantiating both ICU4X
