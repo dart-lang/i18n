@@ -17,6 +17,7 @@
 - Fix `Collation` on web (ECMA) overriding the locale's `-u-kn` extension when
   `numeric` is `null`.
 - Fix `NumberFormat` ignoring the `numberingSystem` option on native platforms.
+- Add experimental `formatRange` method to `DateTimeFormat`.
 
 ## 1.0.1
 
