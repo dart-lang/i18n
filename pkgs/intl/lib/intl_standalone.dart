@@ -11,6 +11,7 @@ library;
 import 'dart:io';
 
 import 'intl.dart';
+import 'src/intl_helpers.dart' show canonicalizedSystemLocale;
 
 // TODO(alanknight): The need to do this by forcing the user to specially
 // import a particular library is a horrible hack, only done because there
@@ -22,7 +23,7 @@ import 'intl.dart';
 /// the [Intl.systemLocale] variable.
 Future<String> findSystemLocale() {
   try {
-    Intl.systemLocale = Intl.canonicalizedLocale(Platform.localeName);
+    Intl.systemLocale = canonicalizedSystemLocale(Platform.localeName);
   } catch (e) {
     return Future.value(Intl.systemLocale);
   }
