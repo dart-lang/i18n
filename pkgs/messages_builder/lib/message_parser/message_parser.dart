@@ -14,77 +14,66 @@ class MessageParser {
   static ParameterizedMessage parse(
     String debugString,
     String fileContents,
-    String name, {
-    bool addId = false,
-  }) {
+    String name,
+  ) {
     final node = Parser(name, debugString, fileContents).parse();
     final arguments = <String>[];
-    final message =
-        parseNode(node, arguments, name, addId) ?? StringMessage('');
+    final message = parseNode(node, arguments) ?? StringMessage.literal('');
     final placeholders = arguments.map(Placeholder.new).toList();
     return ParameterizedMessage(message, name, placeholders);
   }
 
-  static Message? parseNode(
-    Node node,
-    List<String> arguments, [
-    String? name,
-    bool addId = false,
-  ]) {
-    final id = addId ? name : null;
+  static Message? parseNode(Node node, List<String> arguments) {
     final submessages = <Message>[];
 
-    // The text and placeholders since the last plural or select, which are
-    // combined into a single [StringMessage].
+    // The text and placeholders since the last plural or select, combined into
+    // a single [StringMessage].
+    final parts = <Object>[];
     final text = StringBuffer();
-    final argPositions = <({int argIndex, int stringIndex})>[];
-    void addText() {
-      if (text.isNotEmpty || argPositions.isNotEmpty) {
-        submessages.add(StringMessage(
-          text.toString(),
-          argPositions: [...argPositions],
-          id: id,
-        ));
+    void flushText() {
+      if (text.isNotEmpty) {
+        parts.add(text.toString());
         text.clear();
-        argPositions.clear();
       }
     }
 
-    for (var child in node.children) {
+    void flushStringMessage() {
+      flushText();
+      if (parts.isNotEmpty) {
+        submessages.add(StringMessage([...parts]));
+        parts.clear();
+      }
+    }
+
+    for (final child in node.children) {
       switch (child.type) {
         case ST.string:
           text.write(child.value!);
-          break;
         case ST.pluralExpr:
-          addText();
-          submessages.add(PluralParser().parse(child, arguments, addId, name));
-          break;
+          flushStringMessage();
+          submessages.add(PluralParser().parse(child, arguments));
         case ST.placeholderExpr:
+          flushText();
           final identifier = child.children
               .firstWhere((element) => element.type == ST.identifier)
               .value!;
           if (!arguments.contains(identifier)) {
             arguments.add(identifier);
           }
-          argPositions.add((
-            argIndex: arguments.indexOf(identifier),
-            stringIndex: text.length,
-          ));
-          break;
+          parts.add(arguments.indexOf(identifier));
         case ST.selectExpr:
-          addText();
-          submessages.add(SelectParser().parse(child, arguments, addId, name));
-          break;
+          flushStringMessage();
+          submessages.add(SelectParser().parse(child, arguments));
         default:
           break;
       }
     }
-    addText();
+    flushStringMessage();
 
     return switch (submessages) {
       [] => null,
       [final message] => message,
-      _ => CombinedMessage(id, submessages),
+      _ => CombinedMessage(submessages),
     };
   }
 }

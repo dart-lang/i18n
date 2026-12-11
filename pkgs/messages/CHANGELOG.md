@@ -5,6 +5,8 @@
 - Apply the `cleaner` passed to `Message.generateString` to each literal
   segment of a `StringMessage`, instead of ignoring it, or throwing, for
   messages with arguments.
+- Replace `MessageList`, `JsonDeserializer`, and `PluralSelector` with a
+  zero-dependency `MessageBundle` and `PluralRule` API using JSON format v1.
 
 ## 0.2.0
 

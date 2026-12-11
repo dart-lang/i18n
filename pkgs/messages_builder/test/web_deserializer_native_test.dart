@@ -5,7 +5,7 @@
 import 'dart:convert';
 
 import 'package:intl/intl.dart' as old_intl;
-import 'package:messages/messages_json.dart';
+import 'package:messages/messages.dart';
 import 'package:messages_builder/arb_parser.dart';
 import 'package:messages_builder/parameterized_message.dart';
 import 'package:messages_serializer/messages_serializer.dart';
@@ -13,38 +13,27 @@ import 'package:test/test.dart';
 
 import 'testarb.arb.dart';
 
-Message intlPluralSelector(
-  num howMany,
-  String locale, {
-  Map<int, Message>? numberCases,
-  Map<int, Message>? wordCases,
-  Message? few,
-  Message? many,
-  required Message other,
-}) {
-  return old_intl.Intl.pluralLogic(
-    howMany,
-    few: few,
-    many: many,
-    zero: numberCases?[0] ?? wordCases?[0],
-    one: numberCases?[1] ?? wordCases?[1],
-    two: numberCases?[2] ?? wordCases?[2],
-    other: other,
-    locale: locale,
-  );
-}
+PluralCategory intlPluralRule(num count, String locale) =>
+    old_intl.Intl.pluralLogic(
+      count,
+      zero: PluralCategory.zero,
+      one: PluralCategory.one,
+      two: PluralCategory.two,
+      few: PluralCategory.few,
+      many: PluralCategory.many,
+      other: PluralCategory.other,
+      locale: locale,
+    );
 
 void main() {
   test('generateMessageFile from Object json', () {
-    final message = StringMessage('Hello World');
+    final message = StringMessage.literal('Hello World');
     final message1 = ParameterizedMessage(message, 'helloWorld', []);
     final messageList = <ParameterizedMessage>[message1];
-    final buffer = JsonSerializer()
-        .serialize('', '', messageList.map((e) => e.message).toList())
-        .data;
-    final messages =
-        JsonDeserializer(buffer).deserialize(intlPluralSelector).messages;
-    expect((messages[0] as StringMessage).value, message.value);
+    final buffer = const JsonSerializer()
+        .serialize('', 'en', messageList.map((e) => e.message).toList());
+    final bundle = MessageBundle.fromJson(buffer, pluralRule: intlPluralRule);
+    expect(bundle.format(0), 'Hello World');
   });
 
   test('generateMessageFile from simple arb JSON', () {
@@ -53,66 +42,45 @@ void main() {
       'helloWorld': 'Hello World'
     };
     final parsed = ArbParser().parseMessageFile(arb);
-    final buffer = JsonSerializer()
-        .serialize('', '', parsed.messages.map((e) => e.message).toList())
-        .data;
-    final messages =
-        JsonDeserializer(buffer).deserialize(intlPluralSelector).messages;
-    expect((messages[0] as StringMessage).value, 'Hello World');
+    final buffer = const JsonSerializer()
+        .serialize('', 'en', parsed.messages.map((e) => e.message).toList());
+    final bundle = MessageBundle.fromJson(buffer, pluralRule: intlPluralRule);
+    expect(bundle.format(0), 'Hello World');
   });
+
   test('generateMessageFile from simple arb JSON with placeholder', () {
     final arb = <String, dynamic>{
       '@@locale': 'en',
       'helloWorld': 'Hello {name}'
     };
     final parsed = ArbParser().parseMessageFile(arb);
-    final buffer = JsonSerializer()
-        .serialize('', '', parsed.messages.map((e) => e.message).toList())
-        .data;
-    final messages =
-        JsonDeserializer(buffer).deserialize(intlPluralSelector).messages;
-    expect((messages[0] as StringMessage).value, 'Hello ');
-    expect(
-      (messages[0] as StringMessage).argPositions,
-      [(argIndex: 0, stringIndex: 6)],
-    );
+    final buffer = const JsonSerializer()
+        .serialize('', 'en', parsed.messages.map((e) => e.message).toList());
+    final bundle = MessageBundle.fromJson(buffer, pluralRule: intlPluralRule);
+    expect((bundle.messageAt(0) as StringMessage).parts, ['Hello ', 0]);
+    expect(bundle.format(0, ['Ada']), 'Hello Ada');
   });
+
   test('generateMessageFile from simple arb JSON with only placeholders', () {
     final arb = <String, dynamic>{
       '@@locale': 'en',
       'helloWorld': '{greeting}{space}{name}'
     };
     final parsed = ArbParser().parseMessageFile(arb);
-    final buffer = JsonSerializer()
-        .serialize('', '', parsed.messages.map((e) => e.message).toList())
-        .data;
-    final messages =
-        JsonDeserializer(buffer).deserialize(intlPluralSelector).messages;
-    expect((messages[0] as StringMessage).value, '');
-    expect(
-      (messages[0] as StringMessage).argPositions,
-      [
-        (argIndex: 0, stringIndex: 0),
-        (argIndex: 1, stringIndex: 0),
-        (argIndex: 2, stringIndex: 0),
-      ],
-    );
+    final buffer = const JsonSerializer()
+        .serialize('', 'en', parsed.messages.map((e) => e.message).toList());
+    final bundle = MessageBundle.fromJson(buffer, pluralRule: intlPluralRule);
+    expect((bundle.messageAt(0) as StringMessage).parts, [0, 1, 2]);
+    expect(bundle.format(0, ['Hi', ' ', 'Ada']), 'Hi Ada');
   });
 
   test('generateMessageFile from complex arb JSON', () {
     final arb = jsonDecode(arbFile) as Map<String, dynamic>;
     final parsed = ArbParser().parseMessageFile(arb);
-    final buffer = JsonSerializer()
-        .serialize('', '', parsed.messages.map((e) => e.message).toList())
-        .data;
-    final messages =
-        JsonDeserializer(buffer).deserialize(intlPluralSelector).messages;
-    expect(
-        messages[2].generateString(
-          ['female', 'b'],
-          pluralSelector: intlPluralSelector,
-        ),
-        'test One new message');
+    final buffer = const JsonSerializer()
+        .serialize('', 'en', parsed.messages.map((e) => e.message).toList());
+    final bundle = MessageBundle.fromJson(buffer, pluralRule: intlPluralRule);
+    expect(bundle.format(2, ['female', 'b']), 'test One new message');
   });
 
   test('Key with spaces is not ok', () {

@@ -13,6 +13,8 @@
 - The hash in the data files now only depends on the message names and
   placeholders of the template, so updating translations does not change the
   generated code.
+- Adapt parser and code generation to `MessageBundle`, `PluralRule`, and JSON
+  format v1.
 
 ## 0.2.1
 

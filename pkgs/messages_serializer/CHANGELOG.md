@@ -2,6 +2,8 @@
 
 - Adapt to output data files to assets.
 - Allow `intl: ^0.20.0`.
+- Simplify `JsonSerializer` to emit compact JSON format v1 without IDs or
+  index remapping.
 
 ## 0.2.1
 
