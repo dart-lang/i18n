@@ -1,5 +1,9 @@
-## 1.0.2-wip
+## 2.0.0-wip
 
+- **Breaking**: Unify `DateTimeFormat` and `DateTimeFormatterStandalone` into
+  `DateTimeFormat` as the base formatter class (hosting all static factories),
+  rename `DateTimeFormatter` to `ZoneableDateTimeFormat`, and rename
+  `ZonedDateTimeFormatter` to `ZonedDateTimeFormat`.
 - Export `NumberingSystem` from `package:intl4x/number_format.dart`.
 - Fix `YearStyle.withEra` on web (ECMA) formatting a 2-digit year instead of a
   full year when `length` is `DateTimeLength.short` or omitted.

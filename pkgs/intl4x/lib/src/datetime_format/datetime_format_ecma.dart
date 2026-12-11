@@ -172,27 +172,27 @@ class _FormatterECMA extends FormatterImpl {
           .formatRange(start.js, end.js);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneLong() =>
+  ZonedDateTimeFormat withTimeZoneLong() =>
       _FormatterZonedECMA(TimeZoneType.long, this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneLongGeneric() =>
+  ZonedDateTimeFormat withTimeZoneLongGeneric() =>
       _FormatterZonedECMA(TimeZoneType.longGeneric, this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneLongOffset() =>
+  ZonedDateTimeFormat withTimeZoneLongOffset() =>
       _FormatterZonedECMA(TimeZoneType.longOffset, this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneShort() =>
+  ZonedDateTimeFormat withTimeZoneShort() =>
       _FormatterZonedECMA(TimeZoneType.short, this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneShortGeneric() =>
+  ZonedDateTimeFormat withTimeZoneShortGeneric() =>
       _FormatterZonedECMA(TimeZoneType.shortGeneric, this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneShortOffset() =>
+  ZonedDateTimeFormat withTimeZoneShortOffset() =>
       _FormatterZonedECMA(TimeZoneType.shortOffset, this);
 }
 

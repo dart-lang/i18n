@@ -4,6 +4,7 @@
 
 import 'package:meta/meta.dart';
 
+import '../find_locale.dart';
 import '../locale/locale.dart';
 import '../test_checker.dart' show isInTest;
 import '../utils.dart';
@@ -12,6 +13,8 @@ import 'datetime_format_stub.dart'
     if (dart.library.js_interop) 'datetime_format_ecma.dart';
 import 'datetime_format_stub_4x.dart'
     if (dart.library.ffi) 'icu4x/datetime_format_4x.dart';
+
+part 'datetime_format.dart';
 
 /// This is an intermediate to defer to the actual implementations of
 /// datetime formatting.
@@ -91,7 +94,7 @@ abstract class DateTimeFormatImpl {
   });
 }
 
-abstract class FormatterStandaloneImpl extends DateTimeFormatterStandalone {
+abstract class FormatterStandaloneImpl extends DateTimeFormat {
   final DateTimeFormatImpl _impl;
 
   FormatterStandaloneImpl(this._impl);
@@ -120,11 +123,11 @@ abstract class FormatterStandaloneImpl extends DateTimeFormatterStandalone {
 }
 
 abstract class FormatterImpl extends FormatterStandaloneImpl
-    implements DateTimeFormatter {
+    implements ZoneableDateTimeFormat {
   FormatterImpl(super.impl);
 }
 
-abstract class FormatterZonedImpl extends ZonedDateTimeFormatter {
+abstract class FormatterZonedImpl extends ZonedDateTimeFormat {
   final DateTimeFormatImpl _impl;
   final TimeZoneType timeZoneType;
 
@@ -140,67 +143,4 @@ abstract class FormatterZonedImpl extends ZonedDateTimeFormatter {
       return formatInternal(datetime, timeZone);
     }
   }
-}
-
-/// A base class for formatters that can format a [DateTime] into a string.
-///
-/// Most formatters are [DateTimeFormatter]s that can also format with time zone
-/// information. Only the formatters for year and month are standalone and do
-/// not support time zones, returning [DateTimeFormatterStandalone].
-///
-/// Example:
-/// {@example ../../../example/docs/datetime_format.dart#year}
-sealed class DateTimeFormatterStandalone {
-  /// Formats the given [datetime] into a string according to the formatter's
-  /// configured locale and options.
-  String format(DateTime datetime);
-
-  /// Formats the given date range from [start] to [end] into a string according
-  /// to the formatter's configured locale and options.
-  @experimental
-  String formatRange(DateTime start, DateTime end);
-}
-
-/// Formatters that can format a [DateTime] with time zone information.
-///
-/// This class extends [DateTimeFormatterStandalone] and provides additional
-/// methods to format dates and times with time zone information.
-///
-/// Example:
-/// {@example ../../../example/docs/datetime_format.dart#year_month_day}
-sealed class DateTimeFormatter extends DateTimeFormatterStandalone {
-  /// Returns a [ZonedDateTimeFormatter] that formats the datetime with a
-  /// short time zone name.
-  ZonedDateTimeFormatter withTimeZoneShort();
-
-  /// Returns a [ZonedDateTimeFormatter] that formats the datetime with a
-  /// long time zone name.
-  ZonedDateTimeFormatter withTimeZoneLong();
-
-  /// Returns a [ZonedDateTimeFormatter] that formats the datetime with a
-  /// short localized GMT format (e.g. "GMT-8").
-  ZonedDateTimeFormatter withTimeZoneShortOffset();
-
-  /// Returns a [ZonedDateTimeFormatter] that formats the datetime with a
-  /// long localized GMT format (e.g. "GMT-08:00").
-  ZonedDateTimeFormatter withTimeZoneLongOffset();
-
-  /// Returns a [ZonedDateTimeFormatter] that formats the datetime with a
-  /// short generic non-location format (e.g. "PT").
-  ZonedDateTimeFormatter withTimeZoneShortGeneric();
-
-  /// Returns a [ZonedDateTimeFormatter] that formats the datetime with a
-  /// long generic non-location format (e.g. "Pacific Time").
-  ZonedDateTimeFormatter withTimeZoneLongGeneric();
-}
-
-/// A base class for formatters that can format a [DateTime] and time zone
-/// string into a string.
-///
-/// Example:
-/// {@example ../../../example/docs/datetime_format.dart#datetime_format}
-sealed class ZonedDateTimeFormatter {
-  /// Formats the given [datetime] and [timeZone] into a string according to the
-  /// formatter's configured locale and options.
-  String format(DateTime datetime, String timeZone);
 }

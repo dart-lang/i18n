@@ -182,25 +182,25 @@ class DateFormatterX extends FormatterImpl {
       rangeFormatter.formatIso(start.toX.$1, end.toX.$1);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneShort() => DateFormatterZonedX.short(this);
+  ZonedDateTimeFormat withTimeZoneShort() => DateFormatterZonedX.short(this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneLong() => DateFormatterZonedX.long(this);
+  ZonedDateTimeFormat withTimeZoneLong() => DateFormatterZonedX.long(this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneShortOffset() =>
+  ZonedDateTimeFormat withTimeZoneShortOffset() =>
       DateFormatterZonedX.shortOffset(this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneLongOffset() =>
+  ZonedDateTimeFormat withTimeZoneLongOffset() =>
       DateFormatterZonedX.longOffset(this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneShortGeneric() =>
+  ZonedDateTimeFormat withTimeZoneShortGeneric() =>
       DateFormatterZonedX.shortGeneric(this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneLongGeneric() =>
+  ZonedDateTimeFormat withTimeZoneLongGeneric() =>
       DateFormatterZonedX.longGeneric(this);
 }
 
