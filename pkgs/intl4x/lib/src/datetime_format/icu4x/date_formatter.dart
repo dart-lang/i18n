@@ -9,18 +9,15 @@
 
 import 'package:icu4x/icu4x.dart' as icu;
 
-import '../../locale/locale_4x.dart';
+import '../../locale/locale.dart' show CalendarJsName;
 import '../datetime_format_impl.dart';
 import '../datetime_format_options.dart';
 import 'datetime_format_4x.dart';
 
-icu.Locale _localeWithCalendar(
-  DateTimeFormatImpl impl,
-  icu.Locale localeX,
-  Calendar? calendar,
-) => calendar == null
+icu.Locale _localeWithCalendar(icu.Locale localeX, Calendar? calendar) =>
+    calendar == null
     ? localeX
-    : (impl.locale.withCalendar(calendar) as Locale4x).get4X;
+    : (localeX.clone()..setUnicodeExtension('ca', calendar.jsName));
 
 /// Wraps an [icu.DateFormatterGregorian].
 abstract class DateFormatterGregorianX extends FormatterImpl {
@@ -146,7 +143,7 @@ final class _DateFormatterGregorianD extends DateFormatterGregorianX {
   @override
   DateTimeFormatter withCalendar([Calendar? calendar]) => DateFormatterX.d(
     impl,
-    _localeWithCalendar(impl, localeX, calendar),
+    _localeWithCalendar(localeX, calendar),
     alignment,
     length,
   );
@@ -166,11 +163,8 @@ final class _DateFormatterGregorianE extends DateFormatterGregorianX {
       icu.DateRangeFormatterGregorian.e(localeX, length);
 
   @override
-  DateTimeFormatter withCalendar([Calendar? calendar]) => DateFormatterX.e(
-    impl,
-    _localeWithCalendar(impl, localeX, calendar),
-    length,
-  );
+  DateTimeFormatter withCalendar([Calendar? calendar]) =>
+      DateFormatterX.e(impl, _localeWithCalendar(localeX, calendar), length);
 }
 
 final class _DateFormatterGregorianMd extends DateFormatterGregorianX {
@@ -203,7 +197,7 @@ final class _DateFormatterGregorianMd extends DateFormatterGregorianX {
   @override
   DateTimeFormatter withCalendar([Calendar? calendar]) => DateFormatterX.md(
     impl,
-    _localeWithCalendar(impl, localeX, calendar),
+    _localeWithCalendar(localeX, calendar),
     alignment,
     length,
   );
@@ -239,7 +233,7 @@ final class _DateFormatterGregorianMde extends DateFormatterGregorianX {
   @override
   DateTimeFormatter withCalendar([Calendar? calendar]) => DateFormatterX.mde(
     impl,
-    _localeWithCalendar(impl, localeX, calendar),
+    _localeWithCalendar(localeX, calendar),
     alignment,
     length,
   );
@@ -279,7 +273,7 @@ final class _DateFormatterGregorianYm extends DateFormatterGregorianX {
   @override
   DateTimeFormatter withCalendar([Calendar? calendar]) => DateFormatterX.ym(
     impl,
-    _localeWithCalendar(impl, localeX, calendar),
+    _localeWithCalendar(localeX, calendar),
     alignment,
     length,
     yearStyle,
@@ -320,7 +314,7 @@ final class _DateFormatterGregorianYmd extends DateFormatterGregorianX {
   @override
   DateTimeFormatter withCalendar([Calendar? calendar]) => DateFormatterX.ymd(
     impl,
-    _localeWithCalendar(impl, localeX, calendar),
+    _localeWithCalendar(localeX, calendar),
     alignment,
     length,
     yearStyle,
@@ -361,7 +355,7 @@ final class _DateFormatterGregorianYmde extends DateFormatterGregorianX {
   @override
   DateTimeFormatter withCalendar([Calendar? calendar]) => DateFormatterX.ymde(
     impl,
-    _localeWithCalendar(impl, localeX, calendar),
+    _localeWithCalendar(localeX, calendar),
     alignment,
     length,
     yearStyle,
@@ -433,7 +427,7 @@ final class _DateFormatterGregorianM extends DateFormatterGregorianUX {
   DateTimeFormatterStandalone withCalendar([Calendar? calendar]) =>
       DateFormatterUX.m(
         impl,
-        _localeWithCalendar(impl, localeX, calendar),
+        _localeWithCalendar(localeX, calendar),
         alignment,
         length,
       );
@@ -474,7 +468,7 @@ final class _DateFormatterGregorianY extends DateFormatterGregorianUX {
   DateTimeFormatterStandalone withCalendar([Calendar? calendar]) =>
       DateFormatterUX.y(
         impl,
-        _localeWithCalendar(impl, localeX, calendar),
+        _localeWithCalendar(localeX, calendar),
         alignment,
         length,
         yearStyle,
@@ -655,7 +649,7 @@ final class _DateFormatterD extends DateFormatterX {
       ? this
       : _DateFormatterD(
           impl,
-          _localeWithCalendar(impl, localeX, calendar),
+          _localeWithCalendar(localeX, calendar),
           alignment,
           length,
         );
@@ -678,11 +672,7 @@ final class _DateFormatterE extends DateFormatterX {
   @override
   DateTimeFormatter withCalendar([Calendar? calendar]) => calendar == null
       ? this
-      : _DateFormatterE(
-          impl,
-          _localeWithCalendar(impl, localeX, calendar),
-          length,
-        );
+      : _DateFormatterE(impl, _localeWithCalendar(localeX, calendar), length);
 }
 
 final class _DateFormatterMd extends DateFormatterX {
@@ -711,7 +701,7 @@ final class _DateFormatterMd extends DateFormatterX {
       ? this
       : _DateFormatterMd(
           impl,
-          _localeWithCalendar(impl, localeX, calendar),
+          _localeWithCalendar(localeX, calendar),
           alignment,
           length,
         );
@@ -743,7 +733,7 @@ final class _DateFormatterMde extends DateFormatterX {
       ? this
       : _DateFormatterMde(
           impl,
-          _localeWithCalendar(impl, localeX, calendar),
+          _localeWithCalendar(localeX, calendar),
           alignment,
           length,
         );
@@ -783,7 +773,7 @@ final class _DateFormatterYm extends DateFormatterX {
       ? this
       : _DateFormatterYm(
           impl,
-          _localeWithCalendar(impl, localeX, calendar),
+          _localeWithCalendar(localeX, calendar),
           alignment,
           length,
           yearStyle,
@@ -824,7 +814,7 @@ final class _DateFormatterYmd extends DateFormatterX {
       ? this
       : _DateFormatterYmd(
           impl,
-          _localeWithCalendar(impl, localeX, calendar),
+          _localeWithCalendar(localeX, calendar),
           alignment,
           length,
           yearStyle,
@@ -866,7 +856,7 @@ final class _DateFormatterYmde extends DateFormatterX {
       ? this
       : _DateFormatterYmde(
           impl,
-          _localeWithCalendar(impl, localeX, calendar),
+          _localeWithCalendar(localeX, calendar),
           alignment,
           length,
           yearStyle,
@@ -934,7 +924,7 @@ final class _DateFormatterM extends DateFormatterUX {
       ? this
       : _DateFormatterM(
           impl,
-          _localeWithCalendar(impl, localeX, calendar),
+          _localeWithCalendar(localeX, calendar),
           alignment,
           length,
         );
@@ -975,7 +965,7 @@ final class _DateFormatterY extends DateFormatterUX {
       ? this
       : _DateFormatterY(
           impl,
-          _localeWithCalendar(impl, localeX, calendar),
+          _localeWithCalendar(localeX, calendar),
           alignment,
           length,
           yearStyle,

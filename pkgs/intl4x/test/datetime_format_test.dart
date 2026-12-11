@@ -395,7 +395,7 @@ void main() {
         'default uses Gregorian calendar even if locale sets another',
         () => expect(
           DateTimeFormat.yearMonthDay(
-            locale: Locale.parse('en-US').withCalendar(Calendar.japanese),
+            locale: Locale.parse('en-US-u-ca-japanese'),
           ).format(dateTime),
           '6/18/25',
         ),
@@ -405,9 +405,7 @@ void main() {
         'calendar - chinese via locale extension',
         () => expect(
           DateTimeFormat.yearMonthDay(
-            locale: Locale.parse(
-              'en-US',
-            ).withCalendar(Calendar.traditionalChinese),
+            locale: Locale.parse('en-US-u-ca-chinese'),
           ).withCalendar().format(dateTime),
           '5/23/2025',
         ),
@@ -427,7 +425,7 @@ void main() {
         'calendar - japanese',
         () => expect(
           DateTimeFormat.yearMonthDay(
-            locale: Locale.parse('en-US').withCalendar(Calendar.japanese),
+            locale: Locale.parse('en-US-u-ca-japanese'),
           ).withCalendar().format(dateTime),
           '6/18/7 R',
         ),
