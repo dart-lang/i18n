@@ -44,28 +44,42 @@ final class PluralRules {
 
   /// Returns the appropriate plural form for [count] among the options.
   ///
-  /// Evaluates the locale's plural category for [count] and returns the
-  /// corresponding value ([zero], [one], [two], [few], [many]), falling back to
-  /// [other] if that category value is not specified.
+  /// If [exact] contains [count] as a key, its value is returned directly
+  /// before evaluating the locale's plural rules (mirroring ICU MessageFormat
+  /// explicit numeric cases like `=0`, `=1`, or `=2`). Exact matches compare
+  /// against the raw [count] regardless of formatting options like [Digits]
+  /// and are evaluated even under test stubbing, as they do not depend on
+  /// locale data.
+  ///
+  /// Otherwise, evaluates the locale's plural category for [count] and returns
+  /// the corresponding value ([zero], [one], [two], [few], [many]), falling
+  /// back to [other] if that category value is not specified.
   ///
   /// Example for English (`en-US`):
   /// {@example ../../../example/docs/plural_rules.dart#plural_rules}
   T select<T extends Object?>(
     num count, {
+    Map<num, T>? exact,
     T? zero,
     T? one,
     T? two,
     T? few,
     T? many,
     required T other,
-  }) => isInTest
-      ? other
-      : switch (_pluralRulesImpl.selectImpl(count)) {
-          PluralCategory.zero => zero ?? other,
-          PluralCategory.one => one ?? other,
-          PluralCategory.two => two ?? other,
-          PluralCategory.few => few ?? other,
-          PluralCategory.many => many ?? other,
-          PluralCategory.other => other,
-        };
+  }) {
+    if (exact != null && exact.containsKey(count)) {
+      return exact[count] as T;
+    }
+    if (isInTest) {
+      return other;
+    }
+    return switch (_pluralRulesImpl.selectImpl(count)) {
+      PluralCategory.zero => zero ?? other,
+      PluralCategory.one => one ?? other,
+      PluralCategory.two => two ?? other,
+      PluralCategory.few => few ?? other,
+      PluralCategory.many => many ?? other,
+      PluralCategory.other => other,
+    };
+  }
 }

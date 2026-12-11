@@ -1,5 +1,7 @@
 ## 1.0.2-wip
 
+- Add optional `exact` map parameter to `PluralRules.select` for exact numeric
+  matches.
 - Export `NumberingSystem` from `package:intl4x/number_format.dart`.
 - Fix `YearStyle.withEra` on web (ECMA) formatting a 2-digit year instead of a
   full year when `length` is `DateTimeLength.short` or omitted.
