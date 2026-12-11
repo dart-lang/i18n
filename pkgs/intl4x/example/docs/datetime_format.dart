@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
+import 'package:checks/checks.dart';
 import 'package:intl4x/datetime_format.dart';
-import 'package:test/test.dart';
 
 void main() {
   {
@@ -14,131 +14,125 @@ void main() {
       locale: Locale.parse('en'),
       length: DateTimeLength.long,
     ).withTimeZoneLong();
-    expect(
+    check(
       formatter.format(dateTime, timeZone),
-      'July 1, 2024 at 8:50:07 AM Central European Summer Time',
-    );
+    ).equals('July 1, 2024 at 8:50:07 AM Central European Summer Time');
     // #endregion datetime_format
   }
   {
     // #region time_fr
     final date = DateTime(2021, 12, 17, 4, 0, 42);
-    expect(
+    check(
       DateTimeFormat.time(locale: Locale.parse('fr')).format(date),
-      '04:00:42',
-    );
+    ).equals('04:00:42');
     // #endregion time_fr
   }
   {
     // #region day
     final date = DateTime(2021, 12, 17, 4, 0, 42);
-    expect(DateTimeFormat.day(locale: Locale.parse('en')).format(date), '17');
+    check(
+      DateTimeFormat.day(locale: Locale.parse('en')).format(date),
+    ).equals('17');
     // #endregion day
   }
   {
     // #region weekday
     final date = DateTime(2021, 12, 17, 4, 0, 42);
-    expect(
+    check(
       DateTimeFormat.weekday(locale: Locale.parse('en')).format(date),
-      'Fri',
-    );
+    ).equals('Fri');
     // #endregion weekday
   }
   {
     // #region month
     final date = DateTime(2021, 12, 17, 4, 0, 42);
-    expect(DateTimeFormat.month(locale: Locale.parse('en')).format(date), '12');
+    check(
+      DateTimeFormat.month(locale: Locale.parse('en')).format(date),
+    ).equals('12');
     // #endregion month
   }
   {
     // #region month_day
     final date = DateTime(2021, 12, 17, 4, 0, 42);
-    expect(
+    check(
       DateTimeFormat.monthDay(locale: Locale.parse('en')).format(date),
-      '12/17',
-    );
+    ).equals('12/17');
     // #endregion month_day
   }
   {
     // #region month_day_weekday
     final date = DateTime(2021, 12, 17, 4, 0, 42);
-    expect(
+    check(
       DateTimeFormat.monthDayWeekday(locale: Locale.parse('en')).format(date),
-      'Fri, 12/17',
-    );
+    ).equals('Fri, 12/17');
     // #endregion month_day_weekday
   }
   {
     // #region year
     final date = DateTime(2021, 12, 17, 4, 0, 42);
-    expect(DateTimeFormat.year(locale: Locale.parse('en')).format(date), '21');
+    check(
+      DateTimeFormat.year(locale: Locale.parse('en')).format(date),
+    ).equals('21');
     // #endregion year
   }
   {
     // #region year_month
     final date = DateTime(2021, 12, 17, 4, 0, 42);
-    expect(
+    check(
       DateTimeFormat.yearMonth(locale: Locale.parse('en')).format(date),
-      '12/21',
-    );
+    ).equals('12/21');
     // #endregion year_month
   }
   {
     // #region year_month_day
     final date = DateTime(2021, 12, 17, 4, 0, 42);
-    expect(
+    check(
       DateTimeFormat.yearMonthDay(locale: Locale.parse('en')).format(date),
-      '12/17/21',
-    );
+    ).equals('12/17/21');
     // #endregion year_month_day
   }
   {
     // #region year_month_day_weekday
     final date = DateTime(2021, 12, 17, 4, 0, 42);
-    expect(
+    check(
       DateTimeFormat.yearMonthDayWeekday(
         locale: Locale.parse('en'),
       ).format(date),
-      'Fri, 12/17/21',
-    );
+    ).equals('Fri, 12/17/21');
     // #endregion year_month_day_weekday
   }
   {
     // #region month_day_time
     final date = DateTime(2021, 12, 17, 4, 0, 42);
-    expect(
+    check(
       DateTimeFormat.monthDayTime(locale: Locale.parse('en')).format(date),
-      '12/17, 4:00:42 AM',
-    );
+    ).equals('12/17, 4:00:42 AM');
     // #endregion month_day_time
   }
   {
     // #region year_month_day_time
     final date = DateTime(2021, 12, 17, 4, 0, 42);
-    expect(
+    check(
       DateTimeFormat.yearMonthDayTime(locale: Locale.parse('en')).format(date),
-      '12/17/21, 4:00:42 AM',
-    );
+    ).equals('12/17/21, 4:00:42 AM');
     // #endregion year_month_day_time
   }
   {
     // #region year_month_day_weekday_time
     final date = DateTime(2021, 12, 17, 4, 0, 42);
-    expect(
+    check(
       DateTimeFormat.yearMonthDayWeekdayTime(
         locale: Locale.parse('en'),
       ).format(date),
-      'Fri, 12/17/21, 4:00:42 AM',
-    );
+    ).equals('Fri, 12/17/21, 4:00:42 AM');
     // #endregion year_month_day_weekday_time
   }
   {
     // #region time
     final date = DateTime(2021, 12, 17, 4, 0, 42);
-    expect(
+    check(
       DateTimeFormat.time(locale: Locale.parse('en')).format(date),
-      '4:00:42 AM',
-    );
+    ).equals('4:00:42 AM');
     // #endregion time
   }
 }

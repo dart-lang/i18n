@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
+import 'package:checks/checks.dart';
 import 'package:intl4x/case_mapping.dart';
-import 'package:test/test.dart';
 
 import '../example/docs/case_mapping.dart' as doc_examples;
 import 'utils.dart';
@@ -16,12 +16,12 @@ void main() {
     final trTR = Locale.parse('tr-TR');
     final ltLT = Locale.parse('lt-LT');
 
-    expect('İstanbul'.toLocaleLowerCase(enUS), 'i̇stanbul');
-    expect('İstanbul'.toLocaleLowerCase(trTR), 'istanbul');
-    expect('ALPHABET'.toLocaleLowerCase(enUS), 'alphabet');
+    check('İstanbul'.toLocaleLowerCase(enUS)).equals('i̇stanbul');
+    check('İstanbul'.toLocaleLowerCase(trTR)).equals('istanbul');
+    check('ALPHABET'.toLocaleLowerCase(enUS)).equals('alphabet');
 
-    expect('\u0130'.toLocaleLowerCase(Locale.parse('tr')), 'i');
-    expect('\u0130'.toLocaleLowerCase(enUS), isNot('i'));
+    check('\u0130'.toLocaleLowerCase(Locale.parse('tr'))).equals('i');
+    check('\u0130'.toLocaleLowerCase(enUS)).not(.it()..equals('i'));
 
     final locales = [
       'tr',
@@ -31,7 +31,7 @@ void main() {
       'tr-x-turkish',
     ].map(Locale.parse);
     for (final locale in locales) {
-      expect('\u0130'.toLocaleLowerCase(locale), 'i');
+      check('\u0130'.toLocaleLowerCase(locale)).equals('i');
     }
 
     // --- Lithuanian Testing ---
@@ -40,20 +40,19 @@ void main() {
     // in standard Lithuanian orthography in the same way as Turkish.
     // So, we expect standard Unicode casing behavior.
 
-    expect('Lietuva'.toLocaleLowerCase(ltLT), 'lietuva');
-    expect('lietuva'.toLocaleUpperCase(ltLT), 'LIETUVA');
+    check('Lietuva'.toLocaleLowerCase(ltLT)).equals('lietuva');
+    check('lietuva'.toLocaleUpperCase(ltLT)).equals('LIETUVA');
 
     // Test a common character that might have locale-specific casing rules
     // in other languages but should be standard in Lithuanian.
-    expect('Ė'.toLocaleLowerCase(ltLT), 'ė'); // Ė (U+0116) to ė (U+0117)
-    expect('ė'.toLocaleUpperCase(ltLT), 'Ė');
+    check('Ė'.toLocaleLowerCase(ltLT)).equals('ė'); // Ė (U+0116) to ė (U+0117)
+    check('ė'.toLocaleUpperCase(ltLT)).equals('Ė');
 
     // Ensure that Turkish-specific behavior does NOT apply to Lithuanian
-    expect(
-      '\u0130'.toLocaleLowerCase(ltLT),
+    check('\u0130'.toLocaleLowerCase(ltLT)).equals(
       '\u0130'.toLocaleLowerCase(enUS),
     ); // Dotted I should behave like in English
-    expect('I'.toLocaleLowerCase(ltLT), 'i'); // Regular I to i
-    expect('i'.toLocaleUpperCase(ltLT), 'I'); // Regular i to I
+    check('I'.toLocaleLowerCase(ltLT)).equals('i'); // Regular I to i
+    check('i'.toLocaleUpperCase(ltLT)).equals('I'); // Regular i to I
   });
 }

@@ -27,6 +27,7 @@ dependencies:
 
 dev_dependencies:
   args: ^2.7.0
+  checks: ^0.4.0
   dart_flutter_team_lints: ^3.5.2
   dart_style: ^3.1.13
   test: ^1.32.0
