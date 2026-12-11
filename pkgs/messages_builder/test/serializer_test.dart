@@ -4,7 +4,7 @@
 
 import 'package:intl/intl.dart' as old_intl;
 import 'package:messages/messages.dart';
-import 'package:messages_serializer/messages_serializer.dart';
+import 'package:messages_builder/serializer.dart';
 import 'package:test/test.dart';
 
 PluralCategory intlPluralRule(num count, String locale) =>

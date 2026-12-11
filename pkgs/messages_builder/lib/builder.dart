@@ -5,7 +5,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:messages_serializer/messages_serializer.dart';
 import 'package:path/path.dart' as p;
 
 import 'arb_parser.dart';
@@ -14,6 +13,7 @@ import 'generation_options.dart';
 import 'located_message_file.dart';
 import 'message_family.dart';
 import 'message_file.dart';
+import 'serializer.dart';
 
 /// Builds `.json` message data files and `.g.dart` accessor classes from ARB
 /// input files in a single pass.
