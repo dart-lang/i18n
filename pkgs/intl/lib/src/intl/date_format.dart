@@ -419,7 +419,7 @@ class DateFormat {
   }
 
   DateTime _parseLoose(String inputString, bool utc) {
-    var dateFields = DateBuilder(locale, dateTimeConstructor);
+    var dateFields = DateBuilder(locale, dateTimeConstructor, strict: true);
     if (utc) dateFields.utc = true;
     var stack = StringStack(inputString);
     for (var field in _formatFields) {
@@ -464,7 +464,7 @@ class DateFormat {
   DateTime _parse(String inputString, {bool utc = false, bool strict = false}) {
     // TODO(alanknight): The Closure code refers to special parsing of numeric
     // values with no delimiters, which we currently don't do. Should we?
-    var dateFields = DateBuilder(locale, dateTimeConstructor);
+    var dateFields = DateBuilder(locale, dateTimeConstructor, strict: strict);
     if (utc) dateFields.utc = true;
     dateFields.dateOnly = dateOnly;
     var stack = StringStack(inputString);

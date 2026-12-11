@@ -304,14 +304,12 @@ class _DateFormatPatternField extends _DateFormatField {
           parseEra(input);
           break; // era
         case 'h':
-          parse1To12Hours(input, builder);
+        case 'K':
+          parse12HourField(input, builder);
           break;
         case 'H':
           handleNumericField(input, builder.setHour);
           break; // hour 0-23
-        case 'K':
-          handleNumericField(input, builder.setHour);
-          break; //hour 0-11
         case 'k':
           handleNumericField(input, builder.setHour, -1);
           break; //hr 1-24
@@ -557,9 +555,16 @@ class _DateFormatPatternField extends _DateFormatField {
     return padTo(width, hours);
   }
 
-  void parse1To12Hours(StringStack input, DateBuilder dateFields) {
-    handleNumericField(input, dateFields.setHour);
-    if (dateFields.hour == 12) dateFields.hour = 0;
+  void parse12HourField(StringStack input, DateBuilder dateFields) {
+    var hour = _nextInteger(
+      input,
+      parent.digitMatcher,
+      parent.localeZeroCodeUnit,
+    );
+    if (pattern[0] == 'h' && hour == 12) hour = 0;
+    // Both fields have zero-based hours after mapping 12 AM/PM to zero.
+    if (dateFields.strict && hour > 11) throwFormatException(input);
+    dateFields.setHour(hour);
   }
 
   String format0To11Hours(DateTime date) {
