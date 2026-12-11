@@ -4,6 +4,8 @@
   non-Gregorian calendar data can be tree-shaken on native platforms. Chain
   `.withCalendar([Calendar? calendar])` on a formatter to opt into a specific
   calendar or the locale's calendar.
+- **Breaking**: Remove `Locale.withCalendar`; pass the calendar to
+  `DateTimeFormatter.withCalendar` instead.
 - Export `NumberingSystem` from `package:intl4x/number_format.dart`.
 - Fix `YearStyle.withEra` on web (ECMA) formatting a 2-digit year instead of a
   full year when `length` is `DateTimeLength.short` or omitted.

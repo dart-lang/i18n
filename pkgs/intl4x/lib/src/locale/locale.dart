@@ -30,9 +30,6 @@ abstract class Locale {
   /// Constructs a [Locale] by parsing a BCP47 language tag.
   static Locale parse(String s) => parseLocale(s);
 
-  /// Returns a new `Locale` with the given `calendar`.
-  Locale withCalendar(Calendar calendar);
-
   /// Returns a new `Locale` with the given [system].
   Locale withNumberingSystem(NumberingSystem system);
 

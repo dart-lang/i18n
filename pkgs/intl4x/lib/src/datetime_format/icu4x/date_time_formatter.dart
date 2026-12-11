@@ -4,18 +4,15 @@
 
 import 'package:icu4x/icu4x.dart' as icu;
 
-import '../../locale/locale_4x.dart';
+import '../../locale/locale.dart' show CalendarJsName;
 import '../datetime_format_impl.dart';
 import '../datetime_format_options.dart';
 import 'datetime_format_4x.dart';
 
-icu.Locale _localeWithCalendar(
-  DateTimeFormatImpl impl,
-  icu.Locale localeX,
-  Calendar? calendar,
-) => calendar == null
+icu.Locale _localeWithCalendar(icu.Locale localeX, Calendar? calendar) =>
+    calendar == null
     ? localeX
-    : (impl.locale.withCalendar(calendar) as Locale4x).get4X;
+    : (localeX.clone()..setUnicodeExtension('ca', calendar.jsName));
 
 /// Wraps an [icu.DateTimeFormatterGregorian].
 abstract class DateTimeFormatterGregorianX extends FormatterImpl {
@@ -109,7 +106,7 @@ final class _DateTimeFormatterGregorianMdt extends DateTimeFormatterGregorianX {
   DateTimeFormatter withCalendar([Calendar? calendar]) =>
       DateTimeFormatterX.mdt(
         impl,
-        _localeWithCalendar(impl, localeX, calendar),
+        _localeWithCalendar(localeX, calendar),
         alignment,
         length,
         timePrecision,
@@ -146,7 +143,7 @@ final class _DateTimeFormatterGregorianYmdt
   DateTimeFormatter withCalendar([Calendar? calendar]) =>
       DateTimeFormatterX.ymdt(
         impl,
-        _localeWithCalendar(impl, localeX, calendar),
+        _localeWithCalendar(localeX, calendar),
         alignment,
         length,
         timePrecision,
@@ -184,7 +181,7 @@ final class _DateTimeFormatterGregorianYmdet
   DateTimeFormatter withCalendar([Calendar? calendar]) =>
       DateTimeFormatterX.ymdet(
         impl,
-        _localeWithCalendar(impl, localeX, calendar),
+        _localeWithCalendar(localeX, calendar),
         alignment,
         length,
         timePrecision,
@@ -340,7 +337,7 @@ final class _DateTimeFormatterMdt extends DateTimeFormatterX {
       ? this
       : _DateTimeFormatterMdt(
           impl,
-          _localeWithCalendar(impl, localeX, calendar),
+          _localeWithCalendar(localeX, calendar),
           alignment,
           length,
           timePrecision,
@@ -376,7 +373,7 @@ final class _DateTimeFormatterYmdt extends DateTimeFormatterX {
       ? this
       : _DateTimeFormatterYmdt(
           impl,
-          _localeWithCalendar(impl, localeX, calendar),
+          _localeWithCalendar(localeX, calendar),
           alignment,
           length,
           timePrecision,
@@ -413,7 +410,7 @@ final class _DateTimeFormatterYmdet extends DateTimeFormatterX {
       ? this
       : _DateTimeFormatterYmdet(
           impl,
-          _localeWithCalendar(impl, localeX, calendar),
+          _localeWithCalendar(localeX, calendar),
           alignment,
           length,
           timePrecision,
