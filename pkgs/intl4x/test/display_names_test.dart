@@ -2,8 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
+import 'package:checks/checks.dart';
 import 'package:intl4x/display_names.dart';
-import 'package:test/test.dart';
+import 'package:test/scaffolding.dart';
 
 import '../example/docs/display_names.dart' as doc_examples;
 import 'utils.dart';
@@ -12,11 +13,10 @@ void main() {
   testWithFormatting('doc examples', doc_examples.main);
 
   testWithFormatting('basic', () {
-    expect(
+    check(
       DisplayNames.locale(locale: Locale.parse('en-US'))
           .of(Locale.parse('de-DE')),
-      'German (Germany)',
-    );
+    ).equals('German (Germany)');
   });
 
   group('language', () {
@@ -27,34 +27,35 @@ void main() {
     final de = Locale.parse('de');
     final zh = Locale.parse('zh-Hant');
     testWithFormatting('French', () {
-      expect(ofLocale(en, fr), 'French');
+      check(ofLocale(en, fr)).equals('French');
     });
     testWithFormatting('German', () {
-      expect(ofLocale(en, de), 'German');
+      check(ofLocale(en, de)).equals('German');
     });
     testWithFormatting('French Canada', () {
-      expect(ofLocale(en, Locale.parse('fr-CA')), 'Canadian French');
+      check(ofLocale(en, Locale.parse('fr-CA'))).equals('Canadian French');
     });
     testWithFormatting('Trad Chinese', () {
-      expect(ofLocale(en, zh), 'Traditional Mandarin Chinese');
+      check(ofLocale(en, zh)).equals('Traditional Mandarin Chinese');
     }, tags: ['ecmaUnsupported']);
     testWithFormatting('US English', () {
-      expect(ofLocale(en, Locale.parse('en-US')), 'American English');
+      check(ofLocale(en, Locale.parse('en-US'))).equals('American English');
     });
     testWithFormatting('Taiwan Chinese', () {
-      expect(ofLocale(en, Locale.parse('zh-TW')), 'Mandarin Chinese (Taiwan)');
+      check(ofLocale(en, Locale.parse('zh-TW')))
+          .equals('Mandarin Chinese (Taiwan)');
     }, tags: ['ecmaUnsupported']);
     testWithFormatting('French Chinese', () {
-      expect(ofLocale(zh, fr), '法文');
+      check(ofLocale(zh, fr)).equals('法文');
     });
     testWithFormatting('Chinese', () {
-      expect(ofLocale(zh, Locale.parse('zh')), '中文');
+      check(ofLocale(zh, Locale.parse('zh'))).equals('中文');
     });
     testWithFormatting('German chinese', () {
-      expect(ofLocale(zh, de), '德文');
+      check(ofLocale(zh, de)).equals('德文');
     });
     testWithFormatting('unknown language falls back to code', () {
-      expect(ofLocale(en, Locale.parse('qaa')), 'qaa');
+      check(ofLocale(en, Locale.parse('qaa'))).equals('qaa');
     });
   });
 
@@ -64,27 +65,28 @@ void main() {
       languageDisplay: display,
     ).of(Locale.parse('en-GB'));
 
-    expect(languageWith(LanguageDisplay.dialect), 'British English');
-    expect(languageWith(LanguageDisplay.standard), 'English (United Kingdom)');
+    check(languageWith(LanguageDisplay.dialect)).equals('British English');
+    check(languageWith(LanguageDisplay.standard))
+        .equals('English (United Kingdom)');
   });
 
   testWithFormatting('region', () {
     final en = DisplayNames.region(locale: Locale.parse('en'));
-    expect(en.of('419'), 'Latin America');
-    expect(en.of('BZ'), 'Belize');
-    expect(en.of('US'), 'United States');
-    expect(en.of('BA'), 'Bosnia & Herzegovina');
-    expect(en.of('MM'), 'Myanmar (Burma)');
+    check(en.of('419')).equals('Latin America');
+    check(en.of('BZ')).equals('Belize');
+    check(en.of('US')).equals('United States');
+    check(en.of('BA')).equals('Bosnia & Herzegovina');
+    check(en.of('MM')).equals('Myanmar (Burma)');
 
     final zh = DisplayNames.region(locale: Locale.parse('zh-Hant'));
-    expect(zh.of('419'), '拉丁美洲');
-    expect(zh.of('BZ'), '貝里斯');
-    expect(zh.of('US'), '美國');
-    expect(zh.of('BA'), '波士尼亞與赫塞哥維納');
-    expect(zh.of('MM'), '緬甸');
+    check(zh.of('419')).equals('拉丁美洲');
+    check(zh.of('BZ')).equals('貝里斯');
+    check(zh.of('US')).equals('美國');
+    check(zh.of('BA')).equals('波士尼亞與赫塞哥維納');
+    check(zh.of('MM')).equals('緬甸');
 
     final es = DisplayNames.region(locale: Locale.parse('es-419'));
-    expect(es.of('DE'), 'Alemania');
+    check(es.of('DE')).equals('Alemania');
   });
 
   testWithFormatting('region with style', () {
@@ -92,22 +94,20 @@ void main() {
       locale: Locale.parse('en'),
       style: Style.short,
     );
-    expect(shortEn.of('GB'), 'UK');
-    expect(shortEn.of('BA'), 'Bosnia');
+    check(shortEn.of('GB')).equals('UK');
+    check(shortEn.of('BA')).equals('Bosnia');
   });
 
   testWithFormatting('unknown region falls back to code', () {
     final en = DisplayNames.region(locale: Locale.parse('en'));
-    expect(en.of('QM'), 'QM');
-    expect(en.of('qm'), 'qm');
+    check(en.of('QM')).equals('QM');
+    check(en.of('qm')).equals('qm');
   });
 
   test('in test mode returns placeholder without withFormatting', () {
     final en = Locale.parse('en-US');
-    expect(
-      DisplayNames.locale(locale: en).of(Locale.parse('de-DE')),
-      'de-DE//en-US',
-    );
-    expect(DisplayNames.region(locale: en).of('US'), 'US//en-US');
+    check(DisplayNames.locale(locale: en).of(Locale.parse('de-DE')))
+        .equals('de-DE//en-US');
+    check(DisplayNames.region(locale: en).of('US')).equals('US//en-US');
   });
 }
