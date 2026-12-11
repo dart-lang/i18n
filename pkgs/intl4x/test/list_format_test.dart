@@ -2,8 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
+import 'package:checks/checks.dart';
 import 'package:intl4x/list_format.dart';
-import 'package:test/test.dart';
+import 'package:test/scaffolding.dart';
 
 import '../example/docs/list_format.dart' as doc_examples;
 import 'utils.dart';
@@ -16,30 +17,30 @@ void main() {
   group('List style options', () {
     testWithFormatting('long', () {
       final listFormat = ListFormat(locale: enUS, style: ListStyle.long);
-      expect(listFormat.format(list), 'A, B, and C');
+      check(listFormat.format(list)).equals('A, B, and C');
     });
     testWithFormatting('short', () {
       final listFormat = ListFormat(locale: enUS, style: ListStyle.short);
-      expect(listFormat.format(list), 'A, B, & C');
+      check(listFormat.format(list)).equals('A, B, & C');
     });
     testWithFormatting('narrow', () {
       final listFormat = ListFormat(locale: enUS, style: ListStyle.narrow);
-      expect(listFormat.format(list), 'A, B, C');
+      check(listFormat.format(list)).equals('A, B, C');
     });
   });
 
   group('List type options', () {
     testWithFormatting('long', () {
       final listFormat = ListFormat(locale: enUS, type: ListType.and);
-      expect(listFormat.format(list), 'A, B, and C');
+      check(listFormat.format(list)).equals('A, B, and C');
     });
     testWithFormatting('short', () {
       final listFormat = ListFormat(locale: enUS, type: ListType.or);
-      expect(listFormat.format(list), 'A, B, or C');
+      check(listFormat.format(list)).equals('A, B, or C');
     });
     testWithFormatting('narrow', () {
       final listFormat = ListFormat(locale: enUS, type: ListType.unit);
-      expect(listFormat.format(list), 'A, B, C');
+      check(listFormat.format(list)).equals('A, B, C');
     });
   });
 
@@ -50,7 +51,7 @@ void main() {
         style: ListStyle.narrow,
         type: ListType.and,
       );
-      expect(formatter.format(list), 'A, B, C');
+      check(formatter.format(list)).equals('A, B, C');
     });
     testWithFormatting('short', () {
       final formatter = ListFormat(
@@ -58,13 +59,13 @@ void main() {
         style: ListStyle.short,
         type: ListType.unit,
       );
-      expect(formatter.format(list), 'A, B, C');
+      check(formatter.format(list)).equals('A, B, C');
     });
   });
 
   testWithFormatting('extension', () {
-    expect(list.joinAnd(locale: enUS), 'A, B, and C');
-    expect(list.joinOr(locale: enUS), 'A, B, or C');
-    expect(list.joinUnit(locale: enUS), 'A, B, C');
+    check(list.joinAnd(locale: enUS)).equals('A, B, and C');
+    check(list.joinOr(locale: enUS)).equals('A, B, or C');
+    check(list.joinUnit(locale: enUS)).equals('A, B, C');
   });
 }

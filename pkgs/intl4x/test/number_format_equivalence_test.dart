@@ -5,7 +5,7 @@
 import 'dart:math';
 
 import 'package:intl4x/number_format.dart';
-import 'package:test/test.dart';
+import 'package:test/scaffolding.dart';
 
 import 'utils.dart';
 
@@ -136,7 +136,7 @@ void _expectEquivalent(
     }
   }
   if (failures.isNotEmpty) {
-    fail(
+    throw TestFailure(
       '${failures.length} of $_iterations option combinations failed '
       '(seed $_seed). First failures:\n${failures.take(5).join('\n')}',
     );

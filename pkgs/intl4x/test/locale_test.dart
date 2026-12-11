@@ -2,61 +2,62 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
+import 'package:checks/checks.dart';
 import 'package:intl4x/datetime_format.dart';
-import 'package:test/test.dart';
+import 'package:test/scaffolding.dart';
 
 void main() {
   group('Locale', () {
     test('parse and toLanguageTag', () {
       final locale = Locale.parse('en-US');
-      expect(locale.toLanguageTag(), 'en-US');
-      expect(locale.toString(), 'en-US');
+      check(locale.toLanguageTag()).equals('en-US');
+      check(locale.toString()).equals('en-US');
     });
 
     test('toLanguageTag', () {
       final locale = Locale.parse('de-DE');
-      expect(locale.toLanguageTag(), 'de-DE');
+      check(locale.toLanguageTag()).equals('de-DE');
     });
 
     test('withCalendar', () {
       final locale = Locale.parse('en-US').withCalendar(Calendar.buddhist);
-      expect(locale.toLanguageTag(), 'en-US-u-ca-buddhist');
+      check(locale.toLanguageTag()).equals('en-US-u-ca-buddhist');
     });
 
     test('withNumberingSystem', () {
       final locale = Locale.parse(
         'en-US',
       ).withNumberingSystem(NumberingSystem.arabic);
-      expect(locale.toLanguageTag(), 'en-US-u-nu-arab');
+      check(locale.toLanguageTag()).equals('en-US-u-nu-arab');
     });
 
     test('withClockStyle', () {
       final locale = Locale.parse(
         'en-US',
       ).withClockStyle(ClockStyle.oneToTwelve);
-      expect(locale.toLanguageTag(), 'en-US-u-hc-h12');
+      check(locale.toLanguageTag()).equals('en-US-u-hc-h12');
     });
 
     test('subtag getters (language, region, script)', () {
       final enUS = Locale.parse('en-US');
-      expect(enUS.language, 'en');
-      expect(enUS.region, 'US');
-      expect(enUS.script, isNull);
+      check(enUS.language).equals('en');
+      check(enUS.region).equals('US');
+      check(enUS.script).isNull;
 
       final zhHantTW = Locale.parse('zh-Hant-TW');
-      expect(zhHantTW.language, 'zh');
-      expect(zhHantTW.script, 'Hant');
-      expect(zhHantTW.region, 'TW');
+      check(zhHantTW.language).equals('zh');
+      check(zhHantTW.script).equals('Hant');
+      check(zhHantTW.region).equals('TW');
 
       final srLatn = Locale.parse('sr-Latn');
-      expect(srLatn.language, 'sr');
-      expect(srLatn.script, 'Latn');
-      expect(srLatn.region, isNull);
+      check(srLatn.language).equals('sr');
+      check(srLatn.script).equals('Latn');
+      check(srLatn.region).isNull;
 
       final de = Locale.parse('de');
-      expect(de.language, 'de');
-      expect(de.region, isNull);
-      expect(de.script, isNull);
+      check(de.language).equals('de');
+      check(de.region).isNull;
+      check(de.script).isNull;
     });
 
     test('equality and hashCode', () {
@@ -64,72 +65,71 @@ void main() {
       final a2 = Locale.parse('en-US');
       final b = Locale.parse('en-GB');
 
-      expect(a1, equals(a2));
-      expect(a1.hashCode, equals(a2.hashCode));
-      expect(a1, isNot(equals(b)));
+      check(a1).equals(a2);
+      check(a1.hashCode).equals(a2.hashCode);
+      check(a1).not(.it()..equals(b));
     });
 
     test('maximized', () {
       final en = Locale.parse('en');
       final enMax = en.maximized;
-      expect(enMax.toLanguageTag(), 'en-Latn-US');
-      expect(enMax.language, 'en');
-      expect(enMax.script, 'Latn');
-      expect(enMax.region, 'US');
+      check(enMax.toLanguageTag()).equals('en-Latn-US');
+      check(enMax.language).equals('en');
+      check(enMax.script).equals('Latn');
+      check(enMax.region).equals('US');
       // Original locale is not mutated
-      expect(en.toLanguageTag(), 'en');
+      check(en.toLanguageTag()).equals('en');
 
       final zh = Locale.parse('zh');
-      expect(zh.maximized.toLanguageTag(), 'zh-Hans-CN');
+      check(zh.maximized.toLanguageTag()).equals('zh-Hans-CN');
 
       final sr = Locale.parse('sr');
-      expect(sr.maximized.toLanguageTag(), 'sr-Cyrl-RS');
+      check(sr.maximized.toLanguageTag()).equals('sr-Cyrl-RS');
     });
 
     test('minimized', () {
       final enLatnUS = Locale.parse('en-Latn-US');
       final enMin = enLatnUS.minimized;
-      expect(enMin.toLanguageTag(), 'en');
-      expect(enMin.language, 'en');
-      expect(enMin.script, isNull);
-      expect(enMin.region, isNull);
+      check(enMin.toLanguageTag()).equals('en');
+      check(enMin.language).equals('en');
+      check(enMin.script).isNull;
+      check(enMin.region).isNull;
       // Original locale is not mutated
-      expect(enLatnUS.toLanguageTag(), 'en-Latn-US');
+      check(enLatnUS.toLanguageTag()).equals('en-Latn-US');
 
       final zhHansCN = Locale.parse('zh-Hans-CN');
-      expect(zhHansCN.minimized.toLanguageTag(), 'zh');
+      check(zhHansCN.minimized.toLanguageTag()).equals('zh');
 
       final zhHantTW = Locale.parse('zh-Hant-TW');
-      expect(zhHantTW.minimized.toLanguageTag(), 'zh-TW');
+      check(zhHantTW.minimized.toLanguageTag()).equals('zh-TW');
 
       final withExtension = Locale.parse('en-Latn-US-u-ca-buddhist');
-      expect(withExtension.minimized.toLanguageTag(), 'en-u-ca-buddhist');
+      check(withExtension.minimized.toLanguageTag()).equals('en-u-ca-buddhist');
     });
 
     test('canonicalized', () {
       final enUS = Locale.parse('en-US');
-      expect(enUS.canonicalized.toLanguageTag(), 'en-US');
+      check(enUS.canonicalized.toLanguageTag()).equals('en-US');
 
       final indonesian = Locale.parse('in');
-      expect(indonesian.canonicalized.toLanguageTag(), 'id');
+      check(indonesian.canonicalized.toLanguageTag()).equals('id');
       // On native (ICU4X), parsing does not canonicalize, so the original
       // locale is not mutated and stays 'in'. On web, ECMA Intl.Locale
       // canonicalizes at construction time.
       if (!const bool.fromEnvironment('dart.library.js_interop')) {
-        expect(indonesian.toLanguageTag(), 'in');
+        check(indonesian.toLanguageTag()).equals('in');
       }
 
       final hebrew = Locale.parse('iw');
-      expect(hebrew.canonicalized.toLanguageTag(), 'he');
+      check(hebrew.canonicalized.toLanguageTag()).equals('he');
 
       final moldavian = Locale.parse('mo');
-      expect(moldavian.canonicalized.toLanguageTag(), 'ro');
+      check(moldavian.canonicalized.toLanguageTag()).equals('ro');
 
       final withExtension = Locale.parse('en-US-u-ca-buddhist');
-      expect(
+      check(
         withExtension.canonicalized.toLanguageTag(),
-        'en-US-u-ca-buddhist',
-      );
+      ).equals('en-US-u-ca-buddhist');
     });
   });
 }

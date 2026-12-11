@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
+import 'package:checks/checks.dart';
 import 'package:intl4x/collation.dart';
-import 'package:test/test.dart';
 
 void main() {
   {
@@ -11,14 +11,14 @@ void main() {
     final collation = Collation(locale: Locale.parse('de'));
     final list = ['a', 'b', 'ä'];
     list.sort(collation.compare);
-    expect(list, ['a', 'ä', 'b']);
+    check(list).deepEquals(['a', 'ä', 'b']);
     // #endregion collation
   }
   {
     // #region compare_locale
-    expect('a'.compareLocale('b', locale: Locale.parse('en')), lessThan(0));
-    expect('ä'.compareLocale('z', locale: Locale.parse('de')), lessThan(0));
-    expect('ä'.compareLocale('z', locale: Locale.parse('sv')), greaterThan(0));
+    check('a'.compareLocale('b', locale: Locale.parse('en'))).isLessThan(0);
+    check('ä'.compareLocale('z', locale: Locale.parse('de'))).isLessThan(0);
+    check('ä'.compareLocale('z', locale: Locale.parse('sv'))).isGreaterThan(0);
     // #endregion compare_locale
   }
 }
