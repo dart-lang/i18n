@@ -16,6 +16,7 @@
   ECMA-402.
 - Fix `Collation` on web (ECMA) overriding the locale's `-u-kn` extension when
   `numeric` is `null`.
+- Fix `NumberFormat` ignoring the `numberingSystem` option on native platforms.
 
 ## 1.0.1
 
