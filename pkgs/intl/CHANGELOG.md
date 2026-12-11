@@ -1,5 +1,11 @@
 ## 0.20.4-wip
  * Validate locale paths in `FileDataReader` to ensure they remain inside the target data directory.
+ * Fix `NumberFormat` printing unrelated digits for large
+   `maximumFractionDigits` values, fixes issue
+   [#440](https://github.com/dart-lang/i18n/issues/440). Asking for 64 or
+   more digits used to throw `IntegerDivisionByZeroException` where `int`
+   is 64 bits, and no longer does. On the web, this can change the output for
+   requests with 19 or 20 fraction digits compared with 0.20.3.
 
 ## 0.20.3
  * Updated the Turkish Lira (TRY) currency symbol in `simpleCurrencySymbols`
