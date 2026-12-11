@@ -1,5 +1,7 @@
 ## 0.20.4-wip
  * Validate locale paths in `FileDataReader` to ensure they remain inside the target data directory.
+ * `NumberFormat.parse` now throws a `FormatException` when a percent or
+   permill symbol appears more than once or between digits, e.g. `'1%2'`.
 
 ## 0.20.3
  * Updated the Turkish Lira (TRY) currency symbol in `simpleCurrencySymbols`
