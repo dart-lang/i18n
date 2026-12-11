@@ -131,6 +131,10 @@ abstract class FormatterZonedImpl extends ZonedDateTimeFormatter {
 
 /// A base class for formatters that can format a [DateTime] into a string.
 ///
+/// Formatters use the Gregorian calendar by default so non-Gregorian calendar
+/// data can be tree-shaken on native platforms. Call [withCalendar] to opt into
+/// a specific calendar or the locale's calendar.
+///
 /// Most formatters are [DateTimeFormatter]s that can also format with time zone
 /// information. Only the formatters for year and month are standalone and do
 /// not support time zones, returning [DateTimeFormatterStandalone].
@@ -141,6 +145,13 @@ sealed class DateTimeFormatterStandalone {
   /// Formats the given [datetime] into a string according to the formatter's
   /// configured locale and options.
   String format(DateTime datetime);
+
+  /// Returns a formatter that uses [calendar], or the locale's calendar when
+  /// [calendar] is `null`, instead of the default Gregorian calendar.
+  ///
+  /// Calling this method opts into non-Gregorian calendar support, which
+  /// prevents tree-shaking non-Gregorian calendar data on native platforms.
+  DateTimeFormatterStandalone withCalendar([Calendar? calendar]);
 }
 
 /// Formatters that can format a [DateTime] with time zone information.
@@ -151,6 +162,9 @@ sealed class DateTimeFormatterStandalone {
 /// Example:
 /// {@example ../../../example/docs/datetime_format.dart#year_month_day}
 sealed class DateTimeFormatter extends DateTimeFormatterStandalone {
+  @override
+  DateTimeFormatter withCalendar([Calendar? calendar]);
+
   /// Returns a [ZonedDateTimeFormatter] that formats the datetime with a
   /// short time zone name.
   ZonedDateTimeFormatter withTimeZoneShort();

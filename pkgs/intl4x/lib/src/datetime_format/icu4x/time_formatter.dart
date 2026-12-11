@@ -38,6 +38,9 @@ class TimeFormatterX extends FormatterImpl {
   }
 
   @override
+  DateTimeFormatter withCalendar([Calendar? calendar]) => this;
+
+  @override
   TimeFormatterZonedX withTimeZoneShort() => TimeFormatterZonedX.short(this);
 
   @override

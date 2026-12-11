@@ -5,7 +5,7 @@
 import 'package:icu4x/icu4x.dart' as icu;
 
 import '../datetime_format/datetime_format_options.dart' show ClockStyle;
-import '../options.dart' show Calendar, NumberingSystem;
+import '../options.dart' show NumberingSystem;
 import 'locale.dart';
 
 class Locale4x implements Locale {
@@ -37,10 +37,6 @@ class Locale4x implements Locale {
 
   @override
   String toString() => toLanguageTag();
-
-  @override
-  Locale withCalendar(Calendar calendar) =>
-      Locale4x(_locale.clone()..setUnicodeExtension('ca', calendar.jsName));
 
   @override
   Locale withNumberingSystem(NumberingSystem system) =>

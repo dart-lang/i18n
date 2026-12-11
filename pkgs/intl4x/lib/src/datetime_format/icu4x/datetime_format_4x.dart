@@ -17,8 +17,8 @@ import 'time_formatter.dart';
 DateTimeFormatImpl getDateTimeFormatter4X(Locale locale, Null options) =>
     DateTimeFormat4X(locale as Locale4x);
 
-/// Delegates either to an [DateFormatterX], a [DateTimeFormatterX], or the
-/// [TimeFormatterX].
+/// Delegates either to a [DateFormatterGregorianX], a
+/// [DateTimeFormatterGregorianX], or a [TimeFormatterX].
 ///
 /// This layer is needed as the [DateTimeFormatImpl] is implemented both for
 /// native and for ECMA, and it in turn delegates to the abovementioned classes.
@@ -29,32 +29,32 @@ class DateTimeFormat4X extends DateTimeFormatImpl {
 
   @override
   FormatterImpl d({DateTimeAlignment? alignment, DateTimeLength? length}) =>
-      DateFormatterX.d(this, localeX, alignment?.toX, length?.toX);
+      DateFormatterGregorianX.d(this, localeX, alignment?.toX, length?.toX);
 
   @override
   FormatterImpl e({DateTimeLength? length}) =>
-      DateFormatterX.e(this, localeX, length?.toX);
+      DateFormatterGregorianX.e(this, localeX, length?.toX);
 
   @override
   FormatterStandaloneImpl m({
     DateTimeAlignment? alignment,
     DateTimeLength? length,
-  }) => DateFormatterUX.m(this, localeX, alignment?.toX, length?.toX);
+  }) => DateFormatterGregorianUX.m(this, localeX, alignment?.toX, length?.toX);
 
   @override
   FormatterImpl md({DateTimeAlignment? alignment, DateTimeLength? length}) =>
-      DateFormatterX.md(this, localeX, alignment?.toX, length?.toX);
+      DateFormatterGregorianX.md(this, localeX, alignment?.toX, length?.toX);
 
   @override
   FormatterImpl mde({DateTimeAlignment? alignment, DateTimeLength? length}) =>
-      DateFormatterX.mde(this, localeX, alignment?.toX, length?.toX);
+      DateFormatterGregorianX.mde(this, localeX, alignment?.toX, length?.toX);
 
   @override
   FormatterStandaloneImpl y({
     DateTimeAlignment? alignment,
     DateTimeLength? length,
     YearStyle? yearStyle,
-  }) => DateFormatterUX.y(
+  }) => DateFormatterGregorianUX.y(
     this,
     localeX,
     alignment?.toX,
@@ -67,7 +67,7 @@ class DateTimeFormat4X extends DateTimeFormatImpl {
     DateTimeAlignment? alignment,
     DateTimeLength? length,
     YearStyle? yearStyle,
-  }) => DateFormatterX.ym(
+  }) => DateFormatterGregorianX.ym(
     this,
     localeX,
     alignment?.toX,
@@ -80,7 +80,7 @@ class DateTimeFormat4X extends DateTimeFormatImpl {
     DateTimeAlignment? alignment,
     DateTimeLength? length,
     YearStyle? yearStyle,
-  }) => DateFormatterX.ymd(
+  }) => DateFormatterGregorianX.ymd(
     this,
     localeX,
     alignment?.toX,
@@ -93,7 +93,7 @@ class DateTimeFormat4X extends DateTimeFormatImpl {
     DateTimeAlignment? alignment,
     DateTimeLength? length,
     YearStyle? yearStyle,
-  }) => DateFormatterX.ymde(
+  }) => DateFormatterGregorianX.ymde(
     this,
     localeX,
     alignment?.toX,
@@ -106,7 +106,7 @@ class DateTimeFormat4X extends DateTimeFormatImpl {
     DateTimeAlignment? alignment,
     DateTimeLength? length,
     TimePrecision? timePrecision,
-  }) => DateTimeFormatterX.mdt(
+  }) => DateTimeFormatterGregorianX.mdt(
     this,
     localeX,
     alignment?.toX,
@@ -120,7 +120,7 @@ class DateTimeFormat4X extends DateTimeFormatImpl {
     DateTimeLength? length,
     TimePrecision? timePrecision,
     YearStyle? yearStyle,
-  }) => DateTimeFormatterX.ymdt(
+  }) => DateTimeFormatterGregorianX.ymdt(
     this,
     localeX,
     alignment?.toX,
@@ -135,7 +135,7 @@ class DateTimeFormat4X extends DateTimeFormatImpl {
     DateTimeLength? length,
     TimePrecision? timePrecision,
     YearStyle? yearStyle,
-  }) => DateTimeFormatterX.ymdet(
+  }) => DateTimeFormatterGregorianX.ymdet(
     this,
     localeX,
     alignment?.toX,
