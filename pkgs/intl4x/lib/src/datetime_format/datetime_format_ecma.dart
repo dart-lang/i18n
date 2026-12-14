@@ -24,8 +24,6 @@ extension type _DateTimeJSOptions(JSObject _options) {
     _TimeStyle? minute,
     _TimeStyle? second,
     Style? weekday,
-    String? timeZone,
-    TimeZoneType? timeZoneType,
     int? fractionalSecondDigits,
   }) : _options = _optionsFrom(
          yearStyle: yearStyle,
@@ -36,8 +34,6 @@ extension type _DateTimeJSOptions(JSObject _options) {
          minute: minute,
          second: second,
          weekday: weekday,
-         timeZone: timeZone,
-         timeZoneType: timeZoneType,
          fractionalSecondDigits: fractionalSecondDigits,
        );
 
@@ -57,8 +53,6 @@ extension type _DateTimeJSOptions(JSObject _options) {
     _TimeStyle? minute,
     _TimeStyle? second,
     Style? weekday,
-    String? timeZone,
-    TimeZoneType? timeZoneType,
     int? fractionalSecondDigits,
   }) =>
       {
@@ -66,9 +60,8 @@ extension type _DateTimeJSOptions(JSObject _options) {
             // browser's local time zone. We pass the wall-clock fields of the
             // `DateTime` as a UTC instant (see `jsUtc`) and format it in UTC,
             // so the output is exactly those fields, independent of the local
-            // time zone and its DST transitions.
-            'timeZone': timeZone ?? 'UTC',
-            if (timeZone != null) 'timeZoneName': timeZoneType!.name,
+            // time zone and its DST transitions. `withTimeZone` overrides this.
+            'timeZone': 'UTC',
             if (weekday != null) 'weekday': weekday.name,
             if (yearStyle == YearStyle.withEra) 'era': Style.short.name,
             if (year != null) 'year': year.jsName,
@@ -552,6 +545,8 @@ extension type Date._(JSObject _) implements JSObject {
   external factory Date.fromTimeStamp(int timeStamp);
 }
 
+final _offsetFormatters = <String, _DateTimeFormat>{};
+
 /// The UTC offset of the time zone [iana] when its wall clock shows the fields
 /// of [datetime].
 ///
@@ -559,11 +554,17 @@ extension type Date._(JSObject _) implements JSObject {
 /// at that instant can be on the wrong side of a transition in [iana], so the
 /// offset is looked up a second time at the corrected instant.
 Duration offsetForTimeZone(DateTime datetime, String iana) {
-  final formatter = _DateTimeFormat(
-    ['en'.toJS].toJS,
-    _DateTimeJSOptions(
-      {'timeZoneName': TimeZoneType.longOffset.name, 'timeZone': iana}.jsify()!
-          as JSObject,
+  final formatter = _offsetFormatters.putIfAbsent(
+    iana,
+    () => _DateTimeFormat(
+      ['en'.toJS].toJS,
+      _DateTimeJSOptions(
+        {
+              'timeZoneName': TimeZoneType.longOffset.name,
+              'timeZone': iana,
+            }.jsify()!
+            as JSObject,
+      ),
     ),
   );
   Duration offsetAt(int millis) =>
