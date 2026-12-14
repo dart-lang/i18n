@@ -1,9 +1,9 @@
-## 1.0.2-wip
+## 2.0.0-wip
 
-- Hide web-only `NumberFormat` constructors (`NumberFormat.compact`,
-  `NumberFormat.percent`, `NumberFormat.currency`) and unsupported
-  styles/notations on native platforms via conditional export, and throw
-  `UnsupportedError` in `NumberFormat4X` instead of silently formatting as
+- **Breaking**: Hide web-only `NumberFormat` constructors
+  (`NumberFormat.compact`, `NumberFormat.percent`, `NumberFormat.currency`) and
+  unsupported styles/notations on native platforms via conditional export, and
+  throw `UnsupportedError` in `NumberFormat4X` instead of silently formatting as
   decimal.
 - Export `NumberingSystem` from `package:intl4x/number_format.dart`.
 - Fix `YearStyle.withEra` on web (ECMA) formatting a 2-digit year instead of a
