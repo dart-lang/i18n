@@ -1,0 +1,32 @@
+# Prevents PRs touching google3 (Piper) source-of-truth packages from being
+# merged directly on GitHub once added as a required status check on `main`.
+#
+# Do not add a `paths:` filter: GitHub leaves skipped required checks pending.
+
+name: Guard google3-SoT packages
+permissions: {}
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  block-g3-sot-merge:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    steps:
+      - name: Check for google3-SoT paths
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          CHANGED=$(gh api --paginate "repos/${REPO}/pulls/${PR_NUMBER}/files" \
+            --jq '.[] | .filename, (.previous_filename // empty)')
+          if grep -qE '^pkgs/(intl|intl_translation)/' <<< "$CHANGED"; then
+            echo "::error::pkgs/intl and pkgs/intl_translation have google3 (Piper) as their source of truth. Do not merge on GitHub — approve and label (package:intl / package:intl_translation) so Copybara imports and lands this PR."
+            exit 1
+          fi
