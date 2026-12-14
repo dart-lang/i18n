@@ -18,6 +18,13 @@
   `numeric` is `null`.
 - Fix `NumberFormat` ignoring the `numberingSystem` option on native platforms.
 - Add experimental `formatRange` method to `DateTimeFormat`.
+- Fix `DateTimeFormat` on web (ECMA) shifting wall-clock times that fall into
+  a DST gap of the browser's time zone (e.g. `DateTime.utc(2026, 3, 8, 2, 30)`
+  formatted as `3:30 AM` in US time zones), and formatting February 29 of the
+  years 0 to 99 as March 1. The fields of the `DateTime` are now formatted
+  as-is, matching ICU4X.
+- Fix time zone formatters on web (ECMA) using the wrong offset for wall-clock
+  times near a time zone transition.
 - Add `Locale.maximized`, `Locale.minimized`, and `Locale.canonicalized` getters.
 
 ## 1.0.1

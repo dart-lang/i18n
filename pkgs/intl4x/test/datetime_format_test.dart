@@ -659,6 +659,48 @@ void main() {
     });
   });
 
+  group('wall-clock fields', () {
+    final enUS = Locale.parse('en-US');
+
+    testWithFormatting(
+      'UTC time in a local DST gap',
+      // 02:30 does not exist on 2026-03-08 in US time zones. When run in such
+      // a time zone, the web implementation used to shift this to 03:30.
+      () => expect(
+        DateTimeFormat.yearMonthDayTime(
+          locale: enUS,
+          timePrecision: TimePrecision.minute,
+          yearStyle: YearStyle.full,
+        ).format(DateTime.utc(2026, 3, 8, 2, 30)),
+        matches(r'^3/8/2026[,]?\s2:30\sAM$'),
+      ),
+    );
+
+    testWithFormatting(
+      'February 29 in year 0',
+      // JS maps the years 0 to 99 to 1900 to 1999, and 1900 is no leap year.
+      () => expect(
+        DateTimeFormat.monthDay(
+          locale: enUS,
+          length: DateTimeLength.medium,
+        ).format(DateTime.utc(0, 2, 29)),
+        'Feb 29',
+      ),
+    );
+
+    testWithFormatting(
+      'time zone offset right before a transition',
+      // Berlin switches to summer time at 01:00 UTC on 2026-03-29, so 01:30
+      // local time is still at +1.
+      () => expect(
+        DateTimeFormat.time(locale: enUS, timePrecision: TimePrecision.minute)
+            .withTimeZoneShortOffset()
+            .format(DateTime(2026, 3, 29, 1, 30), 'Europe/Berlin'),
+        matches(r'^1:30\sAM\sGMT\+1$'),
+      ),
+    );
+  });
+
   group('formatRange', () {
     final start = DateTime(2023, 1, 10, 10, 0);
     final end = DateTime(2023, 1, 20, 16, 30);
