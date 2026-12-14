@@ -1,8 +1,9 @@
 ## 2.0.0-wip
 
-- Fix `NumberFormat` significant digits for numbers with `|x| < 1`, trailing
-  zero trimming after rounding, `RoundingPriority`, and
-  `TrailingZeroDisplay.stripIfInteger` on native platforms.
+- Fix `NumberFormat` significant digits for numbers with `|x| < 1` and leading
+  integer zeros, trailing zero trimming after rounding, `RoundingPriority`, and
+  `TrailingZeroDisplay.stripIfInteger` on native platforms, and stop injecting
+  default fraction digits for `Digits.withSignificantDigits`.
 - **Breaking**: Split `DisplayNames` into typed `DisplayNames.locale(...)` and
   `DisplayNames.region(...)` constructors returning `DisplayNames<T>` with a
   single `.of(T)` method. This avoids eagerly instantiating both ICU4X
