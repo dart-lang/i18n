@@ -1,5 +1,6 @@
 ## 0.20.4-wip
  * Validate locale paths in `FileDataReader` to ensure they remain inside the target data directory.
+ * Explain how non-breaking spaces affect parsing with `DateFormat`.
 
 ## 0.20.3
  * Updated the Turkish Lira (TRY) currency symbol in `simpleCurrencySymbols`

@@ -74,6 +74,10 @@ part 'date_format_field.dart';
 /// complete format specifications and also the abbreviated 'skeleton' form
 /// which can also adapt to different locales and is preferred where available.
 ///
+/// The [pattern] for a skeleton can change when locale data is updated.
+/// For example, the space before AM or PM in a time pattern may be a narrow
+/// no-break space (U+202F). See [parse] for how this affects user input.
+///
 /// Skeletons: These can be specified either as the ICU constant name or as the
 /// skeleton to which it resolves. The supported set of skeletons is as follows.
 /// For each skeleton there is a named constructor that can be used to create
@@ -334,6 +338,20 @@ class DateFormat {
   /// This will accept dates whose values are not strictly valid, or strings
   /// with additional characters (including whitespace) after a valid date. For
   /// stricter parsing, use [parseStrict].
+  ///
+  /// Both [parse] and [parseStrict] require spaces within the pattern to
+  /// match exactly. For example, a regular space (U+0020) can look like a
+  /// narrow no-break space (U+202F) but fail to match it:
+  ///
+  /// ```dart
+  /// final time = DateFormat('h:mm\u202Fa', 'en_US');
+  /// print(time.parse('6:00\u202FAM').hour); // 6
+  /// print(time.tryParse('6:00 AM')); // null
+  /// print(time.parseLoose('6:00 AM').hour); // 6
+  /// ```
+  ///
+  /// Use [parseLoose] if you also want to allow other variations, such as
+  /// missing delimiters.
   DateTime parse(String inputString, [bool utc = false]) =>
       _parse(inputString, utc: utc, strict: false);
 
@@ -377,6 +395,8 @@ class DateFormat {
   ///
   ///       // 'Sept' is not a valid month name.
   ///       DateFormat.yMMMd('en_US').parseLoose('Sept 3, 2014');
+  ///
+  /// A regular space can also match a non-breaking space, as shown in [parse].
   DateTime parseLoose(String inputString, [bool utc = false]) {
     try {
       return _parse(inputString, utc: utc, strict: true);
@@ -441,7 +461,8 @@ class DateFormat {
   /// This will reject dates whose values are not strictly valid, even if the
   /// DateTime constructor will accept them. It will also reject strings with
   /// additional characters (including whitespace) after a valid date. For
-  /// looser parsing, use [parse].
+  /// looser parsing, use [parse]. Both methods require spaces within the
+  /// pattern to match exactly.
   DateTime parseStrict(String inputString, [bool utc = false]) =>
       _parse(inputString, utc: utc, strict: true);
 
