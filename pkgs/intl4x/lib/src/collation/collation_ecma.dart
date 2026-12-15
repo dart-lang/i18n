@@ -55,7 +55,7 @@ extension on CollationOptions {
     'usage': usage.name,
     if (sensitivity != null) 'sensitivity': sensitivity!.jsName,
     'ignorePunctuation': ignorePunctuation,
-    'numeric': numeric,
+    if (numeric != null) 'numeric': numeric,
     if (caseFirst != null) 'caseFirst': caseFirst!.jsName,
     if (collation != null) 'collation': collation,
   }.jsify()!;
