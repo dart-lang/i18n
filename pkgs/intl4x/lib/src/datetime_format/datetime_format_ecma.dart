@@ -101,16 +101,13 @@ enum _MonthStyle {
   const _MonthStyle([this._jsName]);
 }
 
-class _FormatterStandaloneECMA extends FormatterStandaloneImpl {
+class _FormatterBaseECMA extends FormatterBaseImpl {
   final Locale locale;
   final DateTimeFormatImpl impl;
   final _DateTimeFormat dateTimeFormat;
 
-  _FormatterStandaloneECMA._(
-    this.impl,
-    _DateTimeJSOptions _optionsJS,
-    this.locale,
-  ) : dateTimeFormat = _DateTimeFormat(
+  _FormatterBaseECMA._(this.impl, _DateTimeJSOptions _optionsJS, this.locale)
+    : dateTimeFormat = _DateTimeFormat(
         [locale.toLanguageTag().toJS].toJS,
         _optionsJS,
       ),
@@ -272,11 +269,11 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
   );
 
   @override
-  FormatterStandaloneImpl m({
+  FormatterBaseImpl m({
     DateTimeAlignment? alignment,
     DateTimeLength? length,
     bool standalone = true,
-  }) => _FormatterStandaloneECMA._(
+  }) => _FormatterBaseECMA._(
     this,
     _DateTimeJSOptions.from(month: _monthStyle(alignment, length)),
     locale,
@@ -327,11 +324,11 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
   );
 
   @override
-  FormatterStandaloneImpl y({
+  FormatterBaseImpl y({
     DateTimeAlignment? alignment,
     DateTimeLength? length,
     YearStyle? yearStyle,
-  }) => _FormatterStandaloneECMA._(
+  }) => _FormatterBaseECMA._(
     this,
     _DateTimeJSOptions.from(
       year: _yearStyle(length, alignment, yearStyle),

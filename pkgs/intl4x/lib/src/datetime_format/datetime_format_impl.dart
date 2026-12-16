@@ -34,16 +34,13 @@ abstract class DateTimeFormatImpl {
 
   FormatterImpl e({DateTimeLength? length});
 
-  FormatterStandaloneImpl m({
-    DateTimeAlignment? alignment,
-    DateTimeLength? length,
-  });
+  FormatterBaseImpl m({DateTimeAlignment? alignment, DateTimeLength? length});
 
   FormatterImpl md({DateTimeAlignment? alignment, DateTimeLength? length});
 
   FormatterImpl mde({DateTimeAlignment? alignment, DateTimeLength? length});
 
-  FormatterStandaloneImpl y({
+  FormatterBaseImpl y({
     DateTimeAlignment? alignment,
     DateTimeLength? length,
     YearStyle? yearStyle,
@@ -94,10 +91,10 @@ abstract class DateTimeFormatImpl {
   });
 }
 
-abstract class FormatterStandaloneImpl extends DateTimeFormat {
+abstract class FormatterBaseImpl extends DateTimeFormat {
   final DateTimeFormatImpl _impl;
 
-  FormatterStandaloneImpl(this._impl);
+  FormatterBaseImpl(this._impl);
 
   String formatInternal(DateTime datetime);
 
@@ -122,7 +119,7 @@ abstract class FormatterStandaloneImpl extends DateTimeFormat {
   }
 }
 
-abstract class FormatterImpl extends FormatterStandaloneImpl
+abstract class FormatterImpl extends FormatterBaseImpl
     implements ZoneableDateTimeFormat {
   FormatterImpl(super.impl);
 }
