@@ -169,6 +169,9 @@ sealed class DateTimeFormatterStandalone {
   ///
   /// Calling this method opts into non-Gregorian calendar support, which
   /// prevents tree-shaking non-Gregorian calendar data on native platforms.
+  ///
+  /// When also formatting a time zone, chain [withCalendar] before calling a
+  /// `withTimeZone*` method.
   DateTimeFormatterStandalone withCalendar([Calendar? calendar]);
 }
 

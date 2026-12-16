@@ -17,6 +17,15 @@ import 'time_formatter.dart';
 DateTimeFormatImpl getDateTimeFormatter4X(Locale locale, Null options) =>
     DateTimeFormat4X(locale as Locale4x);
 
+/// Returns [impl]'s original ICU4X locale, optionally overriding its calendar
+/// Unicode extension with [calendar].
+icu.Locale localeWithCalendar(DateTimeFormatImpl impl, Calendar? calendar) {
+  final base = (impl.locale as Locale4x).get4X;
+  return calendar == null
+      ? base
+      : (base.clone()..setUnicodeExtension('ca', calendar.jsName));
+}
+
 /// Delegates either to a [DateFormatterGregorianX], a
 /// [DateTimeFormatterGregorianX], or a [TimeFormatterX].
 ///

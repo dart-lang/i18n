@@ -354,7 +354,8 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     TimePrecision? timePrecision,
   }) => _FormatterECMA._(
     this,
-    (omitMinute, _) => _DateTimeJSOptions.from(
+    (omitMinute, calendar) => _DateTimeJSOptions.from(
+      calendar: calendar,
       hour: _dayStyleD(alignment),
       minute: _style(
         timePrecision,
@@ -366,7 +367,6 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     ),
     locale,
     minuteOptional: timePrecision == TimePrecision.minuteOptional,
-    calendar: null,
   );
 
   @override

@@ -9,15 +9,9 @@
 
 import 'package:icu4x/icu4x.dart' as icu;
 
-import '../../locale/locale.dart' show CalendarJsName;
 import '../datetime_format_impl.dart';
 import '../datetime_format_options.dart';
 import 'datetime_format_4x.dart';
-
-icu.Locale _localeWithCalendar(icu.Locale localeX, Calendar? calendar) =>
-    calendar == null
-    ? localeX
-    : (localeX.clone()..setUnicodeExtension('ca', calendar.jsName));
 
 /// Wraps an [icu.DateTimeFormatterGregorian].
 abstract class DateTimeFormatterGregorianX extends FormatterImpl {
@@ -133,7 +127,7 @@ final class _DateTimeFormatterGregorianMdt extends DateTimeFormatterGregorianX {
   DateTimeFormatter withCalendar([Calendar? calendar]) =>
       DateTimeFormatterX.mdt(
         impl,
-        _localeWithCalendar(localeX, calendar),
+        localeWithCalendar(impl, calendar),
         alignment,
         length,
         timePrecision,
@@ -180,7 +174,7 @@ final class _DateTimeFormatterGregorianYmdt
   DateTimeFormatter withCalendar([Calendar? calendar]) =>
       DateTimeFormatterX.ymdt(
         impl,
-        _localeWithCalendar(localeX, calendar),
+        localeWithCalendar(impl, calendar),
         alignment,
         length,
         timePrecision,
@@ -228,7 +222,7 @@ final class _DateTimeFormatterGregorianYmdet
   DateTimeFormatter withCalendar([Calendar? calendar]) =>
       DateTimeFormatterX.ymdet(
         impl,
-        _localeWithCalendar(localeX, calendar),
+        localeWithCalendar(impl, calendar),
         alignment,
         length,
         timePrecision,
@@ -402,15 +396,13 @@ final class _DateTimeFormatterMdt extends DateTimeFormatterX {
       );
 
   @override
-  DateTimeFormatter withCalendar([Calendar? calendar]) => calendar == null
-      ? this
-      : _DateTimeFormatterMdt(
-          impl,
-          _localeWithCalendar(localeX, calendar),
-          alignment,
-          length,
-          timePrecision,
-        );
+  DateTimeFormatter withCalendar([Calendar? calendar]) => _DateTimeFormatterMdt(
+    impl,
+    localeWithCalendar(impl, calendar),
+    alignment,
+    length,
+    timePrecision,
+  );
 }
 
 final class _DateTimeFormatterYmdt extends DateTimeFormatterX {
@@ -448,16 +440,15 @@ final class _DateTimeFormatterYmdt extends DateTimeFormatterX {
       );
 
   @override
-  DateTimeFormatter withCalendar([Calendar? calendar]) => calendar == null
-      ? this
-      : _DateTimeFormatterYmdt(
-          impl,
-          _localeWithCalendar(localeX, calendar),
-          alignment,
-          length,
-          timePrecision,
-          yearStyle,
-        );
+  DateTimeFormatter withCalendar([Calendar? calendar]) =>
+      _DateTimeFormatterYmdt(
+        impl,
+        localeWithCalendar(impl, calendar),
+        alignment,
+        length,
+        timePrecision,
+        yearStyle,
+      );
 }
 
 final class _DateTimeFormatterYmdet extends DateTimeFormatterX {
@@ -495,16 +486,15 @@ final class _DateTimeFormatterYmdet extends DateTimeFormatterX {
       );
 
   @override
-  DateTimeFormatter withCalendar([Calendar? calendar]) => calendar == null
-      ? this
-      : _DateTimeFormatterYmdet(
-          impl,
-          _localeWithCalendar(localeX, calendar),
-          alignment,
-          length,
-          timePrecision,
-          yearStyle,
-        );
+  DateTimeFormatter withCalendar([Calendar? calendar]) =>
+      _DateTimeFormatterYmdet(
+        impl,
+        localeWithCalendar(impl, calendar),
+        alignment,
+        length,
+        timePrecision,
+        yearStyle,
+      );
 }
 
 /// Wraps an [icu.ZonedDateTimeFormatter].
