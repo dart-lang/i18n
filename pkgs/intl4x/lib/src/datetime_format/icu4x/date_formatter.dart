@@ -205,7 +205,7 @@ class DateFormatterX extends FormatterImpl {
 }
 
 /// Wraps an [icu.DateFormatter]
-class DateFormatterUX extends FormatterStandaloneImpl {
+class DateFormatterUX extends FormatterBaseImpl {
   final icu.DateFormatter formatter;
   final icu.DateRangeFormatterGregorian rangeFormatter;
   final DateTimeFormatImpl impl;

@@ -57,7 +57,7 @@ class TimeFormatterX extends FormatterImpl {
   }
 
   @override
-  TimeFormatterZonedX withTimeZoneShort() => TimeFormatterZonedX.short(this);
+  ZonedDateTimeFormat withTimeZoneShort() => TimeFormatterZonedX.short(this);
 
   @override
   ZonedDateTimeFormat withTimeZoneLong() => TimeFormatterZonedX.long(this);
