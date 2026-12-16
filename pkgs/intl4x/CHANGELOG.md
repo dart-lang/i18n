@@ -1,6 +1,6 @@
-## 1.0.2-wip
+## 2.0.0-wip
 
-- **BREAKING**: Change `DateTimeFormat.yearMonth` to return
+- **Breaking**: Change `DateTimeFormat.yearMonth` to return
   `DateTimeFormatterStandalone` instead of `DateTimeFormatter`, as ICU4X does
   not support formatting calendar periods (year, month, year-month) with a time
   zone.
