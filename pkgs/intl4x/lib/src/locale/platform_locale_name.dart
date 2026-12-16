@@ -31,6 +31,10 @@ final _subtagSeparator = RegExp('[-_]');
 /// `America/New_York` in `timezone=America/New_York`, are dropped.
 final _unicodeExtensionType = RegExp(r'^[a-z0-9]{3,8}(?:-[a-z0-9]{3,8})*$');
 
+/// Matches a BCP47 script subtag: four ASCII letters (unlike 4-character
+/// variant subtags, which start with a digit).
+final _scriptSubtag = RegExp(r'^[A-Za-z]{4}$');
+
 /// Matches a BCP47 Unicode extension key: a letter or digit followed by a
 /// letter, for example `ca` or `rg`.
 final _unicodeExtensionKey = RegExp(r'^[a-z0-9][a-z]$');
@@ -74,18 +78,23 @@ const _legacyTypeToType = {
     'quaternary': 'level4',
     'identical': 'identic',
   },
-  'ms': {'imperial': 'uksystem'},
+  'ms': {'imperial': 'uksystem', 'uk': 'uksystem', 'us': 'ussystem'},
 };
 
 /// The collation types for the alternative sort orders that Windows appends to
 /// locale names, such as the `phoneb` in `de-DE_phoneb`.
 ///
-/// Hungarian `tchncl` and Georgian `modern` have no equivalent and are dropped.
-const _windowsSortOrderToCollation = {
+/// Sort orders mapped to `null` (Hungarian `technl` / `tchncl`, Georgian
+/// `modern`, and `mathan`) have no BCP47 collation equivalent and are dropped.
+const Map<String, String?> _windowsSortOrderToCollation = {
+  'mathan': null,
+  'modern': null,
   'phoneb': 'phonebk',
   'pronun': 'zhuyin',
   'radstr': 'unihan',
   'stroke': 'stroke',
+  'tchncl': null,
+  'technl': null,
   'tradnl': 'trad',
 };
 
@@ -121,16 +130,19 @@ String platformLocaleNameToBcp47(String localeName) {
   // Windows appends an alternative sort order after an underscore to an
   // otherwise hyphenated tag, for example `de-DE_phoneb` or `es-ES_tradnl`.
   // This only has to be checked after removing the codeset, as codesets such
-  // as `UTF-8` contain a hyphen. Only an underscore after the first hyphen
-  // starts a sort order; one before it, as in `sr_Latn-RS`, is a separator.
+  // as `UTF-8` contain a hyphen. Only known Windows sort orders after the
+  // first hyphen are stripped; other underscores, such as in `zh-Hans_CN` or
+  // `en-US_POSIX`, are treated as subtag separators.
   final hyphenIndex = base.indexOf('-');
   final underscoreIndex = base.indexOf('_');
   if (hyphenIndex != -1 && underscoreIndex > hyphenIndex) {
     final sortOrder = base.substring(underscoreIndex + 1).toLowerCase();
-    base = base.substring(0, underscoreIndex);
-    final collation = _windowsSortOrderToCollation[sortOrder];
-    if (collation != null) {
-      keywords['co'] = collation;
+    if (_windowsSortOrderToCollation.containsKey(sortOrder)) {
+      base = base.substring(0, underscoreIndex);
+      final collation = _windowsSortOrderToCollation[sortOrder];
+      if (collation != null) {
+        keywords['co'] = collation;
+      }
     }
   }
 
@@ -139,17 +151,35 @@ String platformLocaleNameToBcp47(String localeName) {
   }
 
   final subtags = base.split(_subtagSeparator);
+  final hasExtensions = subtags.any((subtag) => subtag.length == 1);
+
+  // Per UTS #35 (Legacy Variants), the legacy `POSIX` variant converts to the
+  // `-u-va-posix` Unicode extension during legacy-to-BCP47 conversion.
+  if (!hasExtensions && subtags.length > 1) {
+    final posixIndex = subtags.indexWhere(
+      (subtag) => subtag.toLowerCase() == 'posix',
+      1,
+    );
+    if (posixIndex != -1) {
+      subtags.removeAt(posixIndex);
+      keywords.putIfAbsent('va', () => 'posix');
+    }
+  }
+
   if (modifier != null && modifier.contains('=')) {
     // ICU-style keywords, as in Apple's `en_US@calendar=japanese;hours=h23`.
     _addLegacyKeywords(modifier, keywords);
   } else {
-    // glibc modifiers. `@latin` and `@cyrillic` select a script, as in
-    // `sr_RS@latin`, and `@euro` selects the currency. Others are dropped.
-    switch (modifier) {
+    // glibc modifiers. `@latin`, `@cyrillic`, and `@devanagari` select a
+    // script, as in `sr_RS@latin`, and `@euro` selects the currency. Others are
+    // dropped.
+    switch (modifier?.toLowerCase()) {
       case 'latin':
-        subtags.insert(1, 'Latn');
+        _setScript(subtags, 'Latn');
       case 'cyrillic':
-        subtags.insert(1, 'Cyrl');
+        _setScript(subtags, 'Cyrl');
+      case 'devanagari':
+        _setScript(subtags, 'Deva');
       case 'euro':
         keywords['cu'] = 'eur';
     }
@@ -157,7 +187,6 @@ String platformLocaleNameToBcp47(String localeName) {
 
   // A name that already is a BCP47 tag may have its own extensions. Those are
   // kept as they are, as a tag can only have one Unicode extension.
-  final hasExtensions = subtags.any((subtag) => subtag.length == 1);
   if (keywords.isNotEmpty && !hasExtensions) {
     subtags.add('u');
     // Unicode extension keywords are sorted by key in canonical form.
@@ -168,6 +197,14 @@ String platformLocaleNameToBcp47(String localeName) {
     }
   }
   return subtags.join('-');
+}
+
+void _setScript(List<String> subtags, String script) {
+  if (subtags.length > 1 && _scriptSubtag.hasMatch(subtags[1])) {
+    subtags[1] = script;
+  } else {
+    subtags.insert(1, script);
+  }
 }
 
 /// Adds the Unicode extension keywords for ICU-style [keywords], such as
