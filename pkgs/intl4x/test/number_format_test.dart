@@ -358,5 +358,19 @@ void main() {
         throwsUnsupportedError,
       );
     });
+
+    testWithFormatting('roundingIncrement throws UnsupportedError', () {
+      expect(
+        () => NumberFormat(
+          locale: locale,
+          digits: const Digits.withFractionDigits(
+            minimum: 2,
+            maximum: 2,
+            roundingIncrement: 5,
+          ),
+        ),
+        throwsUnsupportedError,
+      );
+    });
   }, testOn: 'vm');
 }

@@ -43,6 +43,12 @@ class NumberFormat4X extends NumberFormatImpl {
         '(ICU4X).',
       );
     }
+    if ((options.digits?.roundingIncrement ?? 1) != 1) {
+      throw UnsupportedError(
+        'NumberFormat roundingIncrement is not yet supported on native '
+        '(ICU4X).',
+      );
+    }
     return icu.DecimalFormatter.withGroupingStrategy(
       (options.numberingSystem != null
               ? locale.withNumberingSystem(options.numberingSystem!)

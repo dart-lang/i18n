@@ -21,6 +21,10 @@ final class NumberFormat {
 
   /// Creates a [NumberFormat] instance with custom formatting options.
   ///
+  /// WARNING: Non-[DecimalStyle] styles, non-[StandardNotation] notations,
+  /// [currency], and [Digits.roundingIncrement] values other than `1` are not
+  /// implemented on native yet and throw [UnsupportedError].
+  ///
   /// * [locale]: The locale to use for formatting. Defaults to the system
   ///   locale.
   /// * [style]: The overall formatting style. Defaults to [DecimalStyle].
