@@ -1,5 +1,10 @@
 ## 1.0.2-wip
 
+- Fix `PluralRules.select` on native platforms selecting `other` for doubles
+  with integer values, for example `21.0` in Russian, and ignoring the
+  `digits`, `roundingMode` and `trailingZeroDisplay` options. The plural
+  operands are now computed from the same rounded ICU4X `Decimal` as
+  `NumberFormat`, matching ECMA-402.
 - Export `NumberingSystem` from `package:intl4x/number_format.dart`.
 - Fix `YearStyle.withEra` on web (ECMA) formatting a 2-digit year instead of a
   full year when `length` is `DateTimeLength.short` or omitted.
