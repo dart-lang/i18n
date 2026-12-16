@@ -89,8 +89,8 @@ dart run example/intl_to_intl4x.dart de-DE
   than implicit `en-US`.
 - Replace `NumberFormat.decimalPattern()` by `NumberFormat(...)` (works on
   both native and web). `NumberFormat.compact()`, `NumberFormat.percent()`,
-  `NumberFormat.currency()`, and `UnitStyle` work on web (ECMA) - on native
-  (ICU4X) they currently fall back to plain decimal formatting.
+  `NumberFormat.currency()`, and `UnitStyle` work on web (ECMA) - they are
+  not yet implemented on native (ICU4X).
 - Replace date pattern strings and skeleton factories (`DateFormat.yMMMMd()`,
   `DateFormat.yMMMd().add_jm()`) by typed constructors such as
   `DateTimeFormat.yearMonthDay(length: DateTimeLength.long, yearStyle: YearStyle.full)`

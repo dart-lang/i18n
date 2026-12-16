@@ -157,29 +157,35 @@ void _exampleWebOnlyNumberStyles(Locale locale, String intlLocale) {
 
   // NOW (intl4x):
   // NOTE: Currency, compact, percent, and unit styles are implemented on the
-  // web (ECMA) backend. On native platforms (ICU4X), `NumberFormat` currently
-  // falls back to plain decimal formatting until ICU4X stabilizes these APIs.
-  final currencyFmt = NumberFormat.currency(locale: locale, currency: 'USD');
-  final compactFmt = NumberFormat.compact(locale: locale);
-  final percentFmt = NumberFormat.percent(
-    locale: locale,
-    digits: const Digits.withFractionDigits(minimum: 1, maximum: 1),
-  );
-  final unitFmt = NumberFormat(
-    locale: locale,
-    style: const UnitStyle(unit: Unit.meter, unitDisplay: UnitDisplay.long),
-  );
+  // web (ECMA) backend and are not yet implemented on native (ICU4X).
   print(
     'intl4x (web/ECMA): currency="\$1,234.56", compact="1.2M", '
     'percent="87.5%", unit="5 meters" (for en-US)',
   );
-  print(
-    'intl4x (this runtime): '
-    'currency="${currencyFmt.format(amount)}", '
-    'compact="${compactFmt.format(bigNumber)}", '
-    'percent="${percentFmt.format(ratio)}", '
-    'unit="${unitFmt.format(meters)}"',
-  );
+  if (const bool.fromEnvironment('dart.library.js_interop')) {
+    final currencyFmt = NumberFormat.currency(locale: locale, currency: 'USD');
+    final compactFmt = NumberFormat.compact(locale: locale);
+    final percentFmt = NumberFormat.percent(
+      locale: locale,
+      digits: const Digits.withFractionDigits(minimum: 1, maximum: 1),
+    );
+    final unitFmt = NumberFormat(
+      locale: locale,
+      style: const UnitStyle(unit: Unit.meter, unitDisplay: UnitDisplay.long),
+    );
+    print(
+      'intl4x (this runtime): '
+      'currency="${currencyFmt.format(amount)}", '
+      'compact="${compactFmt.format(bigNumber)}", '
+      'percent="${percentFmt.format(ratio)}", '
+      'unit="${unitFmt.format(meters)}"',
+    );
+  } else {
+    print(
+      'intl4x (this runtime): currency/compact/percent/unit not yet '
+      'implemented on native (ICU4X)',
+    );
+  }
   print('');
 }
 
