@@ -360,6 +360,154 @@ void main() {
         '0.01',
       );
     });
+
+    testWithFormatting('tie-breaking, carry-over, and default bounds', () {
+      // Tie-breaking: morePrecision selects significant digits on equal
+      // rounding magnitude; lessPrecision selects fraction digits.
+      expect(
+        formatter(
+          1.2,
+          const Digits.withSignificantAndFractionDigits(
+            roundingPriority: RoundingPriority.morePrecision,
+            minimumSignificantDigits: 3,
+            maximumSignificantDigits: 3,
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 2,
+          ),
+        ),
+        '1.20',
+      );
+      expect(
+        formatter(
+          1.2,
+          const Digits.withSignificantAndFractionDigits(
+            roundingPriority: RoundingPriority.morePrecision,
+            minimumSignificantDigits: 1,
+            maximumSignificantDigits: 3,
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          ),
+        ),
+        '1.2',
+      );
+      expect(
+        formatter(
+          0,
+          const Digits.withSignificantAndFractionDigits(
+            roundingPriority: RoundingPriority.morePrecision,
+            minimumSignificantDigits: 3,
+            maximumSignificantDigits: 3,
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 2,
+          ),
+        ),
+        '0.00',
+      );
+
+      // Carry-over shifts the significant-digit rounding magnitude up by 1.
+      expect(
+        formatter(
+          9.999,
+          const Digits.withSignificantAndFractionDigits(
+            roundingPriority: RoundingPriority.lessPrecision,
+            minimumSignificantDigits: 2,
+            maximumSignificantDigits: 2,
+            minimumFractionDigits: 1,
+            maximumFractionDigits: 1,
+          ),
+        ),
+        '10',
+      );
+      expect(
+        formatter(
+          -9.999,
+          const Digits.withSignificantAndFractionDigits(
+            roundingPriority: RoundingPriority.lessPrecision,
+            minimumSignificantDigits: 2,
+            maximumSignificantDigits: 2,
+            minimumFractionDigits: 1,
+            maximumFractionDigits: 1,
+          ),
+        ),
+        '-10',
+      );
+      expect(
+        formatter(
+          9.999,
+          const Digits.withSignificantAndFractionDigits(
+            roundingPriority: RoundingPriority.morePrecision,
+            minimumSignificantDigits: 2,
+            maximumSignificantDigits: 2,
+            minimumFractionDigits: 1,
+            maximumFractionDigits: 1,
+          ),
+        ),
+        '10.0',
+      );
+
+      // Default significant-digit bounds (1..21) when omitted under
+      // RoundingPriority.
+      expect(
+        formatter(
+          1.2345,
+          const Digits.withSignificantAndFractionDigits(
+            roundingPriority: RoundingPriority.morePrecision,
+            minimumSignificantDigits: null,
+            maximumSignificantDigits: null,
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 2,
+          ),
+        ),
+        '1.2345',
+      );
+      expect(
+        formatter(
+          0.004,
+          const Digits.withSignificantAndFractionDigits(
+            roundingPriority: RoundingPriority.morePrecision,
+            minimumSignificantDigits: null,
+            maximumSignificantDigits: null,
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 2,
+          ),
+        ),
+        '0.004',
+      );
+      expect(
+        formatter(
+          1.2345,
+          const Digits.withSignificantAndFractionDigits(
+            roundingPriority: RoundingPriority.lessPrecision,
+            minimumSignificantDigits: 3,
+            maximumSignificantDigits: null,
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 1,
+          ),
+        ),
+        '1.2',
+      );
+      expect(
+        formatter(
+          0,
+          const Digits.withSignificantAndFractionDigits(
+            roundingPriority: RoundingPriority.lessPrecision,
+            minimumSignificantDigits: 3,
+            maximumSignificantDigits: null,
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 1,
+          ),
+        ),
+        '0',
+      );
+      expect(
+        NumberFormat(
+          locale: Locale.parse('en-US'),
+          useGrouping: Grouping.never,
+          digits: const Digits.withSignificantDigits(minimum: 3, maximum: null),
+        ).format('1234567890123456789012345'),
+        '1234567890123456789010000',
+      );
+    });
   });
 
   group('Some manual tests', () {

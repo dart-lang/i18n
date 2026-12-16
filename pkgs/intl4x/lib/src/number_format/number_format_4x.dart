@@ -45,62 +45,88 @@ class NumberFormat4X extends NumberFormatImpl {
   }
 
   icu.Decimal _constructDouble(icu.Decimal fixedDecimal) {
+    var result = fixedDecimal;
     final digits = options.digits;
     if (digits != null) {
       final (minFraction, maxFraction) = digits.fractionDigits;
       final (minSignificant, maxSignificant) = digits.significantDigits;
       final hasSignificant = minSignificant != null || maxSignificant != null;
-      final maxFractionPos = maxFraction != null ? -maxFraction : null;
-      final maxSignificantPos = maxSignificant != null
-          ? fixedDecimal.nonzeroMagnitudeStart - maxSignificant + 1
-          : null;
+      final usePriority =
+          digits.roundingPriority == RoundingPriority.morePrecision ||
+          digits.roundingPriority == RoundingPriority.lessPrecision;
 
-      final useSignificant =
-          hasSignificant &&
-          switch (digits.roundingPriority) {
-            RoundingPriority.morePrecision
-                when maxSignificantPos != null && maxFractionPos != null =>
-              maxSignificantPos < maxFractionPos,
-            RoundingPriority.lessPrecision
-                when maxSignificantPos != null && maxFractionPos != null =>
-              maxSignificantPos > maxFractionPos,
-            _ => true,
-          };
-
-      if (useSignificant) {
-        if (maxSignificant != null && !fixedDecimal.isZero) {
-          final top = fixedDecimal.nonzeroMagnitudeStart;
-          _roundDecimal(fixedDecimal, top - maxSignificant + 1);
-          // Re-round if rounding carried into a higher magnitude
-          // (e.g. 9.99 -> 10.0).
-          if (!fixedDecimal.isZero &&
-              fixedDecimal.nonzeroMagnitudeStart > top) {
-            _roundDecimal(
-              fixedDecimal,
-              fixedDecimal.nonzeroMagnitudeStart - maxSignificant + 1,
-            );
-          }
+      if (usePriority && maxFraction != null) {
+        final effMinSig = minSignificant ?? 1;
+        final effMaxSig = maxSignificant ?? 21;
+        final sigDecimal = icu.Decimal.fromString(result.toString());
+        _applySignificantDigits(sigDecimal, effMinSig, effMaxSig);
+        final sRoundingMag =
+            (sigDecimal.isZero ? 0 : sigDecimal.nonzeroMagnitudeStart) -
+            effMaxSig +
+            1;
+        final fRoundingMag = -maxFraction;
+        final useSignificant =
+            digits.roundingPriority == RoundingPriority.morePrecision
+            ? sRoundingMag <= fRoundingMag
+            : sRoundingMag > fRoundingMag;
+        if (useSignificant) {
+          result = sigDecimal;
+        } else {
+          _applyFractionDigits(result, minFraction, maxFraction);
         }
-        fixedDecimal.trimEnd();
-        if (minSignificant != null) {
-          final minPos =
-              fixedDecimal.nonzeroMagnitudeStart - minSignificant + 1;
-          if (minPos < 0) fixedDecimal.padEnd(minPos);
-        }
+      } else if (hasSignificant) {
+        _applySignificantDigits(
+          result,
+          minSignificant ?? 1,
+          maxSignificant ?? 21,
+        );
       } else {
-        if (maxFraction != null) {
-          _roundDecimal(fixedDecimal, -maxFraction);
-          fixedDecimal.trimEnd();
-        }
-        if (minFraction != null && minFraction > 0) {
-          fixedDecimal.padEnd(-minFraction);
-        }
+        _applyFractionDigits(result, minFraction, maxFraction);
       }
     }
     if (options.trailingZeroDisplay == TrailingZeroDisplay.stripIfInteger) {
-      fixedDecimal.trimEndIfInteger();
+      result.trimEndIfInteger();
     }
-    return fixedDecimal..padStart(options.minimumIntegerDigits);
+    return result..padStart(options.minimumIntegerDigits);
+  }
+
+  void _applySignificantDigits(
+    icu.Decimal fixedDecimal,
+    int minSignificant,
+    int maxSignificant,
+  ) {
+    if (!fixedDecimal.isZero) {
+      final top = fixedDecimal.nonzeroMagnitudeStart;
+      _roundDecimal(fixedDecimal, top - maxSignificant + 1);
+      // Re-round if rounding carried into a higher magnitude
+      // (e.g. 9.99 -> 10.0).
+      if (!fixedDecimal.isZero && fixedDecimal.nonzeroMagnitudeStart > top) {
+        _roundDecimal(
+          fixedDecimal,
+          fixedDecimal.nonzeroMagnitudeStart - maxSignificant + 1,
+        );
+      }
+    }
+    fixedDecimal.trimEnd();
+    final minPos =
+        (fixedDecimal.isZero ? 0 : fixedDecimal.nonzeroMagnitudeStart) -
+        minSignificant +
+        1;
+    if (minPos < 0) fixedDecimal.padEnd(minPos);
+  }
+
+  void _applyFractionDigits(
+    icu.Decimal fixedDecimal,
+    int? minFraction,
+    int? maxFraction,
+  ) {
+    if (maxFraction != null) {
+      _roundDecimal(fixedDecimal, -maxFraction);
+      fixedDecimal.trimEnd();
+    }
+    if (minFraction != null && minFraction > 0) {
+      fixedDecimal.padEnd(-minFraction);
+    }
   }
 
   void _roundDecimal(icu.Decimal fixedDecimal, int maxSignificantPosition) {
