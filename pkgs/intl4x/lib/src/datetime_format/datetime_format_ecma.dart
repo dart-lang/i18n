@@ -572,7 +572,14 @@ Duration offsetForTimeZone(DateTime datetime, String iana) {
 
   final wallClockMillis = datetime._utcMillis;
   final firstGuess = offsetAt(wallClockMillis);
-  return offsetAt(wallClockMillis - firstGuess.inMilliseconds);
+  final secondGuess = offsetAt(wallClockMillis - firstGuess.inMilliseconds);
+  if (secondGuess != firstGuess &&
+      offsetAt(wallClockMillis - secondGuess.inMilliseconds) != secondGuess) {
+    // Wall-clock time falls in a spring-forward DST gap; use the smaller
+    // (pre-transition) offset so all time zones consistently shift forward.
+    return firstGuess < secondGuess ? firstGuess : secondGuess;
+  }
+  return secondGuess;
 }
 
 @JS('Intl.DateTimeFormat')
@@ -639,15 +646,17 @@ extension on DateTime {
   /// This avoids the browser-local `Date` constructor, which shifts wall-clock
   /// times that fall into a local DST gap, and the JS mapping of the years
   /// 0 to 99 to 1900 to 1999, which `Date.UTC` has as well.
-  int get _utcMillis => DateTime.utc(
-    year,
-    month,
-    day,
-    hour,
-    minute,
-    second,
-    millisecond,
-  ).millisecondsSinceEpoch;
+  int get _utcMillis => isUtc
+      ? millisecondsSinceEpoch
+      : DateTime.utc(
+          year,
+          month,
+          day,
+          hour,
+          minute,
+          second,
+          millisecond,
+        ).millisecondsSinceEpoch;
 
   /// A JS `Date` to be formatted with `timeZone: 'UTC'`, showing exactly the
   /// wall-clock fields of this `DateTime`.

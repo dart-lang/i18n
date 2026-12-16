@@ -699,6 +699,29 @@ void main() {
         matches(r'^1:30\sAM\sGMT\+1$'),
       ),
     );
+
+    testWithFormatting(
+      'formatRange preserves UTC DST gap and year 0 leap day',
+      () {
+        expect(
+          DateTimeFormat.time(
+            locale: enUS,
+            timePrecision: TimePrecision.minute,
+          ).formatRange(
+            DateTime.utc(2026, 3, 8, 2, 15),
+            DateTime.utc(2026, 3, 8, 2, 45),
+          ),
+          matches(r'^2:15\s*[–-]\s*2:45\sAM$'),
+        );
+        expect(
+          DateTimeFormat.monthDay(
+            locale: enUS,
+            length: DateTimeLength.medium,
+          ).formatRange(DateTime.utc(0, 2, 28), DateTime.utc(0, 2, 29)),
+          matches(r'^Feb\s28\s*[–-]\s*29$'),
+        );
+      },
+    );
   });
 
   group('formatRange', () {
