@@ -54,9 +54,9 @@ abstract class Locale {
     final normalized = s.replaceAll('_', '-');
     try {
       return parseLocale(normalized);
-    } on FormatException catch (e) {
+    } on FormatException catch (e, st) {
       if (identical(normalized, s)) rethrow;
-      throw FormatException(e.message, s);
+      Error.throwWithStackTrace(FormatException(e.message, s, e.offset), st);
     }
   }
 
