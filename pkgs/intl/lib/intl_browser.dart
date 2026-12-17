@@ -23,10 +23,9 @@ import 'src/web.dart';
 Future<String> findSystemLocale() {
   try {
     Intl.systemLocale = Intl.canonicalizedLocale(window.navigator.language);
-  } catch (e, stackTrace) {
+  } catch (_) {
     // If browser locale detection fails, keep the existing system locale
     // instead of throwing during initialization.
-    print('Failed to determine system locale: $e\n$stackTrace');
   }
   return Future.value(Intl.systemLocale);
 }
