@@ -1,5 +1,8 @@
 ## 0.20.4-wip
  * Validate locale paths in `FileDataReader` to ensure they remain inside the target data directory.
+ * Don't throw from `findSystemLocale()` in `intl_browser.dart` when the
+   browser locale can't be read. Fall back to the existing `Intl.systemLocale`,
+   matching the behavior of `intl_standalone.dart`.
 
 ## 0.20.3
  * Updated the Turkish Lira (TRY) currency symbol in `simpleCurrencySymbols`
