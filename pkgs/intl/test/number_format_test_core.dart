@@ -475,6 +475,11 @@ void runTests(Map<String, num> allTestNumbers) {
     // Whitespace that is part of a prefix or suffix is still accepted.
     var dePercent = NumberFormat.percentPattern('de_DE');
     expect(dePercent.parse(dePercent.format(1234.5)), 1234.5);
+
+    // Whitespace at the end of a suffix is not accepted on its own.
+    var suffixSpace = NumberFormat('0% ', 'en_US');
+    expect(suffixSpace.parse('12% '), 0.12);
+    expect(() => suffixSpace.parse('12 '), throwsFormatException);
   });
 
   test('Unparseable', () {

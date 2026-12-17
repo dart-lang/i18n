@@ -128,10 +128,17 @@ abstract class NumberParserBase<R> {
   /// suffix.
   bool get _insideSuffix {
     var remainder = input.peekAll();
-    return (_positiveSuffix.isNotEmpty &&
-            _positiveSuffix.endsWith(remainder)) ||
-        (_negativeSuffix.isNotEmpty && _negativeSuffix.endsWith(remainder));
+    return _isSuffixRemainder(_positiveSuffix, remainder) ||
+        _isSuffixRemainder(_negativeSuffix, remainder);
   }
+
+  /// Whether [remainder] is a trailing part of [suffix], and [text] actually
+  /// ends with [suffix].
+  bool _isSuffixRemainder(String suffix, String remainder) =>
+      suffix.isNotEmpty &&
+      text.endsWith(suffix) &&
+      suffix.length >= remainder.length &&
+      suffix.endsWith(remainder);
 
   /// Turn [char] into a number representing a digit, or null if it doesn't
   /// represent a digit in this locale.
