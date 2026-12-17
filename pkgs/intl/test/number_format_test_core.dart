@@ -456,19 +456,24 @@ void runTests(Map<String, num> allTestNumbers) {
     expect(() => us.parse('1\u00a0234'), throwsFormatException);
     expect(us.parse('1,234'), 1234);
 
-    // Locales that group with whitespace accept a space followed by a digit,
-    // but not a trailing space.
+    // Locales that group with whitespace accept a space between digits, but
+    // not whitespace leading, trailing, or outside the integer part.
     var ru = NumberFormat.decimalPattern('ru_RU');
     expect(ru.symbols.GROUP_SEP, '\u00a0');
     expect(ru.parse('1\u00a0234'), 1234);
     expect(ru.parse('1 234'), 1234);
+    expect(() => ru.parse('\u00a01234'), throwsFormatException);
+    expect(() => ru.parse(' 1234'), throwsFormatException);
     expect(() => ru.parse('1234\u00a0'), throwsFormatException);
     expect(() => ru.parse('1234 '), throwsFormatException);
+    expect(() => ru.parse('12,\u00a034'), throwsFormatException);
 
     var fr = NumberFormat.decimalPattern('fr_FR');
     expect(fr.symbols.GROUP_SEP, '\u202f');
     expect(fr.parse(fr.format(123456)), 123456);
     expect(fr.parse('12 345'), 12345);
+    expect(() => fr.parse('\u202f1234'), throwsFormatException);
+    expect(() => fr.parse(' 1234'), throwsFormatException);
     expect(() => fr.parse('1234\u202f'), throwsFormatException);
     expect(() => fr.parse('1234 '), throwsFormatException);
 

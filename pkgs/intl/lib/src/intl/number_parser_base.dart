@@ -51,6 +51,9 @@ abstract class NumberParserBase<R> {
   /// Have we already skipped over any required prefixes.
   bool prefixesSkipped = false;
 
+  /// Whether the previously parsed input character was a digit.
+  bool _previousWasDigit = false;
+
   /// If the number is percent or permill, what do we divide by at the end.
   int scale = 1;
 
@@ -105,9 +108,9 @@ abstract class NumberParserBase<R> {
   ///
   /// A non-space group separator, such as `,`, is always valid. Whitespace is
   /// only a valid group separator if the locale uses whitespace for grouping,
-  /// and then only when it is followed by a digit, e.g. `'$12 345.00'`. A
-  /// space in a locale whose group separator is not whitespace, such as
-  /// `'12 34'` in `en_US`, is invalid.
+  /// and then only when it separates two digits, e.g. `'$12 345.00'`. A space
+  /// in a locale whose group separator is not whitespace, such as `'12 34'` in
+  /// `en_US`, is invalid.
   String handleGroupSeparator(String separator) {
     var groupSeparator = symbols.GROUP_SEP;
     if (_isSpace(separator)) {
@@ -115,7 +118,7 @@ abstract class NumberParserBase<R> {
       // space in the percent suffix `'\u00a0%'`. Leave it for the suffix
       // handling.
       if (_insideSuffix) return '';
-      if (!_isSpace(groupSeparator)) invalidFormat();
+      if (!_isSpace(groupSeparator) || !_previousWasDigit) invalidFormat();
       var peeked = input.peek(separator.length + 1);
       if (asDigit(peeked[peeked.length - 1]) == null) invalidFormat();
       return '';
@@ -251,8 +254,10 @@ abstract class NumberParserBase<R> {
       if (digit != null) {
         _normalized.writeCharCode(constants.asciiZeroCodeUnit + digit);
         input.next();
+        _previousWasDigit = true;
       } else {
         processNonDigit();
+        _previousWasDigit = false;
       }
       checkSuffixes();
     }
