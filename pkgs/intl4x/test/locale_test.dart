@@ -18,11 +18,6 @@ void main() {
       expect(locale.toLanguageTag(), 'de-DE');
     });
 
-    test('withCalendar', () {
-      final locale = Locale.parse('en-US').withCalendar(Calendar.buddhist);
-      expect(locale.toLanguageTag(), 'en-US-u-ca-buddhist');
-    });
-
     test('withNumberingSystem', () {
       final locale = Locale.parse(
         'en-US',

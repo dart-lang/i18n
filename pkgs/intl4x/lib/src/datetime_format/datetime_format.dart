@@ -13,6 +13,11 @@ import 'datetime_format_options.dart';
 /// This class provides static methods to create [DateTimeFormatter] instances
 /// for various common date and time formats.
 ///
+/// Formatters use the Gregorian calendar by default so non-Gregorian calendar
+/// data can be tree-shaken on native platforms. Chain
+/// [DateTimeFormatterStandalone.withCalendar] to format using a non-Gregorian
+/// calendar or the locale's default calendar.
+///
 /// Example:
 /// {@example ../../../example/docs/datetime_format.dart#time_fr}
 sealed class DateTimeFormat {

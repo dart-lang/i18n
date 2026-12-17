@@ -392,13 +392,31 @@ void main() {
 
     group('calendar', () {
       testWithFormatting(
-        'calendar - chinese',
+        'default uses Gregorian calendar even if locale sets another',
         () => expect(
           DateTimeFormat.yearMonthDay(
-            locale: Locale.parse(
-              'en-US',
-            ).withCalendar(Calendar.traditionalChinese),
+            locale: Locale.parse('en-US-u-ca-japanese'),
           ).format(dateTime),
+          '6/18/25',
+        ),
+      );
+
+      testWithFormatting(
+        'calendar - chinese via locale extension',
+        () => expect(
+          DateTimeFormat.yearMonthDay(
+            locale: Locale.parse('en-US-u-ca-chinese'),
+          ).withCalendar().format(dateTime),
+          '5/23/2025',
+        ),
+      );
+
+      testWithFormatting(
+        'calendar - chinese via withCalendar',
+        () => expect(
+          DateTimeFormat.yearMonthDay(
+            locale: Locale.parse('en-US'),
+          ).withCalendar(Calendar.traditionalChinese).format(dateTime),
           '5/23/2025',
         ),
       );
@@ -407,8 +425,8 @@ void main() {
         'calendar - japanese',
         () => expect(
           DateTimeFormat.yearMonthDay(
-            locale: Locale.parse('en-US').withCalendar(Calendar.japanese),
-          ).format(dateTime),
+            locale: Locale.parse('en-US-u-ca-japanese'),
+          ).withCalendar().format(dateTime),
           '6/18/7 R',
         ),
         tags: ['ecmaUnsupported'],
@@ -418,12 +436,74 @@ void main() {
         'calendar - islamic',
         () => expect(
           DateTimeFormat.yearMonthDay(
-            locale: Locale.parse('ar').withCalendar(Calendar.hijriCivil),
-          ).format(dateTime),
+            locale: Locale.parse('ar'),
+          ).withCalendar(Calendar.hijriCivil).format(dateTime),
           // Dhu al-Hijjah 12, 1446 AH
           '21‏/12‏/1446 هـ', // 12/11/1446 AH
         ),
         tags: ['ecmaUnsupported'],
+      );
+
+      testWithFormatting(
+        'calendar - zoned formatter with non-Gregorian calendar',
+        () => expect(
+          DateTimeFormat.yearMonthDay(locale: Locale.parse('en-US'))
+              .withCalendar(Calendar.japanese)
+              .withTimeZoneShortOffset()
+              .format(dateTime, 'Asia/Tokyo'),
+          '6/18/7 R GMT+9',
+        ),
+        tags: ['ecmaUnsupported'],
+      );
+
+      testWithFormatting(
+        'calendar - zoned formatter with chinese calendar',
+        () => expect(
+          DateTimeFormat.yearMonthDay(locale: Locale.parse('en-US'))
+              .withCalendar(Calendar.traditionalChinese)
+              .withTimeZoneShortOffset()
+              .format(dateTime, 'Asia/Tokyo'),
+          matches(r'^5/23/2025[,]?\sGMT\+9$'),
+        ),
+      );
+
+      testWithFormatting(
+        'calendar - chained withCalendar() resets to locale calendar',
+        () {
+          expect(
+            DateTimeFormat.yearMonthDay(
+              locale: Locale.parse('en-US'),
+            ).withCalendar(Calendar.japanese).withCalendar().format(dateTime),
+            '6/18/25',
+          );
+          expect(
+            DateTimeFormat.yearMonthDay(
+              locale: Locale.parse('en-US-u-ca-chinese'),
+            ).withCalendar(Calendar.japanese).withCalendar().format(dateTime),
+            '5/23/2025',
+          );
+        },
+      );
+
+      testWithFormatting(
+        'calendar - formatRange with non-Gregorian calendar',
+        () {
+          final end = DateTime(2025, 6, 20, 16, 45);
+          expect(
+            DateTimeFormat.yearMonthDay(locale: Locale.parse('en-US'))
+                .withCalendar(Calendar.traditionalChinese)
+                .formatRange(dateTime, end),
+            matches(r'^5/23/2025\s*[–-]\s*5/25/2025$'),
+          );
+          // Multi-day time formatRange must not leak the locale's non-Gregorian
+          // calendar on web without calling `.withCalendar()`.
+          expect(
+            DateTimeFormat.time(
+              locale: Locale.parse('en-US-u-ca-japanese'),
+            ).formatRange(dateTime, end),
+            isNot(contains('R')),
+          );
+        },
       );
     });
 
