@@ -2,25 +2,32 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import '../find_locale.dart';
-import '../locale/locale.dart' show Locale;
-import 'datetime_format_impl.dart'
-    show DateTimeFormatImpl, DateTimeFormatter, DateTimeFormatterStandalone;
-import 'datetime_format_options.dart';
+part of 'datetime_format_impl.dart';
 
 /// `DateTime` formatting.
 ///
-/// This class provides static methods to create [DateTimeFormatter] instances
-/// for various common date and time formats.
+/// Most factories return a [ZoneableDateTimeFormat] that can also attach time
+/// zone formatting via `withTimeZone*` methods. Only [DateTimeFormat.year] and
+/// [DateTimeFormat.month] do not support time zones and return a
+/// [DateTimeFormat].
 ///
 /// Example:
 /// {@example ../../../example/docs/datetime_format.dart#time_fr}
 sealed class DateTimeFormat {
+  /// Formats the given [datetime] into a string according to the formatter's
+  /// configured locale and options.
+  String format(DateTime datetime);
+
+  /// Formats the given date range from [start] to [end] into a string according
+  /// to the formatter's configured locale and options.
+  @experimental
+  String formatRange(DateTime start, DateTime end);
+
   /// Formatting just the day.
   ///
   /// Example:
   /// {@example ../../../example/docs/datetime_format.dart#day}
-  static DateTimeFormatter day({
+  static ZoneableDateTimeFormat day({
     Locale? locale,
     DateTimeAlignment? alignment,
     DateTimeLength? length,
@@ -32,14 +39,17 @@ sealed class DateTimeFormat {
   ///
   /// Example:
   /// {@example ../../../example/docs/datetime_format.dart#weekday}
-  static DateTimeFormatter weekday({Locale? locale, DateTimeLength? length}) =>
+  static ZoneableDateTimeFormat weekday({
+    Locale? locale,
+    DateTimeLength? length,
+  }) =>
       DateTimeFormatImpl.build(locale ?? findSystemLocale()).e(length: length);
 
   /// Formatting just the month.
   ///
   /// Example:
   /// {@example ../../../example/docs/datetime_format.dart#month}
-  static DateTimeFormatterStandalone month({
+  static DateTimeFormat month({
     Locale? locale,
     DateTimeAlignment? alignment,
     DateTimeLength? length,
@@ -51,7 +61,7 @@ sealed class DateTimeFormat {
   ///
   /// Example:
   /// {@example ../../../example/docs/datetime_format.dart#month_day}
-  static DateTimeFormatter monthDay({
+  static ZoneableDateTimeFormat monthDay({
     Locale? locale,
     DateTimeAlignment? alignment,
     DateTimeLength? length,
@@ -63,7 +73,7 @@ sealed class DateTimeFormat {
   ///
   /// Example:
   /// {@example ../../../example/docs/datetime_format.dart#month_day_weekday}
-  static DateTimeFormatter monthDayWeekday({
+  static ZoneableDateTimeFormat monthDayWeekday({
     Locale? locale,
     DateTimeAlignment? alignment,
     DateTimeLength? length,
@@ -75,7 +85,7 @@ sealed class DateTimeFormat {
   ///
   /// Example:
   /// {@example ../../../example/docs/datetime_format.dart#year}
-  static DateTimeFormatterStandalone year({
+  static DateTimeFormat year({
     Locale? locale,
     DateTimeAlignment? alignment,
     DateTimeLength? length,
@@ -88,7 +98,7 @@ sealed class DateTimeFormat {
   ///
   /// Example:
   /// {@example ../../../example/docs/datetime_format.dart#year_month}
-  static DateTimeFormatter yearMonth({
+  static ZoneableDateTimeFormat yearMonth({
     Locale? locale,
     DateTimeAlignment? alignment,
     DateTimeLength? length,
@@ -101,7 +111,7 @@ sealed class DateTimeFormat {
   ///
   /// Example:
   /// {@example ../../../example/docs/datetime_format.dart#year_month_day}
-  static DateTimeFormatter yearMonthDay({
+  static ZoneableDateTimeFormat yearMonthDay({
     Locale? locale,
     DateTimeAlignment? alignment,
     DateTimeLength? length,
@@ -114,7 +124,7 @@ sealed class DateTimeFormat {
   ///
   /// Example:
   /// {@example ../../../example/docs/datetime_format.dart#year_month_day_weekday}
-  static DateTimeFormatter yearMonthDayWeekday({
+  static ZoneableDateTimeFormat yearMonthDayWeekday({
     Locale? locale,
     DateTimeAlignment? alignment,
     DateTimeLength? length,
@@ -127,7 +137,7 @@ sealed class DateTimeFormat {
   ///
   /// Example:
   /// {@example ../../../example/docs/datetime_format.dart#month_day_time}
-  static DateTimeFormatter monthDayTime({
+  static ZoneableDateTimeFormat monthDayTime({
     Locale? locale,
     DateTimeAlignment? alignment,
     DateTimeLength? length,
@@ -140,7 +150,7 @@ sealed class DateTimeFormat {
   ///
   /// Example:
   /// {@example ../../../example/docs/datetime_format.dart#year_month_day_time}
-  static DateTimeFormatter yearMonthDayTime({
+  static ZoneableDateTimeFormat yearMonthDayTime({
     Locale? locale,
     DateTimeAlignment? alignment,
     DateTimeLength? length,
@@ -157,7 +167,7 @@ sealed class DateTimeFormat {
   ///
   /// Example:
   /// {@example ../../../example/docs/datetime_format.dart#year_month_day_weekday_time}
-  static DateTimeFormatter yearMonthDayWeekdayTime({
+  static ZoneableDateTimeFormat yearMonthDayWeekdayTime({
     Locale? locale,
     DateTimeAlignment? alignment,
     DateTimeLength? length,
@@ -174,7 +184,7 @@ sealed class DateTimeFormat {
   ///
   /// Example:
   /// {@example ../../../example/docs/datetime_format.dart#time}
-  static DateTimeFormatter time({
+  static ZoneableDateTimeFormat time({
     Locale? locale,
     DateTimeAlignment? alignment,
     DateTimeLength? length,
@@ -182,4 +192,47 @@ sealed class DateTimeFormat {
   }) => DateTimeFormatImpl.build(
     locale ?? findSystemLocale(),
   ).t(alignment: alignment, length: length, timePrecision: timePrecision);
+}
+
+/// A [DateTimeFormat] that can also format with time zone information.
+///
+/// This class extends [DateTimeFormat] and provides methods to create a
+/// [ZonedDateTimeFormat] with a specific time zone style.
+///
+/// Example:
+/// {@example ../../../example/docs/datetime_format.dart#year_month_day}
+sealed class ZoneableDateTimeFormat extends DateTimeFormat {
+  /// Returns a [ZonedDateTimeFormat] that formats the datetime with a
+  /// short time zone name.
+  ZonedDateTimeFormat withTimeZoneShort();
+
+  /// Returns a [ZonedDateTimeFormat] that formats the datetime with a
+  /// long time zone name.
+  ZonedDateTimeFormat withTimeZoneLong();
+
+  /// Returns a [ZonedDateTimeFormat] that formats the datetime with a
+  /// short localized GMT format (e.g. "GMT-8").
+  ZonedDateTimeFormat withTimeZoneShortOffset();
+
+  /// Returns a [ZonedDateTimeFormat] that formats the datetime with a
+  /// long localized GMT format (e.g. "GMT-08:00").
+  ZonedDateTimeFormat withTimeZoneLongOffset();
+
+  /// Returns a [ZonedDateTimeFormat] that formats the datetime with a
+  /// short generic non-location format (e.g. "PT").
+  ZonedDateTimeFormat withTimeZoneShortGeneric();
+
+  /// Returns a [ZonedDateTimeFormat] that formats the datetime with a
+  /// long generic non-location format (e.g. "Pacific Time").
+  ZonedDateTimeFormat withTimeZoneLongGeneric();
+}
+
+/// A formatter that formats a [DateTime] and an IANA time zone string.
+///
+/// Example:
+/// {@example ../../../example/docs/datetime_format.dart#datetime_format}
+sealed class ZonedDateTimeFormat {
+  /// Formats the given [datetime] and [timeZone] into a string according to the
+  /// formatter's configured locale and options.
+  String format(DateTime datetime, String timeZone);
 }
