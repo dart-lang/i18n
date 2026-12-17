@@ -2,8 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
+import 'package:checks/checks.dart';
 import 'package:intl4x/display_names.dart';
-import 'package:test/test.dart';
+import 'package:test/scaffolding.dart';
 
 import '../example/docs/display_names.dart' as doc_examples;
 import 'utils.dart';
@@ -12,12 +13,11 @@ void main() {
   testWithFormatting('doc examples', doc_examples.main);
 
   testWithFormatting('basic', () {
-    expect(
+    check(
       DisplayNames(
         locale: Locale.parse('en-US'),
       ).ofLocale(Locale.parse('de-DE')),
-      'German (Germany)',
-    );
+    ).equals('German (Germany)');
   });
 
   group('language', () {
@@ -28,31 +28,33 @@ void main() {
     final de = Locale.parse('de');
     final zh = Locale.parse('zh-Hant');
     testWithFormatting('French', () {
-      expect(ofLocale(en, fr), 'French');
+      check(ofLocale(en, fr)).equals('French');
     });
     testWithFormatting('German', () {
-      expect(ofLocale(en, de), 'German');
+      check(ofLocale(en, de)).equals('German');
     });
     testWithFormatting('French Canada', () {
-      expect(ofLocale(en, Locale.parse('fr-CA')), 'Canadian French');
+      check(ofLocale(en, Locale.parse('fr-CA'))).equals('Canadian French');
     });
     testWithFormatting('Trad Chinese', () {
-      expect(ofLocale(en, zh), 'Traditional Mandarin Chinese');
+      check(ofLocale(en, zh)).equals('Traditional Mandarin Chinese');
     }, tags: ['ecmaUnsupported']);
     testWithFormatting('US English', () {
-      expect(ofLocale(en, Locale.parse('en-US')), 'American English');
+      check(ofLocale(en, Locale.parse('en-US'))).equals('American English');
     });
     testWithFormatting('Taiwan Chinese', () {
-      expect(ofLocale(en, Locale.parse('zh-TW')), 'Mandarin Chinese (Taiwan)');
+      check(
+        ofLocale(en, Locale.parse('zh-TW')),
+      ).equals('Mandarin Chinese (Taiwan)');
     }, tags: ['ecmaUnsupported']);
     testWithFormatting('French Chinese', () {
-      expect(ofLocale(zh, fr), '法文');
+      check(ofLocale(zh, fr)).equals('法文');
     });
     testWithFormatting('Chinese', () {
-      expect(ofLocale(zh, Locale.parse('zh')), '中文');
+      check(ofLocale(zh, Locale.parse('zh'))).equals('中文');
     });
     testWithFormatting('German chinese', () {
-      expect(ofLocale(zh, de), '德文');
+      check(ofLocale(zh, de)).equals('德文');
     });
   });
 
@@ -62,8 +64,10 @@ void main() {
       languageDisplay: display,
     ).ofLocale(Locale.parse('en-GB'));
 
-    expect(languageWith(LanguageDisplay.dialect), 'British English');
-    expect(languageWith(LanguageDisplay.standard), 'English (United Kingdom)');
+    check(languageWith(LanguageDisplay.dialect)).equals('British English');
+    check(
+      languageWith(LanguageDisplay.standard),
+    ).equals('English (United Kingdom)');
   });
 
   testWithFormatting('region', () {
@@ -71,20 +75,20 @@ void main() {
         DisplayNames(locale: locale).ofRegion(region);
 
     final en = Locale.parse('en');
-    expect(regionNames(en, '419'), 'Latin America');
-    expect(regionNames(en, 'BZ'), 'Belize');
-    expect(regionNames(en, 'US'), 'United States');
-    expect(regionNames(en, 'BA'), 'Bosnia & Herzegovina');
-    expect(regionNames(en, 'MM'), 'Myanmar (Burma)');
+    check(regionNames(en, '419')).equals('Latin America');
+    check(regionNames(en, 'BZ')).equals('Belize');
+    check(regionNames(en, 'US')).equals('United States');
+    check(regionNames(en, 'BA')).equals('Bosnia & Herzegovina');
+    check(regionNames(en, 'MM')).equals('Myanmar (Burma)');
 
     final zh = Locale.parse('zh-Hant');
-    expect(regionNames(zh, '419'), '拉丁美洲');
-    expect(regionNames(zh, 'BZ'), '貝里斯');
-    expect(regionNames(zh, 'US'), '美國');
-    expect(regionNames(zh, 'BA'), '波士尼亞與赫塞哥維納');
-    expect(regionNames(zh, 'MM'), '緬甸');
+    check(regionNames(zh, '419')).equals('拉丁美洲');
+    check(regionNames(zh, 'BZ')).equals('貝里斯');
+    check(regionNames(zh, 'US')).equals('美國');
+    check(regionNames(zh, 'BA')).equals('波士尼亞與赫塞哥維納');
+    check(regionNames(zh, 'MM')).equals('緬甸');
 
     final es = Locale.parse('es-419');
-    expect(regionNames(es, 'DE'), 'Alemania');
+    check(regionNames(es, 'DE')).equals('Alemania');
   });
 }

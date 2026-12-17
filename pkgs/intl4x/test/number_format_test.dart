@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'package:collection/collection.dart';
+import 'package:checks/checks.dart';
 import 'package:intl4x/number_format.dart';
-import 'package:test/test.dart';
+import 'package:test/scaffolding.dart';
 
 import '../example/docs/number_format.dart' as doc_examples;
 import 'utils.dart';
@@ -18,8 +18,8 @@ void main() {
         locale: Locale.parse('en-US'),
         useGrouping: Grouping.always,
       );
-      expect(numberFormatOptions.format(1000), '1,000');
-      expect(numberFormatOptions.format(10000), '10,000');
+      check(numberFormatOptions.format(1000)).equals('1,000');
+      check(numberFormatOptions.format(10000)).equals('10,000');
     });
 
     testWithFormatting('never', () {
@@ -27,8 +27,8 @@ void main() {
         locale: Locale.parse('en-US'),
         useGrouping: Grouping.never,
       );
-      expect(numberFormatOptions.format(1000), '1000');
-      expect(numberFormatOptions.format(10000), '10000');
+      check(numberFormatOptions.format(1000)).equals('1000');
+      check(numberFormatOptions.format(10000)).equals('10000');
     });
 
     testWithFormatting('auto', () {
@@ -36,8 +36,8 @@ void main() {
         locale: Locale.parse('en-US'),
         useGrouping: Grouping.auto,
       );
-      expect(numberFormatOptions.format(1000), '1,000');
-      expect(numberFormatOptions.format(10000), '10,000');
+      check(numberFormatOptions.format(1000)).equals('1,000');
+      check(numberFormatOptions.format(10000)).equals('10,000');
     });
 
     testWithFormatting('min2', () {
@@ -45,28 +45,26 @@ void main() {
         locale: Locale.parse('en-US'),
         useGrouping: Grouping.min2,
       );
-      expect(numberFormatOptions.format(1000), '1000');
-      expect(numberFormatOptions.format(10000), '10,000');
+      check(numberFormatOptions.format(1000)).equals('1000');
+      check(numberFormatOptions.format(10000)).equals('10,000');
     });
   });
 
   group('numberingSystem', () {
     testWithFormatting('overrides default locale numbering system', () {
-      expect(
+      check(
         NumberFormat(
           locale: Locale.parse('bn-BD'),
           numberingSystem: NumberingSystem.latin,
         ).format(1234),
-        '1,234',
-      );
-      expect(
+      ).equals('1,234');
+      check(
         NumberFormat(
           locale: Locale.parse('en-US'),
           numberingSystem: NumberingSystem.arabic,
           useGrouping: Grouping.never,
         ).format(1234),
-        '١٢٣٤',
-      );
+      ).equals('١٢٣٤');
     });
   });
 
@@ -81,33 +79,33 @@ void main() {
     ).format(number);
 
     testWithFormatting('auto', () {
-      expect(format(-0.4, SignDisplay.auto), '-0');
-      expect(format(0.4, SignDisplay.auto), '0');
-      expect(format(-1.5, SignDisplay.auto), '-2');
+      check(format(-0.4, SignDisplay.auto)).equals('-0');
+      check(format(0.4, SignDisplay.auto)).equals('0');
+      check(format(-1.5, SignDisplay.auto)).equals('-2');
     });
 
     testWithFormatting('always', () {
-      expect(format(-0.4, SignDisplay.always), '-0');
-      expect(format(0.4, SignDisplay.always), '+0');
-      expect(format(3, SignDisplay.always), '+3');
+      check(format(-0.4, SignDisplay.always)).equals('-0');
+      check(format(0.4, SignDisplay.always)).equals('+0');
+      check(format(3, SignDisplay.always)).equals('+3');
     });
 
     testWithFormatting('exceptZero', () {
-      expect(format(-0.4, SignDisplay.exceptZero), '0');
-      expect(format(0.4, SignDisplay.exceptZero), '0');
-      expect(format(3, SignDisplay.exceptZero), '+3');
-      expect(format(-1.5, SignDisplay.exceptZero), '-2');
+      check(format(-0.4, SignDisplay.exceptZero)).equals('0');
+      check(format(0.4, SignDisplay.exceptZero)).equals('0');
+      check(format(3, SignDisplay.exceptZero)).equals('+3');
+      check(format(-1.5, SignDisplay.exceptZero)).equals('-2');
     });
 
     testWithFormatting('negative', () {
-      expect(format(-0.4, SignDisplay.negative), '0');
-      expect(format(-0.0, SignDisplay.negative), '0');
-      expect(format(-1.5, SignDisplay.negative), '-2');
+      check(format(-0.4, SignDisplay.negative)).equals('0');
+      check(format(-0.0, SignDisplay.negative)).equals('0');
+      check(format(-1.5, SignDisplay.negative)).equals('-2');
     });
 
     testWithFormatting('never', () {
-      expect(format(-0.4, SignDisplay.never), '0');
-      expect(format(-1.5, SignDisplay.never), '2');
+      check(format(-0.4, SignDisplay.never)).equals('0');
+      check(format(-1.5, SignDisplay.never)).equals('2');
     });
   });
 
@@ -118,7 +116,7 @@ void main() {
         minimumIntegerDigits: 5,
         useGrouping: Grouping.never,
       ).format(number);
-      expect(formatter(540), '00540');
+      check(formatter(540)).equals('00540');
     });
 
     testWithFormatting('fractionDigits', () {
@@ -127,7 +125,7 @@ void main() {
         digits: const Digits.withSignificantDigits(maximum: 1),
         useGrouping: Grouping.never,
       ).format(number);
-      expect(formatter(540), '500');
+      check(formatter(540)).equals('500');
     });
 
     testWithFormatting('significantDigits', () {
@@ -136,10 +134,10 @@ void main() {
         digits: const Digits.withSignificantDigits(minimum: 1, maximum: 3),
       );
 
-      expect(numberFormatOptions.format(3), '3');
-      expect(numberFormatOptions.format(3.1), '3.1');
-      expect(numberFormatOptions.format(3.12), '3.12');
-      expect(numberFormatOptions.format(3.123), '3.12');
+      check(numberFormatOptions.format(3)).equals('3');
+      check(numberFormatOptions.format(3.1)).equals('3.1');
+      check(numberFormatOptions.format(3.12)).equals('3.12');
+      check(numberFormatOptions.format(3.123)).equals('3.12');
     });
 
     testWithFormatting('fractionDigits min', () {
@@ -148,7 +146,7 @@ void main() {
         minimumIntegerDigits: 3,
         digits: const Digits.withFractionDigits(minimum: 4),
       ).format(number);
-      expect(formatter(4.33), '004.3300');
+      check(formatter(4.33)).equals('004.3300');
     });
 
     testWithFormatting('fractionDigits max', () {
@@ -157,7 +155,7 @@ void main() {
         minimumIntegerDigits: 3,
         digits: const Digits.withFractionDigits(maximum: 1),
       ).format(number);
-      expect(formatter(4.33), '004.3');
+      check(formatter(4.33)).equals('004.3');
     });
 
     testWithFormatting('fractionDigits min < max', () {
@@ -166,7 +164,7 @@ void main() {
         minimumIntegerDigits: 3,
         digits: const Digits.withFractionDigits(minimum: 4, maximum: 6),
       ).format(number);
-      expect(formatter(4.33), '004.3300');
+      check(formatter(4.33)).equals('004.3300');
     });
   });
 
@@ -189,14 +187,11 @@ void main() {
         digits: const Digits.withSignificantDigits(maximum: 2),
       ).format(number);
       final inputs = [2.23, 2.25, 2.28, -2.23, -2.25, -2.28];
-      for (final pairs in IterableZip([inputs, expectation])) {
-        final input = pairs[0];
-        final expectiation = pairs[1];
-        expect(
-          formatter(input),
-          expectiation,
-          reason: 'In rounding mode ${roundingMode.name}',
-        );
+      for (var i = 0; i < inputs.length; i++) {
+        check(
+          formatter(inputs[i]),
+          because: 'In rounding mode ${roundingMode.name}',
+        ).equals(expectation[i]);
       }
     }
   });
@@ -206,7 +201,7 @@ void main() {
       digits: digits,
     ).format(number);
     testWithFormatting('lessPrecision', () {
-      expect(
+      check(
         formatter(
           1.23456,
           const Digits.withSignificantAndFractionDigits(
@@ -215,12 +210,11 @@ void main() {
             maximumFractionDigits: 3,
           ),
         ),
-        '1.23',
-      );
+      ).equals('1.23');
     });
 
     testWithFormatting('morePrecision', () {
-      expect(
+      check(
         formatter(
           1.23456,
           const Digits.withSignificantAndFractionDigits(
@@ -229,8 +223,7 @@ void main() {
             maximumFractionDigits: 3,
           ),
         ),
-        '1.235',
-      );
+      ).equals('1.235');
     });
   });
 
@@ -241,60 +234,53 @@ void main() {
     );
 
     testWithFormatting('percent', () {
-      expect(
+      check(
         NumberFormat.percent(locale: Locale.parse('en-US')).format(4.33),
-        '433%',
-      );
+      ).equals('433%');
     });
 
     testWithFormatting('percent with digits', () {
-      expect(
+      check(
         NumberFormat.percent(
           locale: Locale.parse('en-US'),
           digits: const Digits.withFractionDigits(maximum: 1),
         ).format(0.045),
-        '4.5%',
-      );
-      expect(
+      ).equals('4.5%');
+      check(
         NumberFormat.percent(
           locale: Locale.parse('en-US'),
           digits: const Digits.withFractionDigits(minimum: 2),
         ).format(0.5),
-        '50.00%',
-      );
-      expect(
+      ).equals('50.00%');
+      check(
         NumberFormat.percent(
           locale: Locale.parse('en-US'),
           digits: const Digits.withSignificantDigits(maximum: 2),
         ).format(0.01234),
-        '1.2%',
-      );
+      ).equals('1.2%');
     });
 
     testWithFormatting('compact', () {
-      expect(
+      check(
         NumberFormat.compact(locale: Locale.parse('en-US')).format(4.33),
-        '4.3',
-      );
+      ).equals('4.3');
     });
 
     testWithFormatting('currency with only maximum fraction digits', () {
-      expect(
+      check(
         NumberFormat.currency(
           locale: Locale.parse('en-US'),
           currency: 'USD',
           digits: const Digits.withFractionDigits(maximum: 0),
         ).format(1.5),
-        r'$2',
-      );
-      expect(
+      ).equals(r'$2');
+      check(
         NumberFormat.currency(
           locale: Locale.parse('en-US'),
           currency: 'USD',
           digits: const Digits.withFractionDigits(maximum: 1),
         ).format(1.25),
-        r'$1.3',
-      );
+      ).equals(r'$1.3');
     });
   }, tags: ['icu4xUnimplemented']);
 }

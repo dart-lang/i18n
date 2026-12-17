@@ -2,8 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
+import 'package:checks/checks.dart';
 import 'package:intl4x/datetime_format.dart';
-import 'package:test/test.dart';
+import 'package:test/scaffolding.dart';
 
 import 'datetime_format_conformance_data/d.g.dart';
 import 'datetime_format_conformance_data/m.g.dart';
@@ -137,8 +138,7 @@ void testFormatter(
                     yearStyle: yearStyle,
                     timePrecision: precision,
                   ).format(dateTime);
-                  expect(
-                    format.replaceAll(RegExp(r'\s'), ' '),
+                  check(format.replaceAll(RegExp(r'\s'), ' ')).equals(
                     option[(precision, length, alignment, yearStyle)]!
                         .replaceAll(RegExp(r'\s'), ' '),
                   );

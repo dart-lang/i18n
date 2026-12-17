@@ -1,8 +1,8 @@
 // Copyright (c) 2023, the Dart project authors.  Please see the AUTHORS file
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
+import 'package:checks/checks.dart';
 import 'package:intl4x/plural_rules.dart';
-import 'package:test/test.dart';
 
 import '../example/docs/plural_rules.dart' as doc_examples;
 import 'utils.dart';
@@ -13,20 +13,20 @@ void main() {
   testWithFormatting('en-US simple', () {
     final s = getRules(PluralRules(locale: Locale.parse('en-US')));
 
-    expect(s(0), 'other');
-    expect(s(1), 'one');
-    expect(s(2), 'other');
-    expect(s(3), 'other');
+    check(s(0)).equals('other');
+    check(s(1)).equals('one');
+    check(s(2)).equals('other');
+    check(s(3)).equals('other');
   });
 
   testWithFormatting('ar-EG simple', () {
     final s = getRules(PluralRules(locale: Locale.parse('ar-EG')));
 
-    expect(s(0), 'zero');
-    expect(s(1), 'one');
-    expect(s(2), 'two');
-    expect(s(6), 'few');
-    expect(s(18), 'many');
+    check(s(0)).equals('zero');
+    check(s(1)).equals('one');
+    check(s(2)).equals('two');
+    check(s(6)).equals('few');
+    check(s(18)).equals('many');
   });
 
   testWithFormatting('en-US ordinal', () {
@@ -34,20 +34,20 @@ void main() {
       PluralRules(locale: Locale.parse('en-US'), type: PluralType.ordinal),
     );
 
-    expect(s(0), 'other');
-    expect(s(1), 'one');
-    expect(s(2), 'two');
-    expect(s(3), 'few');
-    expect(s(4), 'other');
-    expect(s(21), 'one');
+    check(s(0)).equals('other');
+    check(s(1)).equals('one');
+    check(s(2)).equals('two');
+    check(s(3)).equals('few');
+    check(s(4)).equals('other');
+    check(s(21)).equals('one');
   });
 
   testWithFormatting('fallback to other', () {
     final rules = PluralRules(locale: Locale.parse('ar-EG'));
 
-    expect(rules.select(0, other: 'fallback'), 'fallback');
-    expect(rules.select(1, other: 'fallback'), 'fallback');
-    expect(rules.select(2, other: 'fallback'), 'fallback');
+    check(rules.select(0, other: 'fallback')).equals('fallback');
+    check(rules.select(1, other: 'fallback')).equals('fallback');
+    check(rules.select(2, other: 'fallback')).equals('fallback');
   });
 }
 
