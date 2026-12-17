@@ -79,7 +79,7 @@ abstract class NumberParserBase<R> {
   Map<String, Function> _initializeReplacements() => {
     symbols.DECIMAL_SEP: () => '.',
     symbols.EXP_SYMBOL: () => 'E',
-    symbols.GROUP_SEP: handleSpace,
+    symbols.GROUP_SEP: () => handleGroupSeparator(symbols.GROUP_SEP),
     symbols.PERCENT: () {
       scale = NumberFormatParser.PERCENT_SCALE;
       return '';
@@ -88,8 +88,8 @@ abstract class NumberParserBase<R> {
       scale = NumberFormatParser.PER_MILLE_SCALE;
       return '';
     },
-    ' ': handleSpace,
-    '\u00a0': handleSpace,
+    ' ': () => handleGroupSeparator(' '),
+    '\u00a0': () => handleGroupSeparator('\u00a0'),
     '+': () => '+',
     '-': () => '-',
   };
@@ -97,19 +97,40 @@ abstract class NumberParserBase<R> {
   void invalidFormat() =>
       throw FormatException('Invalid number: ${input.contents}');
 
-  /// Replace a space in the number with the normalized form. If space is not
-  /// a significant character (normally grouping) then it's just invalid. If it
-  /// is the grouping character, then it's only valid if it's followed by a
-  /// digit. e.g. '$12 345.00'
-  void handleSpace() =>
-      groupingIsNotASpaceOrElseItIsSpaceFollowedByADigit ? '' : invalidFormat();
+  /// Whether [separator] consists only of whitespace.
+  static bool _isSpace(String separator) =>
+      separator.isNotEmpty && separator.trim().isEmpty;
 
-  /// Determine if a space is a valid character in the number. See
-  /// [handleSpace].
-  bool get groupingIsNotASpaceOrElseItIsSpaceFollowedByADigit {
-    if (symbols.GROUP_SEP != '\u00a0' || symbols.GROUP_SEP != ' ') return true;
-    var peeked = input.peek(symbols.GROUP_SEP.length + 1);
-    return asDigit(peeked[peeked.length - 1]) != null;
+  /// Handle a space or group separator at the current position.
+  ///
+  /// A non-space group separator, such as `,`, is always valid. Whitespace is
+  /// only a valid group separator if the locale uses whitespace for grouping,
+  /// and then only when it is followed by a digit, e.g. `'$12 345.00'`. A
+  /// space in a locale whose group separator is not whitespace, such as
+  /// `'12 34'` in `en_US`, is invalid.
+  String handleGroupSeparator(String separator) {
+    var groupSeparator = symbols.GROUP_SEP;
+    if (_isSpace(separator)) {
+      // Whitespace can also be part of a suffix, such as the non-breaking
+      // space in the percent suffix `'\u00a0%'`. Leave it for the suffix
+      // handling.
+      if (_insideSuffix) return '';
+      if (!_isSpace(groupSeparator)) invalidFormat();
+      var peeked = input.peek(separator.length + 1);
+      if (asDigit(peeked[peeked.length - 1]) == null) invalidFormat();
+      return '';
+    }
+    if (separator != groupSeparator) invalidFormat();
+    return '';
+  }
+
+  /// Whether the remaining input is at or inside a positive or negative
+  /// suffix.
+  bool get _insideSuffix {
+    var remainder = input.peekAll();
+    return (_positiveSuffix.isNotEmpty &&
+            _positiveSuffix.endsWith(remainder)) ||
+        (_negativeSuffix.isNotEmpty && _negativeSuffix.endsWith(remainder));
   }
 
   /// Turn [char] into a number representing a digit, or null if it doesn't

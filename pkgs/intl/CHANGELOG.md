@@ -1,5 +1,8 @@
 ## 0.20.4-wip
  * Validate locale paths in `FileDataReader` to ensure they remain inside the target data directory.
+ * Only accept spaces as grouping separators in `NumberFormat.parse` when the
+   locale uses a whitespace grouping separator, and require them to be followed
+   by a digit.
 
 ## 0.20.3
  * Updated the Turkish Lira (TRY) currency symbol in `simpleCurrencySymbols`
