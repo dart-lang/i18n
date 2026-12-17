@@ -444,6 +444,49 @@ void runTests(Map<String, num> allTestNumbers) {
     expect(f.format(0.12), '+12%');
   });
 
+  test('Spaces are only accepted as grouping separators when the locale uses '
+      'them', () {
+    // In a locale whose grouping separator is not whitespace, spaces are
+    // invalid and must not be silently ignored.
+    var us = NumberFormat.decimalPattern('en_US');
+    expect(() => us.parse('1 234'), throwsFormatException);
+    expect(() => us.parse('12 34'), throwsFormatException);
+    expect(() => us.parse('1234 '), throwsFormatException);
+    expect(() => us.parse(' 1234'), throwsFormatException);
+    expect(() => us.parse('1\u00a0234'), throwsFormatException);
+    expect(us.parse('1,234'), 1234);
+
+    // Locales that group with whitespace accept a space between digits, but
+    // not whitespace leading, trailing, or outside the integer part.
+    var ru = NumberFormat.decimalPattern('ru_RU');
+    expect(ru.symbols.GROUP_SEP, '\u00a0');
+    expect(ru.parse('1\u00a0234'), 1234);
+    expect(ru.parse('1 234'), 1234);
+    expect(() => ru.parse('\u00a01234'), throwsFormatException);
+    expect(() => ru.parse(' 1234'), throwsFormatException);
+    expect(() => ru.parse('1234\u00a0'), throwsFormatException);
+    expect(() => ru.parse('1234 '), throwsFormatException);
+    expect(() => ru.parse('12,\u00a034'), throwsFormatException);
+
+    var fr = NumberFormat.decimalPattern('fr_FR');
+    expect(fr.symbols.GROUP_SEP, '\u202f');
+    expect(fr.parse(fr.format(123456)), 123456);
+    expect(fr.parse('12 345'), 12345);
+    expect(() => fr.parse('\u202f1234'), throwsFormatException);
+    expect(() => fr.parse(' 1234'), throwsFormatException);
+    expect(() => fr.parse('1234\u202f'), throwsFormatException);
+    expect(() => fr.parse('1234 '), throwsFormatException);
+
+    // Whitespace that is part of a prefix or suffix is still accepted.
+    var dePercent = NumberFormat.percentPattern('de_DE');
+    expect(dePercent.parse(dePercent.format(1234.5)), 1234.5);
+
+    // Whitespace at the end of a suffix is not accepted on its own.
+    var suffixSpace = NumberFormat('0% ', 'en_US');
+    expect(suffixSpace.parse('12% '), 0.12);
+    expect(() => suffixSpace.parse('12 '), throwsFormatException);
+  });
+
   test('Unparseable', () {
     var format = NumberFormat.currency();
     expect(() => format.parse('abcdefg'), throwsFormatException);
