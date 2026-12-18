@@ -1,4 +1,4 @@
-## 1.0.2-wip
+## 1.1.0-wip
 
 - Export `NumberingSystem` from `package:intl4x/number_format.dart`.
 - Fix `YearStyle.withEra` on web (ECMA) formatting a 2-digit year instead of a
