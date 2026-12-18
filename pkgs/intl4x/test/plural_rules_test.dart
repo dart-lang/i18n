@@ -49,6 +49,125 @@ void main() {
     expect(rules.select(1, other: 'fallback'), 'fallback');
     expect(rules.select(2, other: 'fallback'), 'fallback');
   });
+
+  testWithFormatting('exact overrides CLDR categories', () {
+    final en = PluralRules(locale: Locale.parse('en-US'));
+    expect(
+      en.select(0, exact: {0: 'no items'}, one: '1 item', other: 'items'),
+      'no items',
+    );
+    expect(
+      en.select(1, exact: {0: 'no items'}, one: '1 item', other: 'items'),
+      '1 item',
+    );
+    expect(
+      en.select(2, exact: {0: 'no items'}, one: '1 item', other: 'items'),
+      'items',
+    );
+
+    // French maps 0 to CLDR `one`; exact =0 still takes precedence.
+    final fr = PluralRules(locale: Locale.parse('fr'));
+    expect(
+      fr.select(0, exact: {0: 'aucun'}, one: 'un', other: 'plusieurs'),
+      'aucun',
+    );
+    expect(
+      fr.select(1, exact: {0: 'aucun'}, one: 'un', other: 'plusieurs'),
+      'un',
+    );
+
+    // Latvian maps 0, 10, 20 to CLDR `zero`; exact =0 overrides only 0.
+    final lv = PluralRules(locale: Locale.parse('lv'));
+    expect(
+      lv.select(0, exact: {0: 'exact zero'}, zero: 'cldr zero', other: 'other'),
+      'exact zero',
+    );
+    expect(
+      lv.select(
+        10,
+        exact: {0: 'exact zero'},
+        zero: 'cldr zero',
+        other: 'other',
+      ),
+      'cldr zero',
+    );
+
+    // Russian maps 1 and 21 to CLDR `one`; exact =1 overrides only 1.
+    final ru = PluralRules(locale: Locale.parse('ru'));
+    expect(
+      ru.select(1, exact: {1: 'exact one'}, one: 'cldr one', other: 'other'),
+      'exact one',
+    );
+    expect(
+      ru.select(21, exact: {1: 'exact one'}, one: 'cldr one', other: 'other'),
+      'cldr one',
+    );
+  });
+
+  testWithFormatting('exact matches arbitrary numbers, doubles, and nulls', () {
+    final en = PluralRules(locale: Locale.parse('en-US'));
+    expect(
+      en.select(
+        42,
+        exact: {42: 'answer', -1: 'negative', 1.5: 'half'},
+        other: 'other',
+      ),
+      'answer',
+    );
+    expect(
+      en.select(
+        -1,
+        exact: {42: 'answer', -1: 'negative', 1.5: 'half'},
+        other: 'other',
+      ),
+      'negative',
+    );
+    expect(
+      en.select(
+        1.5,
+        exact: {42: 'answer', -1: 'negative', 1.5: 'half'},
+        other: 'other',
+      ),
+      'half',
+    );
+    expect(en.select(0.0, exact: {0: 'zero'}, other: 'other'), 'zero');
+    expect(en.select<String?>(0, exact: {0: null}, other: 'other'), isNull);
+    expect(en.select<String?>(1, exact: {0: null}, other: 'other'), 'other');
+  });
+
+  testWithFormatting('exact works with ordinal plural rules', () {
+    final enOrdinal = PluralRules(
+      locale: Locale.parse('en-US'),
+      type: PluralType.ordinal,
+    );
+    expect(
+      enOrdinal.select(
+        1,
+        exact: {1: 'first'},
+        one: 'st',
+        two: 'nd',
+        few: 'rd',
+        other: 'th',
+      ),
+      'first',
+    );
+    expect(
+      enOrdinal.select(
+        21,
+        exact: {1: 'first'},
+        one: 'st',
+        two: 'nd',
+        few: 'rd',
+        other: 'th',
+      ),
+      'st',
+    );
+  });
+
+  test('isInTest returns other even when exact matches', () {
+    final en = PluralRules(locale: Locale.parse('en-US'));
+    expect(en.select(0, exact: {0: 'no items'}, other: 'other'), 'other');
+  });
 }
 
 String Function(num n) getRules(PluralRules rules) =>

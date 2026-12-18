@@ -19,6 +19,7 @@
 - Fix `NumberFormat` ignoring the `numberingSystem` option on native platforms.
 - Add experimental `formatRange` method to `DateTimeFormat`.
 - Add `Locale.maximized`, `Locale.minimized`, and `Locale.canonicalized` getters.
+- Add optional `exact` parameter to `PluralRules.select` for explicit numeric overrides such as `=0`.
 
 ## 1.0.1
 
