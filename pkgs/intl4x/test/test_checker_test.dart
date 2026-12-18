@@ -26,9 +26,8 @@ void main() {
 
     test('formatting output respects brittle i18n testing flag', () {
       final dateTime = DateTime(2026, 3, 26);
-      final formatted = DateTimeFormat.day(
-        locale: Locale.parse('en-US'),
-      ).format(dateTime);
+      final formatted = DateTimeFormat.day(locale: Locale.parse('en-US'))
+          .format(dateTime);
       if (allowBrittleI18nTesting) {
         expect(formatted, '26');
       } else {
