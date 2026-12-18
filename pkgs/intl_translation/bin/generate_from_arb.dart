@@ -32,6 +32,10 @@ import 'package:path/path.dart' as path;
 
 const jsonDecoder = JsonCodec();
 
+/// Pattern for a valid locale identifier interpolated into generated Dart
+/// source and file names (BCP 47 / ICU subtags separated by `-` or `_`).
+final _validLocale = RegExp(r'^[A-Za-z0-9_\-]{1,64}$');
+
 void main(List<String> args) {
   var targetDir = '.';
   var parser = ArgParser();
@@ -249,6 +253,18 @@ void loadData(
     print(
       'No @@locale or _locale field found in $name, '
       "assuming '$locale' based on the file name.",
+    );
+  }
+  if (locale.isEmpty) {
+    throw FormatException(
+      'Could not determine locale for $filename: specify "@@locale" in the '
+      'ARB file or include the locale in the file name.',
+    );
+  }
+  if (!_validLocale.hasMatch(locale)) {
+    throw FormatException(
+      'Invalid locale "$locale" in $filename: a locale must contain only '
+      'ASCII letters, digits, "_", and "-".',
     );
   }
   // Remove all metadata from the map
