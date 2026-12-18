@@ -20,6 +20,12 @@
 - Fix `NumberFormat` ignoring the `numberingSystem` option on native platforms.
 - Add experimental `formatRange` method to `DateTimeFormat`.
 - Add `Locale.maximized`, `Locale.minimized`, and `Locale.canonicalized` getters.
+- Fix `Locale.system` returning `und` on Linux, and for some Windows and Apple
+  locale names, by converting `Platform.localeName` to a BCP47 tag. Handles
+  POSIX names such as `en_US.UTF-8` and `sr_RS@latin`, Windows sort orders
+  such as `de-DE_phoneb`, and Apple identifiers such as
+  `en_US@calendar=japanese`. Preferences are kept as Unicode extensions, for
+  example `en-US-u-ca-japanese` or `de-DE-u-co-phonebk`.
 
 ## 1.0.1
 
