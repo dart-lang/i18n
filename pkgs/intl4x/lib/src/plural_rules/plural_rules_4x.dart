@@ -6,6 +6,7 @@ import 'package:icu4x/icu4x.dart' as icu;
 
 import '../locale/locale.dart';
 import '../locale/locale_4x.dart';
+import '../number_format/decimal_4x.dart';
 import 'plural_rules_impl.dart';
 import 'plural_rules_options.dart';
 
@@ -23,8 +24,21 @@ class PluralRules4X extends PluralRulesImpl {
 
   @override
   PluralCategory selectImpl(num number) {
-    final operand = icu.PluralOperands.fromString(number.toString());
-    return _pluralRules.categoryFor(operand).toDart;
+    if (number is double && !number.isFinite) {
+      return PluralCategory.other;
+    }
+    // Round the number the same way NumberFormat does, so the category matches
+    // the formatted number, for example `1.00` is `other` in English.
+    final decimal = toDecimal4X(
+      number,
+      digits: options.digits,
+      roundingMode: options.roundingMode,
+      minimumIntegerDigits: options.minimumIntegerDigits,
+      trailingZeroDisplay: options.trailingZeroDisplay,
+    );
+    return _pluralRules
+        .categoryFor(icu.PluralOperands.fromFixedDecimal(decimal))
+        .toDart;
   }
 }
 
