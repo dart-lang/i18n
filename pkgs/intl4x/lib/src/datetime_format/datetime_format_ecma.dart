@@ -527,9 +527,10 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
   };
 
   static List<Locale> supportedLocalesOf(Locale locale) =>
-      _DateTimeFormat.supportedLocalesOf(
-        [locale.toLanguageTag().toJS].toJS,
-      ).toDart.map((e) => Locale.parse(e.toDart)).toList();
+      _DateTimeFormat.supportedLocalesOf([locale.toLanguageTag().toJS].toJS)
+          .toDart
+          .map((e) => Locale.parse(e.toDart))
+          .toList();
 
   static DateTimeFormatImpl tryToBuild(Locale locale) {
     final supportedLocales = supportedLocalesOf(locale);
@@ -599,9 +600,9 @@ extension type _DateTimeFormat._(JSObject _) implements JSObject {
   external JSArray<JSObject> formatToParts(JSAny num);
 
   String? timeZoneName(Date date) {
-    final timezoneNameObject = formatToParts(
-      date,
-    ).toDart.map(Part._).firstWhereOrNull((part) => part.isTimezoneName);
+    final timezoneNameObject = formatToParts(date).toDart
+        .map(Part._)
+        .firstWhereOrNull((part) => part.isTimezoneName);
     return timezoneNameObject?.value;
   }
 }

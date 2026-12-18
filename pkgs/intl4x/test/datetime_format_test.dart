@@ -374,9 +374,8 @@ void main() {
     testWithFormatting(
       'medium short',
       () => expect(
-        DateTimeFormat.yearMonthDayTime(
-          locale: Locale.parse('en-US'),
-        ).format(dateTime),
+        DateTimeFormat.yearMonthDayTime(locale: Locale.parse('en-US'))
+            .format(dateTime),
         matches(r'^12/17/21, 4:00:42\sAM$'),
       ),
     );
@@ -395,9 +394,8 @@ void main() {
         'calendar - chinese',
         () => expect(
           DateTimeFormat.yearMonthDay(
-            locale: Locale.parse(
-              'en-US',
-            ).withCalendar(Calendar.traditionalChinese),
+            locale: Locale.parse('en-US')
+                .withCalendar(Calendar.traditionalChinese),
           ).format(dateTime),
           '5/23/2025',
         ),
@@ -432,9 +430,8 @@ void main() {
         'numberingSystem - arab',
         () => expect(
           DateTimeFormat.yearMonthDay(
-            locale: Locale.parse(
-              'en-US',
-            ).withNumberingSystem(NumberingSystem.arabic),
+            locale: Locale.parse('en-US')
+                .withNumberingSystem(NumberingSystem.arabic),
           ).format(DateTime(2025, 6, 18)),
           '٦/١٨/٢٥', // 18/6/25 in Arabic numerals
         ),
@@ -444,9 +441,8 @@ void main() {
         'numberingSystem - devanagari in locale',
         () => expect(
           DateTimeFormat.yearMonthDay(
-            locale: Locale.parse(
-              'en-US',
-            ).withNumberingSystem(NumberingSystem.devanagari),
+            locale: Locale.parse('en-US')
+                .withNumberingSystem(NumberingSystem.devanagari),
           ).format(DateTime(2025, 6, 18)),
           '६/१८/२५', // 18/6/25 in Devanagari numerals
         ),
@@ -456,9 +452,8 @@ void main() {
         'numberingSystem - thai',
         () => expect(
           DateTimeFormat.yearMonthDay(
-            locale: Locale.parse(
-              'en-US',
-            ).withNumberingSystem(NumberingSystem.thai),
+            locale: Locale.parse('en-US')
+                .withNumberingSystem(NumberingSystem.thai),
           ).format(DateTime(2025, 6, 18)),
           '๖/๑๘/๒๕', // 18/6/25 in Thai numerals
         ),
@@ -470,9 +465,8 @@ void main() {
         'clockstyle - 24-hour',
         () => expect(
           DateTimeFormat.time(
-            locale: Locale.parse(
-              'en-US',
-            ).withClockStyle(ClockStyle.zeroToTwentyThree),
+            locale: Locale.parse('en-US')
+                .withClockStyle(ClockStyle.zeroToTwentyThree),
             timePrecision: TimePrecision.minute,
           ).format(DateTime(2025, 6, 18, 15, 30, 0)),
           '15:30',
@@ -508,9 +502,8 @@ void main() {
       testWithFormatting(
         'month - twodigit',
         () => expect(
-          DateTimeFormat.monthDay(
-            locale: Locale.parse('en-US'),
-          ).format(DateTime(2025, 6, 18)),
+          DateTimeFormat.monthDay(locale: Locale.parse('en-US'))
+              .format(DateTime(2025, 6, 18)),
           '6/18',
         ),
       );
@@ -518,9 +511,8 @@ void main() {
       testWithFormatting(
         'month - narrow',
         () => expect(
-          DateTimeFormat.monthDay(
-            locale: Locale.parse('en-US'),
-          ).format(DateTime(2025, 1, 18)), // January
+          DateTimeFormat.monthDay(locale: Locale.parse('en-US'))
+              .format(DateTime(2025, 1, 18)), // January
           '1/18',
         ),
       );
@@ -587,9 +579,8 @@ void main() {
       testWithFormatting(
         'formatMatcher - basic',
         () => expect(
-          DateTimeFormat.yearMonthDay(
-            locale: Locale.parse('en-US'),
-          ).format(DateTime(2025, 6, 18)),
+          DateTimeFormat.yearMonthDay(locale: Locale.parse('en-US'))
+              .format(DateTime(2025, 6, 18)),
           '6/18/25',
         ),
       );
