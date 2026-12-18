@@ -1,3 +1,7 @@
+## 0.20.4-wip
+ * Validate locale paths in `FileDataReader` to ensure they remain inside the target data directory.
+ * Add a note in `README.md` encouraging users to try out `package:intl4x`.
+
 ## 0.20.3
  * Updated the Turkish Lira (TRY) currency symbol in `simpleCurrencySymbols`
    from "TL" to "₺" (U+20BA). This ensures accuracy and alignment with the

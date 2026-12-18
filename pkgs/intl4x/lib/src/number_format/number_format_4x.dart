@@ -19,7 +19,10 @@ class NumberFormat4X extends NumberFormatImpl {
   final icu.DecimalFormatter _formatter;
   NumberFormat4X(Locale4x super.locale, super.options)
     : _formatter = icu.DecimalFormatter.withGroupingStrategy(
-        locale.get4X,
+        (options.numberingSystem != null
+                ? locale.withNumberingSystem(options.numberingSystem!)
+                : locale)
+            .get4X,
         options.toX,
       );
 

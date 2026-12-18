@@ -15,6 +15,11 @@
   formatting numbers that round to zero (e.g. `-0.4` with no fraction digits)
   as `-0` or `+0`. The sign display is now applied after rounding, matching
   ECMA-402.
+- Fix `Collation` on web (ECMA) overriding the locale's `-u-kn` extension when
+  `numeric` is `null`.
+- Fix `NumberFormat` ignoring the `numberingSystem` option on native platforms.
+- Add experimental `formatRange` method to `DateTimeFormat`.
+- Add `Locale.maximized`, `Locale.minimized`, and `Locale.canonicalized` getters.
 
 ## 1.0.1
 
