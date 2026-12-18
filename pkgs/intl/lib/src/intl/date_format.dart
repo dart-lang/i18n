@@ -37,36 +37,49 @@ part 'date_format_field.dart';
 /// print(DateFormat.yMMMd().format(DateTime.now()));
 /// ```
 ///
-/// But for other locales, the formatting data for the locale must be
-/// obtained. This can currently be done in one of three ways, determined by
-/// which library you import. In all cases, the 'initializeDateFormatting'
-/// method must be called and will return a future that is complete once the
-/// locale data is available. The result of the future isn't important, but the
-/// data for that locale is available to the date formatting and parsing once it
-/// completes.
+/// For other locales, choose one of the following libraries and await
+/// `initializeDateFormatting` before formatting or parsing dates.
 ///
-/// The easiest option is that the data may be available locally, imported in a
-/// library that contains data for all the locales.
+/// The simplest option is to import the data for all locales. This
+/// implementation needs no arguments.
 ///
 /// ```dart
 /// import 'package:intl/date_symbol_data_local.dart';
-/// initializeDateFormatting('fr_FR', null).then((_) => runMyCode());
+/// import 'package:intl/intl.dart';
+///
+/// Future<void> main() async {
+///   await initializeDateFormatting();
+///   print(DateFormat.yMMMd('fr_FR').format(DateTime(2024, 1, 15)));
+/// }
 /// ```
 ///
-/// If we are running outside of a browser, we may want to read the data
-/// from files in the file system.
+/// To load data from files instead, pass the locale and the path to the
+/// directory containing the `symbols` and `patterns` subdirectories. This
+/// example reads `dates/symbols/de.json` and `dates/patterns/de.json`
+/// relative to the working directory.
 ///
 /// ```dart
 /// import 'package:intl/date_symbol_data_file.dart';
-/// initializeDateFormatting('de_DE', null).then((_) => runMyCode());
+/// import 'package:intl/intl.dart';
+///
+/// Future<void> main() async {
+///   await initializeDateFormatting('de', 'dates/');
+///   print(DateFormat.yMMMd('de').format(DateTime(2024, 1, 15)));
+/// }
 /// ```
 ///
-/// If we are running in a browser, we may want to read the data from the
-/// server using the XmlHttpRequest mechanism.
+/// In a browser, serve the same directory structure over HTTP and pass a
+/// base URL ending in `/`. This example requests `/dates/symbols/pt_BR.json`
+/// and `/dates/patterns/pt_BR.json` from the current origin.
 ///
 /// ```dart
 /// import 'package:intl/date_symbol_data_http_request.dart';
-/// initializeDateFormatting('pt_BR', null).then((_) => runMyCode());
+/// import 'package:intl/intl.dart';
+///
+/// Future<void> main() async {
+///   await initializeDateFormatting('pt_BR', '/dates/');
+///   print(DateFormat.yMMMd('pt_BR').format(DateTime(2024, 1, 15)));
+/// }
 /// ```
 ///
 /// Once we have the locale data, we need to specify the particular format.
