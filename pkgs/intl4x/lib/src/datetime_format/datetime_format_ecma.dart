@@ -24,8 +24,6 @@ extension type _DateTimeJSOptions(JSObject _options) {
     _TimeStyle? minute,
     _TimeStyle? second,
     Style? weekday,
-    String? timeZone,
-    TimeZoneType? timeZoneType,
     int? fractionalSecondDigits,
   }) : _options = _optionsFrom(
          yearStyle: yearStyle,
@@ -36,8 +34,6 @@ extension type _DateTimeJSOptions(JSObject _options) {
          minute: minute,
          second: second,
          weekday: weekday,
-         timeZone: timeZone,
-         timeZoneType: timeZoneType,
          fractionalSecondDigits: fractionalSecondDigits,
        );
 
@@ -57,15 +53,15 @@ extension type _DateTimeJSOptions(JSObject _options) {
     _TimeStyle? minute,
     _TimeStyle? second,
     Style? weekday,
-    String? timeZone,
-    TimeZoneType? timeZoneType,
     int? fractionalSecondDigits,
   }) =>
       {
-            if (timeZone != null) ...{
-              'timeZone': timeZone,
-              'timeZoneName': timeZoneType!.name,
-            },
+            // Without a time zone, `Intl.DateTimeFormat` formats in the
+            // browser's local time zone. We pass the wall-clock fields of the
+            // `DateTime` as a UTC instant (see `jsUtc`) and format it in UTC,
+            // so the output is exactly those fields, independent of the local
+            // time zone and its DST transitions. `withTimeZone` overrides this.
+            'timeZone': 'UTC',
             if (weekday != null) 'weekday': weekday.name,
             if (yearStyle == YearStyle.withEra) 'era': Style.short.name,
             if (year != null) 'year': year.jsName,
@@ -122,11 +118,11 @@ class _FormatterStandaloneECMA extends FormatterStandaloneImpl {
 
   @override
   String formatInternal(DateTime datetime) =>
-      dateTimeFormat.format(datetime.js);
+      dateTimeFormat.format(datetime.jsUtc);
 
   @override
   String formatRangeInternal(DateTime start, DateTime end) =>
-      dateTimeFormat.formatRange(start.js, end.js);
+      dateTimeFormat.formatRange(start.jsUtc, end.jsUtc);
 }
 
 class _FormatterECMA extends FormatterImpl {
@@ -162,14 +158,14 @@ class _FormatterECMA extends FormatterImpl {
       (_shouldOmitMinute(datetime)
               ? _dateTimeFormatWithoutMinute
               : _dateTimeFormat)
-          .format(datetime.js);
+          .format(datetime.jsUtc);
 
   @override
   String formatRangeInternal(DateTime start, DateTime end) =>
       (_shouldOmitMinute(start) && _shouldOmitMinute(end)
               ? _dateTimeFormatWithoutMinute
               : _dateTimeFormat)
-          .formatRange(start.js, end.js);
+          .formatRange(start.jsUtc, end.jsUtc);
 
   @override
   ZonedDateTimeFormatter withTimeZoneLong() =>
@@ -223,17 +219,16 @@ class _FormatterZonedECMA extends FormatterZonedImpl {
   @override
   String formatInternal(DateTime datetime, String timeZone) {
     try {
-      // ECMA will interpret this as UTC time and convert it
-      // into the time zone, we need to invert that change.
-      final adjustedDateTime = datetime.subtract(
-        offsetForTimeZone(datetime, timeZone),
-      );
+      // The fields of `datetime` are the wall-clock time in `timeZone`. ECMA
+      // converts an instant into `timeZone`, so we pass the instant at which
+      // the wall clock in `timeZone` shows these fields.
+      final offset = offsetForTimeZone(datetime, timeZone);
       return _dateTimeFormatterJS(
         _formatter,
         datetime,
         timeZoneType,
         timeZone,
-      ).format(adjustedDateTime.jsUtc);
+      ).format(Date.fromTimeStamp(datetime._utcMillis - offset.inMilliseconds));
     } catch (e) {
       // Unknown timezone. Format with UTC and append '+?'
       // to construct a localized 'UTC+?'
@@ -547,40 +542,44 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
 }
 
 extension type Date._(JSObject _) implements JSObject {
-  external factory Date(
-    int year,
-    int monthIndex,
-    int day,
-    int hours,
-    int minutes,
-    int seconds,
-    int milliseconds,
-  );
-
   external factory Date.fromTimeStamp(int timeStamp);
-
-  // UTC is the JS name for this method.
-  // ignore: non_constant_identifier_names
-  external static int UTC(
-    int year,
-    int monthIndex,
-    int day,
-    int hours,
-    int minutes,
-    int seconds,
-    int milliseconds,
-  );
 }
 
+final _offsetFormatters = <String, _DateTimeFormat>{};
+
+/// The UTC offset of the time zone [iana] when its wall clock shows the fields
+/// of [datetime].
+///
+/// The fields are first read as UTC to get an approximate instant. The offset
+/// at that instant can be on the wrong side of a transition in [iana], so the
+/// offset is looked up a second time at the corrected instant.
 Duration offsetForTimeZone(DateTime datetime, String iana) {
-  final timeZoneName = _DateTimeFormat(
-    ['en'.toJS].toJS,
-    _DateTimeJSOptions(
-      {'timeZoneName': TimeZoneType.longOffset.name, 'timeZone': iana}.jsify()!
-          as JSObject,
+  final formatter = _offsetFormatters.putIfAbsent(
+    iana,
+    () => _DateTimeFormat(
+      ['en'.toJS].toJS,
+      _DateTimeJSOptions(
+        {
+              'timeZoneName': TimeZoneType.longOffset.name,
+              'timeZone': iana,
+            }.jsify()!
+            as JSObject,
+      ),
     ),
-  ).timeZoneName(datetime.js);
-  return parseTimeZoneOffset(timeZoneName);
+  );
+  Duration offsetAt(int millis) =>
+      parseTimeZoneOffset(formatter.timeZoneName(Date.fromTimeStamp(millis)));
+
+  final wallClockMillis = datetime._utcMillis;
+  final firstGuess = offsetAt(wallClockMillis);
+  final secondGuess = offsetAt(wallClockMillis - firstGuess.inMilliseconds);
+  if (secondGuess != firstGuess &&
+      offsetAt(wallClockMillis - secondGuess.inMilliseconds) != secondGuess) {
+    // Wall-clock time falls in a spring-forward DST gap; use the smaller
+    // (pre-transition) offset so all time zones consistently shift forward.
+    return firstGuess < secondGuess ? firstGuess : secondGuess;
+  }
+  return secondGuess;
 }
 
 @JS('Intl.DateTimeFormat')
@@ -642,9 +641,24 @@ Duration parseTimeZoneOffset(String? offsetString) {
 }
 
 extension on DateTime {
-  Date get js => Date(year, month - 1, day, hour, minute, second, millisecond);
+  /// The wall-clock fields of this `DateTime`, read as a UTC instant.
+  ///
+  /// This avoids the browser-local `Date` constructor, which shifts wall-clock
+  /// times that fall into a local DST gap, and the JS mapping of the years
+  /// 0 to 99 to 1900 to 1999, which `Date.UTC` has as well.
+  int get _utcMillis => isUtc
+      ? millisecondsSinceEpoch
+      : DateTime.utc(
+          year,
+          month,
+          day,
+          hour,
+          minute,
+          second,
+          millisecond,
+        ).millisecondsSinceEpoch;
 
-  Date get jsUtc => Date.fromTimeStamp(
-    Date.UTC(year, month - 1, day, hour, minute, second, millisecond),
-  );
+  /// A JS `Date` to be formatted with `timeZone: 'UTC'`, showing exactly the
+  /// wall-clock fields of this `DateTime`.
+  Date get jsUtc => Date.fromTimeStamp(_utcMillis);
 }
