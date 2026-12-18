@@ -1,5 +1,6 @@
 ## 1.1.0-wip
 
+- Update `package:icu4x` to `2.4.0` (CLDR 49)
 - Export `NumberingSystem` from `package:intl4x/number_format.dart`.
 - Fix `YearStyle.withEra` on web (ECMA) formatting a 2-digit year instead of a
   full year when `length` is `DateTimeLength.short` or omitted.
@@ -20,6 +21,12 @@
 - Add experimental `formatRange` method to `DateTimeFormat`.
 - Add `Locale.maximized`, `Locale.minimized`, and `Locale.canonicalized` getters.
 - Add optional `exact` parameter to `PluralRules.select` for explicit numeric overrides such as `=0`.
+- Fix `Locale.system` returning `und` on Linux, and for some Windows and Apple
+  locale names, by converting `Platform.localeName` to a BCP47 tag. Handles
+  POSIX names such as `en_US.UTF-8` and `sr_RS@latin`, Windows sort orders
+  such as `de-DE_phoneb`, and Apple identifiers such as
+  `en_US@calendar=japanese`. Preferences are kept as Unicode extensions, for
+  example `en-US-u-ca-japanese` or `de-DE-u-co-phonebk`.
 
 ## 1.0.1
 
