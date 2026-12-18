@@ -2,35 +2,18 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// ignore_for_file: prefer_function_declarations_over_variables
-
 import 'dart:io';
 
 import 'package:example/AboutPage_messages.g.dart';
 
 Future<void> main(List<String> arguments) async {
-  final messages = AboutPageMessages(
-    (id) => File(id.split('/').skip(2).join('/')).readAsString(),
-  );
-  // final index = AboutPageMessagesEnum.aboutMessage;
+  Future<String> loadFile(String path) => File(path).readAsString();
 
-  await messages.loadLocale('en');
+  final en = await AboutPageMessages.load('en', loader: loadFile);
   print('AboutMessage en:');
-  print('\t${messages.aboutMessage('typesafe.en')}');
+  print('\t${en.aboutMessage('typesafe.en')}');
 
-  ///To enable this, add `generateFindById: true` to the pubspec section
-  // print('\t${messages.getById('aboutMessage', ['get-by-id.en'])}');
-
-  ///To enable this, add `generateFindBy: enumerate` to the pubspec section
-  // print('\t${messages.getByEnum(index, ['get-by-index.en'])}');
-
-  await messages.loadLocale('fr');
+  final fr = await AboutPageMessages.load('fr', loader: loadFile);
   print('AboutMessage fr:');
-  print('\t${messages.aboutMessage('typesafe.fr')}');
-
-  ///To enable this, add `generateFindById: true` to the pubspec section
-  // print('\t${messages.getById('aboutMessage', ['get-by-id.fr'])}');
-
-  ///To enable this, add `generateFindBy: enumerate` to the pubspec section
-  // print('\t${messages.getByEnum(index, ['get-by-index.fr'])}');
+  print('\t${fr.aboutMessage('typesafe.fr')}');
 }

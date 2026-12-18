@@ -11,7 +11,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  intl: '>=0.19.0 <0.21.0'
   messages:
     path: ../../../messages
 
@@ -27,7 +26,8 @@ package_options:
     arb_input_folder: assets/l10n/
     message_output_folder: assets/
     generated_code_files: lib/src/
+    asset_prefix: packages/my_shopping_cart/assets/
 
 flutter:
   assets:
-    - assets/messages.arb.json
+    - assets/shopping_cart_en_US.json
