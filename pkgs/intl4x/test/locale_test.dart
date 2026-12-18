@@ -84,16 +84,14 @@ void main() {
     });
 
     test('withNumberingSystem', () {
-      final locale = Locale.parse(
-        'en-US',
-      ).withNumberingSystem(NumberingSystem.arabic);
+      final locale = Locale.parse('en-US')
+          .withNumberingSystem(NumberingSystem.arabic);
       expect(locale.toLanguageTag(), 'en-US-u-nu-arab');
     });
 
     test('withClockStyle', () {
-      final locale = Locale.parse(
-        'en-US',
-      ).withClockStyle(ClockStyle.oneToTwelve);
+      final locale = Locale.parse('en-US')
+          .withClockStyle(ClockStyle.oneToTwelve);
       expect(locale.toLanguageTag(), 'en-US-u-hc-h12');
     });
 

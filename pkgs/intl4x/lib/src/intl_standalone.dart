@@ -5,6 +5,8 @@
 import 'dart:io';
 
 import 'locale/locale.dart';
+import 'locale/platform_locale_name.dart';
 
 Locale findSystemLocale() =>
-    Locale.tryParse(Platform.localeName) ?? Locale.parse('und');
+    Locale.tryParse(platformLocaleNameToBcp47(Platform.localeName)) ??
+    Locale.parse('und');
