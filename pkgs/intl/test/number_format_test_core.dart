@@ -531,6 +531,16 @@ void runTests(Map<String, num> allTestNumbers) {
     expect(padded, '٠٠٠');
   });
 
+  test('Parse ASCII and native digits in non-Latin digit locale', () {
+    var format = NumberFormat.decimalPattern('ar_EG');
+    expect(format.parse('5'), 5);
+    expect(format.parse('123'), 123);
+    expect(format.parse('٥'), 5);
+    expect(format.parse('١٢٣'), 123);
+    expect(() => format.parse('abc'), throwsFormatException);
+    expect(() => format.parse('1a2'), throwsFormatException);
+  });
+
   // Exercise a custom pattern. There's not actually much logic here, so just
   // validate that the custom pattern is in fact being used.
   test('Custom currency pattern', () {
