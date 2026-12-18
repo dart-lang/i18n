@@ -6,7 +6,8 @@ import 'dart:js_interop';
 
 import 'locale/locale.dart';
 
-Locale findSystemLocale() => Locale.parse(window.navigator.language);
+Locale findSystemLocale() =>
+    Locale.tryParse(window.navigator.language) ?? Locale.parse('und');
 
 @JS()
 external Window get window;
