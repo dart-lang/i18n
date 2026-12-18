@@ -119,9 +119,12 @@ abstract class NumberParserBase<R> {
     var digitValue = charCode - _localeZero;
     if (digitValue >= 0 && digitValue < 10) {
       return digitValue;
-    } else {
-      return null;
     }
+    var asciiDigitValue = charCode - 48; // '0'.codeUnitAt(0)
+    if (asciiDigitValue >= 0 && asciiDigitValue < 10) {
+      return asciiDigitValue;
+    }
+    return null;
   }
 
   /// Check to see if the input begins with either the positive or negative
