@@ -19,6 +19,8 @@
 - Fix `NumberFormat` ignoring the `numberingSystem` option on native platforms.
 - Add experimental `formatRange` method to `DateTimeFormat`.
 - Add `Locale.maximized`, `Locale.minimized`, and `Locale.canonicalized` getters.
+- Bump minimum Dart SDK to `3.13.0` so `record-use` tree-shaking is enabled by
+  default.
 
 ## 1.0.1
 
