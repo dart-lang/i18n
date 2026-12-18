@@ -24,7 +24,7 @@ external JSArray<JSString> _getCanonicalLocales(JSString locales);
 
 Locale parseLocale(String s) {
   try {
-    return LocaleEcma(LocaleJS(s));
+    return LocaleEcma(LocaleJS(s.replaceAll('_', '-')));
   } on Object catch (e) {
     throw FormatException('Invalid locale identifier: $e', s);
   }

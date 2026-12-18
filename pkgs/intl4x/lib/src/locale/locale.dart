@@ -50,15 +50,7 @@ abstract class Locale {
   /// language tag, accepting both `-` and `_` as subtag separators).
   ///
   /// Throws a [FormatException] if [s] is not a valid locale identifier.
-  static Locale parse(String s) {
-    final normalized = s.replaceAll('_', '-');
-    try {
-      return parseLocale(normalized);
-    } on FormatException catch (e, st) {
-      if (identical(normalized, s)) rethrow;
-      Error.throwWithStackTrace(FormatException(e.message, s, e.offset), st);
-    }
-  }
+  static Locale parse(String s) => parseLocale(s);
 
   /// Parses [s] as a Unicode locale identifier, returning `null` if [s] is not
   /// a valid locale identifier.
