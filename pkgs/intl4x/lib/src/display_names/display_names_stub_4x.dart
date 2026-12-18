@@ -6,7 +6,12 @@ import '../locale/locale.dart';
 import 'display_names_impl.dart';
 import 'display_names_options.dart';
 
-DisplayNamesImpl getDisplayNames4X(
+DisplayNamesImpl<Locale> getLocaleDisplayNames4X(
   Locale locale,
-  DisplayNamesOptions options,
+  LocaleDisplayNamesOptions options,
+) => throw UnimplementedError('Cannot use ICU4X in web environments.');
+
+DisplayNamesImpl<String> getRegionDisplayNames4X(
+  Locale locale,
+  RegionDisplayNamesOptions options,
 ) => throw UnimplementedError('Cannot use ICU4X in web environments.');

@@ -13,16 +13,16 @@ void main() {
 
   testWithFormatting('basic', () {
     expect(
-      DisplayNames(
+      DisplayNames.locale(
         locale: Locale.parse('en-US'),
-      ).ofLocale(Locale.parse('de-DE')),
+      ).of(Locale.parse('de-DE')),
       'German (Germany)',
     );
   });
 
   group('language', () {
     String ofLocale(Locale locale, Locale language) =>
-        DisplayNames(locale: locale, style: Style.long).ofLocale(language);
+        DisplayNames.locale(locale: locale, style: Style.long).of(language);
     final en = Locale.parse('en');
     final fr = Locale.parse('fr');
     final de = Locale.parse('de');
@@ -54,37 +54,61 @@ void main() {
     testWithFormatting('German chinese', () {
       expect(ofLocale(zh, de), '德文');
     });
+    testWithFormatting('unknown language falls back to code', () {
+      expect(ofLocale(en, Locale.parse('qaa')), 'qaa');
+    });
   });
 
   testWithFormatting('language with languageDisplay', () {
-    String languageWith(LanguageDisplay display) => DisplayNames(
+    String languageWith(LanguageDisplay display) => DisplayNames.locale(
       locale: Locale.parse('en'),
       languageDisplay: display,
-    ).ofLocale(Locale.parse('en-GB'));
+    ).of(Locale.parse('en-GB'));
 
     expect(languageWith(LanguageDisplay.dialect), 'British English');
     expect(languageWith(LanguageDisplay.standard), 'English (United Kingdom)');
   });
 
   testWithFormatting('region', () {
-    String regionNames(Locale locale, String region) =>
-        DisplayNames(locale: locale).ofRegion(region);
+    final en = DisplayNames.region(locale: Locale.parse('en'));
+    expect(en.of('419'), 'Latin America');
+    expect(en.of('BZ'), 'Belize');
+    expect(en.of('US'), 'United States');
+    expect(en.of('BA'), 'Bosnia & Herzegovina');
+    expect(en.of('MM'), 'Myanmar (Burma)');
 
-    final en = Locale.parse('en');
-    expect(regionNames(en, '419'), 'Latin America');
-    expect(regionNames(en, 'BZ'), 'Belize');
-    expect(regionNames(en, 'US'), 'United States');
-    expect(regionNames(en, 'BA'), 'Bosnia & Herzegovina');
-    expect(regionNames(en, 'MM'), 'Myanmar (Burma)');
+    final zh = DisplayNames.region(locale: Locale.parse('zh-Hant'));
+    expect(zh.of('419'), '拉丁美洲');
+    expect(zh.of('BZ'), '貝里斯');
+    expect(zh.of('US'), '美國');
+    expect(zh.of('BA'), '波士尼亞與赫塞哥維納');
+    expect(zh.of('MM'), '緬甸');
 
-    final zh = Locale.parse('zh-Hant');
-    expect(regionNames(zh, '419'), '拉丁美洲');
-    expect(regionNames(zh, 'BZ'), '貝里斯');
-    expect(regionNames(zh, 'US'), '美國');
-    expect(regionNames(zh, 'BA'), '波士尼亞與赫塞哥維納');
-    expect(regionNames(zh, 'MM'), '緬甸');
+    final es = DisplayNames.region(locale: Locale.parse('es-419'));
+    expect(es.of('DE'), 'Alemania');
+  });
 
-    final es = Locale.parse('es-419');
-    expect(regionNames(es, 'DE'), 'Alemania');
+  testWithFormatting('region with style', () {
+    final shortEn = DisplayNames.region(
+      locale: Locale.parse('en'),
+      style: Style.short,
+    );
+    expect(shortEn.of('GB'), 'UK');
+    expect(shortEn.of('BA'), 'Bosnia');
+  });
+
+  testWithFormatting('unknown region falls back to code', () {
+    final en = DisplayNames.region(locale: Locale.parse('en'));
+    expect(en.of('QM'), 'QM');
+    expect(en.of('qm'), 'qm');
+  });
+
+  test('in test mode returns placeholder without withFormatting', () {
+    final en = Locale.parse('en-US');
+    expect(
+      DisplayNames.locale(locale: en).of(Locale.parse('de-DE')),
+      'de-DE//en-US',
+    );
+    expect(DisplayNames.region(locale: en).of('US'), 'US//en-US');
   });
 }
