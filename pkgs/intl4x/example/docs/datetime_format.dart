@@ -96,9 +96,8 @@ void main() {
     // #region year_month_day_weekday
     final date = DateTime(2021, 12, 17, 4, 0, 42);
     expect(
-      DateTimeFormat.yearMonthDayWeekday(
-        locale: Locale.parse('en'),
-      ).format(date),
+      DateTimeFormat.yearMonthDayWeekday(locale: Locale.parse('en'))
+          .format(date),
       'Fri, 12/17/21',
     );
     // #endregion year_month_day_weekday
@@ -125,9 +124,8 @@ void main() {
     // #region year_month_day_weekday_time
     final date = DateTime(2021, 12, 17, 4, 0, 42);
     expect(
-      DateTimeFormat.yearMonthDayWeekdayTime(
-        locale: Locale.parse('en'),
-      ).format(date),
+      DateTimeFormat.yearMonthDayWeekdayTime(locale: Locale.parse('en'))
+          .format(date),
       'Fri, 12/17/21, 4:00:42 AM',
     );
     // #endregion year_month_day_weekday_time

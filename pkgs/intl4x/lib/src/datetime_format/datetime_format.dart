@@ -24,9 +24,9 @@ sealed class DateTimeFormat {
     Locale? locale,
     DateTimeAlignment? alignment,
     DateTimeLength? length,
-  }) => DateTimeFormatImpl.build(
-    locale ?? findSystemLocale(),
-  ).d(alignment: alignment, length: length);
+  }) =>
+      DateTimeFormatImpl.build(locale ?? findSystemLocale())
+          .d(alignment: alignment, length: length);
 
   /// Formatting just the weekday.
   ///
@@ -43,9 +43,9 @@ sealed class DateTimeFormat {
     Locale? locale,
     DateTimeAlignment? alignment,
     DateTimeLength? length,
-  }) => DateTimeFormatImpl.build(
-    locale ?? findSystemLocale(),
-  ).m(alignment: alignment, length: length);
+  }) =>
+      DateTimeFormatImpl.build(locale ?? findSystemLocale())
+          .m(alignment: alignment, length: length);
 
   /// Formatting the month and day.
   ///
@@ -55,9 +55,9 @@ sealed class DateTimeFormat {
     Locale? locale,
     DateTimeAlignment? alignment,
     DateTimeLength? length,
-  }) => DateTimeFormatImpl.build(
-    locale ?? findSystemLocale(),
-  ).md(alignment: alignment, length: length);
+  }) =>
+      DateTimeFormatImpl.build(locale ?? findSystemLocale())
+          .md(alignment: alignment, length: length);
 
   /// Formatting the month, day, and weekday.
   ///
@@ -67,9 +67,9 @@ sealed class DateTimeFormat {
     Locale? locale,
     DateTimeAlignment? alignment,
     DateTimeLength? length,
-  }) => DateTimeFormatImpl.build(
-    locale ?? findSystemLocale(),
-  ).mde(alignment: alignment, length: length);
+  }) =>
+      DateTimeFormatImpl.build(locale ?? findSystemLocale())
+          .mde(alignment: alignment, length: length);
 
   /// Formatting just the year.
   ///
@@ -80,9 +80,9 @@ sealed class DateTimeFormat {
     DateTimeAlignment? alignment,
     DateTimeLength? length,
     YearStyle? yearStyle,
-  }) => DateTimeFormatImpl.build(
-    locale ?? findSystemLocale(),
-  ).y(alignment: alignment, length: length, yearStyle: yearStyle);
+  }) =>
+      DateTimeFormatImpl.build(locale ?? findSystemLocale())
+          .y(alignment: alignment, length: length, yearStyle: yearStyle);
 
   /// Formatting the year and month.
   ///
@@ -93,9 +93,9 @@ sealed class DateTimeFormat {
     DateTimeAlignment? alignment,
     DateTimeLength? length,
     YearStyle? yearStyle,
-  }) => DateTimeFormatImpl.build(
-    locale ?? findSystemLocale(),
-  ).ym(alignment: alignment, length: length, yearStyle: yearStyle);
+  }) =>
+      DateTimeFormatImpl.build(locale ?? findSystemLocale())
+          .ym(alignment: alignment, length: length, yearStyle: yearStyle);
 
   /// Formatting the year, month, and day.
   ///
@@ -106,9 +106,9 @@ sealed class DateTimeFormat {
     DateTimeAlignment? alignment,
     DateTimeLength? length,
     YearStyle? yearStyle,
-  }) => DateTimeFormatImpl.build(
-    locale ?? findSystemLocale(),
-  ).ymd(alignment: alignment, length: length, yearStyle: yearStyle);
+  }) =>
+      DateTimeFormatImpl.build(locale ?? findSystemLocale())
+          .ymd(alignment: alignment, length: length, yearStyle: yearStyle);
 
   /// Formatting the year, month, day, and weekday.
   ///
@@ -119,9 +119,9 @@ sealed class DateTimeFormat {
     DateTimeAlignment? alignment,
     DateTimeLength? length,
     YearStyle? yearStyle,
-  }) => DateTimeFormatImpl.build(
-    locale ?? findSystemLocale(),
-  ).ymde(alignment: alignment, length: length, yearStyle: yearStyle);
+  }) =>
+      DateTimeFormatImpl.build(locale ?? findSystemLocale())
+          .ymde(alignment: alignment, length: length, yearStyle: yearStyle);
 
   /// Formatting the month, day, and time.
   ///
@@ -132,9 +132,8 @@ sealed class DateTimeFormat {
     DateTimeAlignment? alignment,
     DateTimeLength? length,
     TimePrecision? timePrecision,
-  }) => DateTimeFormatImpl.build(
-    locale ?? findSystemLocale(),
-  ).mdt(alignment: alignment, length: length, timePrecision: timePrecision);
+  }) => DateTimeFormatImpl.build(locale ?? findSystemLocale())
+      .mdt(alignment: alignment, length: length, timePrecision: timePrecision);
 
   /// Formatting the year, month, day, and time.
   ///
@@ -179,7 +178,6 @@ sealed class DateTimeFormat {
     DateTimeAlignment? alignment,
     DateTimeLength? length,
     TimePrecision? timePrecision,
-  }) => DateTimeFormatImpl.build(
-    locale ?? findSystemLocale(),
-  ).t(alignment: alignment, length: length, timePrecision: timePrecision);
+  }) => DateTimeFormatImpl.build(locale ?? findSystemLocale())
+      .t(alignment: alignment, length: length, timePrecision: timePrecision);
 }

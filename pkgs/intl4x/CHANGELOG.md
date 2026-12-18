@@ -34,6 +34,8 @@
   such as `de-DE_phoneb`, and Apple identifiers such as
   `en_US@calendar=japanese`. Preferences are kept as Unicode extensions, for
   example `en-US-u-ca-japanese` or `de-DE-u-co-phonebk`.
+- Bump minimum Dart SDK to `3.13.0` so `record-use` tree-shaking is enabled by
+  default.
 
 ## 1.0.1
 
