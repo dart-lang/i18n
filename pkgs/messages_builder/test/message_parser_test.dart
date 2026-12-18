@@ -2,28 +2,16 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'package:messages/messages_json.dart';
+import 'package:messages/messages.dart';
 import 'package:messages_builder/message_parser/message_parser.dart';
 import 'package:messages_serializer/messages_serializer.dart';
 import 'package:test/test.dart';
 
-Message _pluralSelector(
-  num howMany,
-  String locale, {
-  Map<int, Message>? numberCases,
-  Map<int, Message>? wordCases,
-  Message? few,
-  Message? many,
-  required Message other,
-}) =>
-    numberCases?[howMany] ?? other;
-
 /// Parses [text], and renders it with [args] after a serialization roundtrip.
 String _render(String text, List<Object> args) {
   final message = MessageParser.parse('test', text, 'test').message;
-  final data = JsonSerializer().serialize('', 'en', [message]).data;
-  return MessageListJson.fromString(data, _pluralSelector)
-      .generateStringAtIndex(0, args);
+  final data = const JsonSerializer().serialize('', 'en', [message]);
+  return MessageBundle.fromJson(data).format(0, args);
 }
 
 void main() {

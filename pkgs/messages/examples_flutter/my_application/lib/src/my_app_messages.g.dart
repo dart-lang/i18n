@@ -4,7 +4,7 @@
 // ignore_for_file: unused_import
 
 import 'package:intl/intl.dart';
-import 'package:messages/messages_json.dart';
+import 'package:messages/messages.dart';
 
 import 'my_app_de_DE_empty.g.dart' deferred as my_app_de_DE_empty;
 import 'my_app_en_US_empty.g.dart' deferred as my_app_en_US_empty;
@@ -16,19 +16,19 @@ class MyAppMessages {
 
   String _currentLocale = 'en_US';
 
-  final Map<String, MessageList> _messages = {};
+  final Map<String, MessageBundle> _messages = {};
 
   static const _dataFiles = {
     'de_DE': (
       'packages/my_application/assets/messages_de.arb.json',
-      'xXViKglj'
+      'lZlL6BTD'
     ),
-    'en_US': ('packages/my_application/assets/messages.arb.json', 'h/qGCx3k')
+    'en_US': ('packages/my_application/assets/messages.arb.json', 'lZlL6BTD')
   };
 
   String get currentLocale => _currentLocale;
 
-  MessageList get _currentMessages => _messages[currentLocale]!;
+  MessageBundle get _currentMessages => _messages[currentLocale]!;
 
   static Iterable<String> get knownLocales => _dataFiles.keys;
 
@@ -46,11 +46,11 @@ class MyAppMessages {
       }
 
       final data = await _assetLoader(dataFile);
-      final messageList = MessageListJson.fromString(data, _pluralSelector);
-      if (messageList.preamble.hash != info?.$2) {
-        throw ArgumentError('''
-              Messages file for locale $locale has different hash "${messageList.preamble.hash}" than generated code "${info?.$2}".''');
-      }
+      final messageList = MessageBundle.fromJson(
+        data,
+        expectedHash: info?.$2,
+        pluralRule: _pluralRule,
+      );
       _messages[locale] = messageList;
     }
     _currentLocale = locale;
@@ -62,27 +62,21 @@ class MyAppMessages {
     }
   }
 
-  String current_sale_name(String arg) =>
-      _currentMessages.generateStringAtIndex(0, [arg]);
+  String current_sale_name(String arg) => _currentMessages.format(0, [arg]);
 }
 
-Message _pluralSelector(
+PluralCategory _pluralRule(
   num howMany,
-  String locale, {
-  required Message other,
-  Message? few,
-  Message? many,
-  Map<int, Message>? numberCases,
-  Map<int, Message>? wordCases,
-}) {
+  String locale,
+) {
   return Intl.pluralLogic(
     howMany,
-    few: few,
-    many: many,
-    zero: numberCases?[0] ?? wordCases?[0],
-    one: numberCases?[1] ?? wordCases?[1],
-    two: numberCases?[2] ?? wordCases?[2],
-    other: other,
+    zero: PluralCategory.zero,
+    one: PluralCategory.one,
+    two: PluralCategory.two,
+    few: PluralCategory.few,
+    many: PluralCategory.many,
+    other: PluralCategory.other,
     locale: locale,
   );
 }

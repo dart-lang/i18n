@@ -5,36 +5,23 @@
 import 'package:messages/messages.dart';
 import 'package:test/test.dart';
 
-Message _otherSelector(
-  num howMany,
-  String locale, {
-  Map<int, Message>? numberCases,
-  Map<int, Message>? wordCases,
-  Message? few,
-  Message? many,
-  required Message other,
-}) =>
-    other;
-
 void main() {
   // 'About {website}!'
-  final message = StringMessage(
-    'About !',
-    argPositions: [(stringIndex: 6, argIndex: 0)],
-  );
+  const message = StringMessage(['About ', 0, '!']);
 
   test('inserts arguments', () {
     expect(
-      message.generateString(['dart.dev'], pluralSelector: _otherSelector),
+      message.format(['dart.dev'], locale: 'en', pluralRule: defaultPluralRule),
       'About dart.dev!',
     );
   });
 
   test('cleaner is applied to the text, but not to arguments', () {
     expect(
-      message.generateString(
+      message.format(
         ['dart.dev'],
-        pluralSelector: _otherSelector,
+        locale: 'en',
+        pluralRule: defaultPluralRule,
         cleaner: (text) => text.toUpperCase(),
       ),
       'ABOUT dart.dev!',
@@ -43,9 +30,10 @@ void main() {
 
   test('cleaner may change the length of the text', () {
     expect(
-      message.generateString(
+      message.format(
         ['dart.dev'],
-        pluralSelector: _otherSelector,
+        locale: 'en',
+        pluralRule: defaultPluralRule,
         cleaner: (text) => text.isEmpty ? text : '[$text~~]',
       ),
       '[About ~~]dart.dev[!~~]',
@@ -54,17 +42,12 @@ void main() {
 
   test('cleaner with adjacent arguments', () {
     // '{first}{last}'
-    final adjacent = StringMessage(
-      '',
-      argPositions: [
-        (stringIndex: 0, argIndex: 0),
-        (stringIndex: 0, argIndex: 1),
-      ],
-    );
+    const adjacent = StringMessage([0, 1]);
     expect(
-      adjacent.generateString(
+      adjacent.format(
         ['Ada', 'Lovelace'],
-        pluralSelector: _otherSelector,
+        locale: 'en',
+        pluralRule: defaultPluralRule,
         cleaner: (text) => text.toUpperCase(),
       ),
       'AdaLovelace',
@@ -73,9 +56,10 @@ void main() {
 
   test('cleaner without arguments', () {
     expect(
-      StringMessage('About').generateString(
+      StringMessage.literal('About').format(
         [],
-        pluralSelector: _otherSelector,
+        locale: 'en',
+        pluralRule: defaultPluralRule,
         cleaner: (text) => text.toUpperCase(),
       ),
       'ABOUT',
