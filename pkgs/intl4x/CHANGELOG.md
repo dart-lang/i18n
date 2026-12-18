@@ -1,4 +1,4 @@
-## 1.0.2-wip
+## 1.1.0-wip
 
 - Update `package:icu4x` to `2.4.0` (CLDR 49)
 - Export `NumberingSystem` from `package:intl4x/number_format.dart`.
@@ -20,6 +20,7 @@
 - Fix `NumberFormat` ignoring the `numberingSystem` option on native platforms.
 - Add experimental `formatRange` method to `DateTimeFormat`.
 - Add `Locale.maximized`, `Locale.minimized`, and `Locale.canonicalized` getters.
+- Add optional `exact` parameter to `PluralRules.select` for explicit numeric overrides such as `=0`.
 - Fix `Locale.system` returning `und` on Linux, and for some Windows and Apple
   locale names, by converting `Platform.localeName` to a BCP47 tag. Handles
   POSIX names such as `en_US.UTF-8` and `sr_RS@latin`, Windows sort orders
