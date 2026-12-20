@@ -159,6 +159,150 @@ Map<String, Map<String, String>> dateTimePatternMap() => {
     'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
   },
 
+  /// Extended set of localized date/time patterns for locale ar_AE.
+  'ar_AE': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'h a', // HOUR
+    'jm': 'h:mm a', // HOUR_MINUTE
+    'jms': 'h:mm:ss a', // HOUR_MINUTE_SECOND
+    'jmv': 'h:mm a v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'h:mm a z', // HOUR_MINUTETZ
+    'jz': 'h a z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_BH.
+  'ar_BH': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'h a', // HOUR
+    'jm': 'h:mm a', // HOUR_MINUTE
+    'jms': 'h:mm:ss a', // HOUR_MINUTE_SECOND
+    'jmv': 'h:mm a v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'h:mm a z', // HOUR_MINUTETZ
+    'jz': 'h a z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_DJ.
+  'ar_DJ': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'h a', // HOUR
+    'jm': 'h:mm a', // HOUR_MINUTE
+    'jms': 'h:mm:ss a', // HOUR_MINUTE_SECOND
+    'jmv': 'h:mm a v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'h:mm a z', // HOUR_MINUTETZ
+    'jz': 'h a z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
   /// Extended set of localized date/time patterns for locale ar_DZ.
   'ar_DZ': const {
     'd': 'd', // DAY
@@ -209,6 +353,1062 @@ Map<String, Map<String, String>> dateTimePatternMap() => {
 
   /// Extended set of localized date/time patterns for locale ar_EG.
   'ar_EG': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'h a', // HOUR
+    'jm': 'h:mm a', // HOUR_MINUTE
+    'jms': 'h:mm:ss a', // HOUR_MINUTE_SECOND
+    'jmv': 'h:mm a v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'h:mm a z', // HOUR_MINUTETZ
+    'jz': 'h a z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_EH.
+  'ar_EH': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'h a', // HOUR
+    'jm': 'h:mm a', // HOUR_MINUTE
+    'jms': 'h:mm:ss a', // HOUR_MINUTE_SECOND
+    'jmv': 'h:mm a v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'h:mm a z', // HOUR_MINUTETZ
+    'jz': 'h a z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_ER.
+  'ar_ER': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'h a', // HOUR
+    'jm': 'h:mm a', // HOUR_MINUTE
+    'jms': 'h:mm:ss a', // HOUR_MINUTE_SECOND
+    'jmv': 'h:mm a v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'h:mm a z', // HOUR_MINUTETZ
+    'jz': 'h a z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_IL.
+  'ar_IL': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'H', // HOUR
+    'jm': 'H:mm', // HOUR_MINUTE
+    'jms': 'H:mm:ss', // HOUR_MINUTE_SECOND
+    'jmv': 'HH:mm v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'HH:mm z', // HOUR_MINUTETZ
+    'jz': 'HH\'h\' z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_IQ.
+  'ar_IQ': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'h a', // HOUR
+    'jm': 'h:mm a', // HOUR_MINUTE
+    'jms': 'h:mm:ss a', // HOUR_MINUTE_SECOND
+    'jmv': 'h:mm a v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'h:mm a z', // HOUR_MINUTETZ
+    'jz': 'h a z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_JO.
+  'ar_JO': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'h a', // HOUR
+    'jm': 'h:mm a', // HOUR_MINUTE
+    'jms': 'h:mm:ss a', // HOUR_MINUTE_SECOND
+    'jmv': 'h:mm a v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'h:mm a z', // HOUR_MINUTETZ
+    'jz': 'h a z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_KM.
+  'ar_KM': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'HH', // HOUR
+    'jm': 'HH:mm', // HOUR_MINUTE
+    'jms': 'HH:mm:ss', // HOUR_MINUTE_SECOND
+    'jmv': 'HH:mm v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'HH:mm z', // HOUR_MINUTETZ
+    'jz': 'HH\'h\' z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_KW.
+  'ar_KW': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'h a', // HOUR
+    'jm': 'h:mm a', // HOUR_MINUTE
+    'jms': 'h:mm:ss a', // HOUR_MINUTE_SECOND
+    'jmv': 'h:mm a v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'h:mm a z', // HOUR_MINUTETZ
+    'jz': 'h a z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_LB.
+  'ar_LB': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'h a', // HOUR
+    'jm': 'h:mm a', // HOUR_MINUTE
+    'jms': 'h:mm:ss a', // HOUR_MINUTE_SECOND
+    'jmv': 'h:mm a v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'h:mm a z', // HOUR_MINUTETZ
+    'jz': 'h a z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_LY.
+  'ar_LY': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'h a', // HOUR
+    'jm': 'h:mm a', // HOUR_MINUTE
+    'jms': 'h:mm:ss a', // HOUR_MINUTE_SECOND
+    'jmv': 'h:mm a v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'h:mm a z', // HOUR_MINUTETZ
+    'jz': 'h a z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_MA.
+  'ar_MA': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'HH', // HOUR
+    'jm': 'HH:mm', // HOUR_MINUTE
+    'jms': 'HH:mm:ss', // HOUR_MINUTE_SECOND
+    'jmv': 'HH:mm v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'HH:mm z', // HOUR_MINUTETZ
+    'jz': 'HH\'h\' z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_MR.
+  'ar_MR': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'h a', // HOUR
+    'jm': 'h:mm a', // HOUR_MINUTE
+    'jms': 'h:mm:ss a', // HOUR_MINUTE_SECOND
+    'jmv': 'h:mm a v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'h:mm a z', // HOUR_MINUTETZ
+    'jz': 'h a z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_OM.
+  'ar_OM': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'h a', // HOUR
+    'jm': 'h:mm a', // HOUR_MINUTE
+    'jms': 'h:mm:ss a', // HOUR_MINUTE_SECOND
+    'jmv': 'h:mm a v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'h:mm a z', // HOUR_MINUTETZ
+    'jz': 'h a z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_PS.
+  'ar_PS': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'h a', // HOUR
+    'jm': 'h:mm a', // HOUR_MINUTE
+    'jms': 'h:mm:ss a', // HOUR_MINUTE_SECOND
+    'jmv': 'h:mm a v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'h:mm a z', // HOUR_MINUTETZ
+    'jz': 'h a z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_QA.
+  'ar_QA': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'h a', // HOUR
+    'jm': 'h:mm a', // HOUR_MINUTE
+    'jms': 'h:mm:ss a', // HOUR_MINUTE_SECOND
+    'jmv': 'h:mm a v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'h:mm a z', // HOUR_MINUTETZ
+    'jz': 'h a z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_SA.
+  'ar_SA': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'h a', // HOUR
+    'jm': 'h:mm a', // HOUR_MINUTE
+    'jms': 'h:mm:ss a', // HOUR_MINUTE_SECOND
+    'jmv': 'h:mm a v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'h:mm a z', // HOUR_MINUTETZ
+    'jz': 'h a z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_SD.
+  'ar_SD': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'h a', // HOUR
+    'jm': 'h:mm a', // HOUR_MINUTE
+    'jms': 'h:mm:ss a', // HOUR_MINUTE_SECOND
+    'jmv': 'h:mm a v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'h:mm a z', // HOUR_MINUTETZ
+    'jz': 'h a z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_SO.
+  'ar_SO': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'h a', // HOUR
+    'jm': 'h:mm a', // HOUR_MINUTE
+    'jms': 'h:mm:ss a', // HOUR_MINUTE_SECOND
+    'jmv': 'h:mm a v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'h:mm a z', // HOUR_MINUTETZ
+    'jz': 'h a z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_SS.
+  'ar_SS': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'h a', // HOUR
+    'jm': 'h:mm a', // HOUR_MINUTE
+    'jms': 'h:mm:ss a', // HOUR_MINUTE_SECOND
+    'jmv': 'h:mm a v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'h:mm a z', // HOUR_MINUTETZ
+    'jz': 'h a z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_SY.
+  'ar_SY': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'h a', // HOUR
+    'jm': 'h:mm a', // HOUR_MINUTE
+    'jms': 'h:mm:ss a', // HOUR_MINUTE_SECOND
+    'jmv': 'h:mm a v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'h:mm a z', // HOUR_MINUTETZ
+    'jz': 'h a z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_TD.
+  'ar_TD': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'h a', // HOUR
+    'jm': 'h:mm a', // HOUR_MINUTE
+    'jms': 'h:mm:ss a', // HOUR_MINUTE_SECOND
+    'jmv': 'h:mm a v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'h:mm a z', // HOUR_MINUTETZ
+    'jz': 'h a z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_TN.
+  'ar_TN': const {
+    'd': 'd', // DAY
+    'E': 'ccc', // ABBR_WEEKDAY
+    'EEEE': 'cccc', // WEEKDAY
+    'LLL': 'LLL', // ABBR_STANDALONE_MONTH
+    'LLLL': 'LLLL', // STANDALONE_MONTH
+    'M': 'L', // NUM_MONTH
+    'Md': 'd‏/M', // NUM_MONTH_DAY
+    'MEd': 'EEE، d‏/M', // NUM_MONTH_WEEKDAY_DAY
+    'MMM': 'LLL', // ABBR_MONTH
+    'MMMd': 'd MMM', // ABBR_MONTH_DAY
+    'MMMEd': 'EEE، d MMM', // ABBR_MONTH_WEEKDAY_DAY
+    'MMMM': 'LLLL', // MONTH
+    'MMMMd': 'd MMMM', // MONTH_DAY
+    'MMMMEEEEd': 'EEEE، d MMMM', // MONTH_WEEKDAY_DAY
+    'QQQ': 'QQQ', // ABBR_QUARTER
+    'QQQQ': 'QQQQ', // QUARTER
+    'y': 'y', // YEAR
+    'yM': 'M‏/y', // YEAR_NUM_MONTH
+    'yMd': 'd‏/M‏/y', // YEAR_NUM_MONTH_DAY
+    'yMEd': 'EEE، d‏/M‏/y', // YEAR_NUM_MONTH_WEEKDAY_DAY
+    'yMMM': 'MMM y', // YEAR_ABBR_MONTH
+    'yMMMd': 'd MMM y', // YEAR_ABBR_MONTH_DAY
+    'yMMMEd': 'EEE، d MMM y', // YEAR_ABBR_MONTH_WEEKDAY_DAY
+    'yMMMM': 'MMMM y', // YEAR_MONTH
+    'yMMMMd': 'd MMMM y', // YEAR_MONTH_DAY
+    'yMMMMEEEEd': 'EEEE، d MMMM y', // YEAR_MONTH_WEEKDAY_DAY
+    'yQQQ': 'QQQ y', // YEAR_ABBR_QUARTER
+    'yQQQQ': 'QQQQ y', // YEAR_QUARTER
+    'H': 'HH', // HOUR24
+    'Hm': 'HH:mm', // HOUR24_MINUTE
+    'Hms': 'HH:mm:ss', // HOUR24_MINUTE_SECOND
+    'j': 'h a', // HOUR
+    'jm': 'h:mm a', // HOUR_MINUTE
+    'jms': 'h:mm:ss a', // HOUR_MINUTE_SECOND
+    'jmv': 'h:mm a v', // HOUR_MINUTE_GENERIC_TZ
+    'jmz': 'h:mm a z', // HOUR_MINUTETZ
+    'jz': 'h a z', // HOURGENERIC_TZ
+    'm': 'm', // MINUTE
+    'ms': 'mm:ss', // MINUTE_SECOND
+    's': 's', // SECOND
+    'v': 'v', // ABBR_GENERIC_TZ
+    'z': 'z', // ABBR_SPECIFIC_TZ
+    'zzzz': 'zzzz', // SPECIFIC_TZ
+    'ZZZZ': 'ZZZZ', // ABBR_UTC_TZ
+  },
+
+  /// Extended set of localized date/time patterns for locale ar_YE.
+  'ar_YE': const {
     'd': 'd', // DAY
     'E': 'ccc', // ABBR_WEEKDAY
     'EEEE': 'cccc', // WEEKDAY
