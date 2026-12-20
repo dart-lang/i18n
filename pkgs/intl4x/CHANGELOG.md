@@ -2,6 +2,9 @@
 
 - Update `package:icu4x` to `2.4.0` (CLDR 49)
 - Export `NumberingSystem` from `package:intl4x/number_format.dart`.
+- Fix `YearStyle.auto` and `YearStyle.full` on web (ECMA) not disambiguating
+  years like ICU4X: two-digit years are now only used for 1950 to 2049, and
+  the era is shown for years below 1000, including BC years.
 - Fix `YearStyle.withEra` on web (ECMA) formatting a 2-digit year instead of a
   full year when `length` is `DateTimeLength.short` or omitted.
 - Fix doc comment examples across the package and verify them in tests using
