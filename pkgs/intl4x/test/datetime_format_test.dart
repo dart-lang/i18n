@@ -306,6 +306,129 @@ void main() {
     );
   });
 
+  group('year disambiguation', () {
+    String ymd(DateTime dateTime, DateTimeLength length, YearStyle yearStyle) =>
+        DateTimeFormat.yearMonthDay(
+          locale: Locale.parse('en-US'),
+          length: length,
+          yearStyle: yearStyle,
+        ).format(dateTime);
+
+    // Two-digit years are only used for 1950 to 2049.
+    for (final (year, expected) in [
+      (1900, '7/4/1900'),
+      (1949, '7/4/1949'),
+      (1950, '7/4/50'),
+      (2049, '7/4/49'),
+      (2050, '7/4/2050'),
+      (2100, '7/4/2100'),
+    ]) {
+      testWithFormatting(
+        'short auto $year',
+        () => expect(
+          ymd(DateTime.utc(year, 7, 4), DateTimeLength.short, YearStyle.auto),
+          expected,
+        ),
+      );
+    }
+    testWithFormatting(
+      'short full 1900',
+      () => expect(
+        ymd(DateTime.utc(1900, 7, 4), DateTimeLength.short, YearStyle.full),
+        '7/4/1900',
+      ),
+    );
+
+    // The era is shown for years below 1000, including BC years.
+    testWithFormatting(
+      'short auto year 1',
+      () => expect(
+        ymd(DateTime.utc(1, 3, 1), DateTimeLength.short, YearStyle.auto),
+        '3/1/1 AD',
+      ),
+    );
+    for (final yearStyle in [YearStyle.auto, YearStyle.full]) {
+      testWithFormatting(
+        'medium $yearStyle year 1',
+        () => expect(
+          ymd(DateTime.utc(1, 3, 1), DateTimeLength.medium, yearStyle),
+          'Mar 1, 1 AD',
+        ),
+      );
+      testWithFormatting(
+        'medium $yearStyle year 0',
+        () => expect(
+          ymd(DateTime.utc(0, 2, 29), DateTimeLength.medium, yearStyle),
+          'Feb 29, 1 BC',
+        ),
+      );
+      testWithFormatting(
+        'medium $yearStyle year -1',
+        () => expect(
+          ymd(DateTime.utc(-1, 12, 31), DateTimeLength.medium, yearStyle),
+          'Dec 31, 2 BC',
+        ),
+      );
+    }
+    testWithFormatting(
+      'medium auto 999',
+      () => expect(
+        ymd(DateTime.utc(999, 7, 4), DateTimeLength.medium, YearStyle.auto),
+        'Jul 4, 999 AD',
+      ),
+    );
+    testWithFormatting(
+      'medium auto 1000',
+      () => expect(
+        ymd(DateTime.utc(1000, 7, 4), DateTimeLength.medium, YearStyle.auto),
+        'Jul 4, 1000',
+      ),
+    );
+    testWithFormatting(
+      'short withEra year 1',
+      () => expect(
+        ymd(DateTime.utc(1, 3, 1), DateTimeLength.short, YearStyle.withEra),
+        '3/1/1 AD',
+      ),
+    );
+
+    testWithFormatting(
+      'standalone year short auto 1900',
+      () => expect(
+        DateTimeFormat.year(
+          locale: Locale.parse('en-US'),
+          length: DateTimeLength.short,
+          yearStyle: YearStyle.auto,
+        ).format(DateTime.utc(1900, 7, 4)),
+        '1900',
+      ),
+    );
+    testWithFormatting(
+      'standalone year medium auto year 1',
+      () => expect(
+        DateTimeFormat.year(
+          locale: Locale.parse('en-US'),
+          length: DateTimeLength.medium,
+          yearStyle: YearStyle.auto,
+        ).format(DateTime.utc(1, 3, 1)),
+        '1 AD',
+      ),
+    );
+
+    // A range uses the variant that disambiguates both endpoints.
+    testWithFormatting(
+      'range short auto 2049 to 2050',
+      () => expect(
+        DateTimeFormat.yearMonthDay(
+          locale: Locale.parse('en-US'),
+          length: DateTimeLength.short,
+          yearStyle: YearStyle.auto,
+        ).formatRange(DateTime.utc(2049, 7, 4), DateTime.utc(2050, 7, 4)),
+        allOf(contains('2049'), contains('2050')),
+      ),
+    );
+  });
+
   group('time style', () {
     final dateTime = DateTime(2021, 12, 17, 4, 0, 0);
 
