@@ -53,6 +53,7 @@ final availableLocalesForDateFormatting = const [
   'fr_CH',
   'fur',
   'ga',
+  'gd',
   'gl',
   'gsw',
   'gu',
