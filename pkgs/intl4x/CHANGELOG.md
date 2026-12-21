@@ -1,3 +1,8 @@
+## 1.1.1-wip
+
+- Fix zoned `DateTimeFormat.time` and date-only formatters on native platforms
+  ignoring the date or time of day when resolving time zone names.
+
 ## 1.1.0
 
 - Allow underscore separators (e.g. `en_US`) in `Locale.parse`, throw
