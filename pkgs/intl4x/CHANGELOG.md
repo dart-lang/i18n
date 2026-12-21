@@ -1,5 +1,7 @@
-## 1.1.0-wip
+## 1.1.0
 
+- Allow underscore separators (e.g. `en_US`) in `Locale.parse`, throw
+  `FormatException` on invalid locale identifiers, and add `Locale.tryParse`.
 - Update `package:icu4x` to `2.4.0` (CLDR 49)
 - Export `NumberingSystem` from `package:intl4x/number_format.dart`.
 - Fix `YearStyle.withEra` on web (ECMA) formatting a 2-digit year instead of a
