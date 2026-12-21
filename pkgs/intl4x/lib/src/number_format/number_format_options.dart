@@ -139,13 +139,7 @@ final class NumberFormatOptions {
     if (fractionDigits != null) {
       final int newMin;
       if (fractionDigits.$1 == null) {
-        final defaultMin = switch (style) {
-          DecimalStyle() => 0,
-          // TODO(mosum): get by ISO 4217 currency code list instead
-          CurrencyStyle() => 2,
-          PercentStyle() => 0,
-          UnitStyle() => 0,
-        };
+        final defaultMin = style._defaultMinFractionDigits;
         // As in ECMA-402, the default minimum must not exceed an explicitly
         // given maximum.
         final maximum = fractionDigits.$2;
@@ -155,13 +149,7 @@ final class NumberFormatOptions {
       }
       final int newMax;
       if (fractionDigits.$2 == null) {
-        newMax = switch (style) {
-          DecimalStyle() => max(newMin, 3),
-          // TODO(mosum): get by ISO 4217 currency code list instead
-          CurrencyStyle() => max(newMin, 2),
-          PercentStyle() => max(newMin, 0),
-          UnitStyle() => max(newMin, 3),
-        };
+        newMax = max(newMin, style._defaultMaxFractionDigits);
       } else {
         newMax = fractionDigits.$2!;
       }
@@ -453,8 +441,8 @@ enum Unit {
 }
 
 /// Base class for different notation styles.
-sealed class Notation {
-  const Notation();
+abstract final class Notation {
+  const Notation._();
 
   String get name;
 }
@@ -464,7 +452,7 @@ sealed class Notation {
 final class CompactNotation extends Notation {
   final CompactDisplay compactDisplay;
 
-  CompactNotation({this.compactDisplay = CompactDisplay.short});
+  CompactNotation({this.compactDisplay = CompactDisplay.short}) : super._();
 
   @override
   String get name => 'compact';
@@ -472,7 +460,7 @@ final class CompactNotation extends Notation {
 
 /// Standard notation (e.g., 1,000,000).
 final class StandardNotation extends Notation {
-  const StandardNotation();
+  const StandardNotation() : super._();
 
   @override
   String get name => 'standard';
@@ -480,29 +468,43 @@ final class StandardNotation extends Notation {
 
 /// Scientific notation (e.g., 1.23E6).
 final class ScientificNotation extends Notation {
+  ScientificNotation() : super._();
+
   @override
   String get name => 'scientific';
 }
 
 /// Engineering notation (e.g., 1.23e+006).
 final class EngineeringNotation extends Notation {
+  EngineeringNotation() : super._();
+
   @override
   String get name => 'engineering';
 }
 
 /// Base class for different formatting styles.
-sealed class FormatStyle {
+abstract final class FormatStyle {
   String get name;
 
-  const FormatStyle();
+  int get _defaultMinFractionDigits;
+
+  int get _defaultMaxFractionDigits;
+
+  const FormatStyle._();
 }
 
 /// Formats a number as a decimal.
 final class DecimalStyle extends FormatStyle {
-  const DecimalStyle();
+  const DecimalStyle() : super._();
 
   @override
   String get name => 'decimal';
+
+  @override
+  int get _defaultMinFractionDigits => 0;
+
+  @override
+  int get _defaultMaxFractionDigits => 3;
 }
 
 /// Formats a number as a currency.
@@ -518,16 +520,32 @@ final class CurrencyStyle extends FormatStyle {
     required this.currency,
     this.sign = CurrencySign.standard,
     this.display = CurrencyDisplay.symbol,
-  });
+  }) : super._();
+
   @override
   String get name => 'currency';
+
+  // TODO(mosum): get by ISO 4217 currency code list instead
+  @override
+  int get _defaultMinFractionDigits => 2;
+
+  // TODO(mosum): get by ISO 4217 currency code list instead
+  @override
+  int get _defaultMaxFractionDigits => 2;
 }
 
 /// Formats a number as a percentage.
 final class PercentStyle extends FormatStyle {
-  const PercentStyle();
+  const PercentStyle() : super._();
+
   @override
   String get name => 'percent';
+
+  @override
+  int get _defaultMinFractionDigits => 0;
+
+  @override
+  int get _defaultMaxFractionDigits => 0;
 }
 
 /// Formats a number with a unit.
@@ -536,8 +554,15 @@ final class UnitStyle extends FormatStyle {
 
   final UnitDisplay unitDisplay;
 
-  const UnitStyle({required this.unit, this.unitDisplay = UnitDisplay.short});
+  const UnitStyle({required this.unit, this.unitDisplay = UnitDisplay.short})
+    : super._();
 
   @override
   String get name => 'unit';
+
+  @override
+  int get _defaultMinFractionDigits => 0;
+
+  @override
+  int get _defaultMaxFractionDigits => 3;
 }

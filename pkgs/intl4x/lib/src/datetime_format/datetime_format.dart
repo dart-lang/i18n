@@ -15,7 +15,9 @@ import 'datetime_format_options.dart';
 ///
 /// Example:
 /// {@example ../../../example/docs/datetime_format.dart#time_fr}
-sealed class DateTimeFormat {
+abstract final class DateTimeFormat {
+  DateTimeFormat._();
+
   /// Formatting just the day.
   ///
   /// Example:

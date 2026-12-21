@@ -1,5 +1,8 @@
 ## 2.0.0-wip
 
+- Breaking: Make `Locale`, `DateTimeFormat`, `DateTimeFormatterStandalone`,
+  `DateTimeFormatter`, `ZonedDateTimeFormatter`, `Notation`, and `FormatStyle`
+  `abstract final` classes so every public class in `package:intl4x` is `final`.
 - **Breaking**: Split `DisplayNames` into typed `DisplayNames.locale(...)` and
   `DisplayNames.region(...)` constructors returning `DisplayNames<T>` with a
   single `.of(T)` method. This avoids eagerly instantiating both ICU4X

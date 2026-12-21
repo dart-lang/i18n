@@ -14,7 +14,9 @@ import 'locale_4x.dart' if (dart.library.js_interop) 'locale_ecma.dart';
 ///
 /// Examples are `de-DE`, `es-419`, or `zh-Hant-TW`.
 //TODO(mosum): Add RecordUse here somehow to record which locales are used.
-abstract class Locale {
+abstract final class Locale {
+  const Locale._();
+
   /// The language subtag (e.g. 'en', 'zh', 'und').
   String get language;
 
@@ -94,6 +96,10 @@ abstract class Locale {
 
   @override
   String toString() => toLanguageTag();
+}
+
+abstract base class LocaleImpl extends Locale {
+  const LocaleImpl() : super._();
 }
 
 extension CalendarJsName on Calendar {

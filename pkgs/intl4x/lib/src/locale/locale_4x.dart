@@ -8,7 +8,7 @@ import '../datetime_format/datetime_format_options.dart' show ClockStyle;
 import '../options.dart' show Calendar, NumberingSystem;
 import 'locale.dart';
 
-class Locale4x implements Locale {
+final class Locale4x extends LocaleImpl {
   final icu.Locale _locale;
 
   const Locale4x(this._locale);
@@ -47,17 +47,6 @@ class Locale4x implements Locale {
 
   @override
   String toLanguageTag([String separator = '-']) => _locale.toString();
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is Locale && toLanguageTag() == other.toLanguageTag());
-
-  @override
-  int get hashCode => toLanguageTag().hashCode;
-
-  @override
-  String toString() => toLanguageTag();
 
   @override
   Locale withCalendar(Calendar calendar) =>
