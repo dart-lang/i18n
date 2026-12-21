@@ -13,9 +13,8 @@ void main() {
 
   testWithFormatting('basic', () {
     expect(
-      DisplayNames(
-        locale: Locale.parse('en-US'),
-      ).ofLocale(Locale.parse('de-DE')),
+      DisplayNames(locale: Locale.parse('en-US'))
+          .ofLocale(Locale.parse('de-DE')),
       'German (Germany)',
     );
   });
