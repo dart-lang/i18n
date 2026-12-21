@@ -13,7 +13,7 @@ import '../datetime_format_impl.dart';
 import '../datetime_format_options.dart';
 import 'datetime_format_4x.dart';
 
-class TimeFormatterX extends FormatterImpl {
+final class TimeFormatterX extends FormatterImpl {
   final icu.TimeFormatter formatter;
   final icu.TimeRangeFormatter rangeFormatter;
   final DateTimeFormatImpl impl;
@@ -79,7 +79,7 @@ class TimeFormatterX extends FormatterImpl {
       TimeFormatterZonedX.longGeneric(this);
 }
 
-class TimeFormatterZonedX extends FormatterZonedImpl {
+final class TimeFormatterZonedX extends FormatterZonedImpl {
   final TimeFormatterX timeFormatter;
   final icu.ZonedTimeFormatter formatter;
 

@@ -14,7 +14,7 @@ import '../datetime_format_options.dart';
 import 'datetime_format_4x.dart';
 
 /// Wraps an [icu.DateFormatter]
-class DateFormatterX extends FormatterImpl {
+final class DateFormatterX extends FormatterImpl {
   final icu.DateFormatter formatter;
   final icu.DateRangeFormatterGregorian rangeFormatter;
   final DateTimeFormatImpl impl;
@@ -205,7 +205,7 @@ class DateFormatterX extends FormatterImpl {
 }
 
 /// Wraps an [icu.DateFormatter]
-class DateFormatterUX extends FormatterBaseImpl {
+final class DateFormatterUX extends FormatterBaseImpl {
   final icu.DateFormatter formatter;
   final icu.DateRangeFormatterGregorian rangeFormatter;
   final DateTimeFormatImpl impl;
@@ -258,7 +258,7 @@ class DateFormatterUX extends FormatterBaseImpl {
 }
 
 /// Wraps an [icu.ZonedDateFormatter]
-class DateFormatterZonedX extends FormatterZonedImpl {
+final class DateFormatterZonedX extends FormatterZonedImpl {
   final DateFormatterX dateFormatter;
   final icu.ZonedDateFormatter formatter;
 

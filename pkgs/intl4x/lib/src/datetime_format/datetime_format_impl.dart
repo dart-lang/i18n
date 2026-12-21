@@ -91,10 +91,10 @@ abstract class DateTimeFormatImpl {
   });
 }
 
-abstract class FormatterBaseImpl extends DateTimeFormat {
+abstract base class FormatterBaseImpl extends DateTimeFormat {
   final DateTimeFormatImpl _impl;
 
-  FormatterBaseImpl(this._impl);
+  FormatterBaseImpl(this._impl) : super._();
 
   String formatInternal(DateTime datetime);
 
@@ -119,18 +119,18 @@ abstract class FormatterBaseImpl extends DateTimeFormat {
   }
 }
 
-abstract class FormatterImpl extends FormatterBaseImpl
+abstract base class FormatterImpl extends FormatterBaseImpl
     implements ZoneableDateTimeFormat {
   FormatterImpl(super.impl);
 }
 
-abstract class FormatterZonedImpl extends ZonedDateTimeFormat {
+abstract base class FormatterZonedImpl extends ZonedDateTimeFormat {
   final DateTimeFormatImpl _impl;
   final TimeZoneType timeZoneType;
 
   String formatInternal(DateTime datetime, String timeZone);
 
-  FormatterZonedImpl(this._impl, this.timeZoneType);
+  FormatterZonedImpl(this._impl, this.timeZoneType) : super._();
 
   @override
   String format(DateTime datetime, String timeZone) {

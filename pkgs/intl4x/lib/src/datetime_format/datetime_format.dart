@@ -13,7 +13,9 @@ part of 'datetime_format_impl.dart';
 ///
 /// Example:
 /// {@example ../../../example/docs/datetime_format.dart#time_fr}
-sealed class DateTimeFormat {
+abstract final class DateTimeFormat {
+  DateTimeFormat._();
+
   /// Formats the given [datetime] into a string according to the formatter's
   /// configured locale and options.
   String format(DateTime datetime);
@@ -199,7 +201,9 @@ sealed class DateTimeFormat {
 ///
 /// Example:
 /// {@example ../../../example/docs/datetime_format.dart#year_month_day}
-sealed class ZoneableDateTimeFormat extends DateTimeFormat {
+abstract final class ZoneableDateTimeFormat extends DateTimeFormat {
+  ZoneableDateTimeFormat._() : super._();
+
   /// Returns a [ZonedDateTimeFormat] that formats the datetime with a
   /// short time zone name.
   ZonedDateTimeFormat withTimeZoneShort();
@@ -229,7 +233,9 @@ sealed class ZoneableDateTimeFormat extends DateTimeFormat {
 ///
 /// Example:
 /// {@example ../../../example/docs/datetime_format.dart#datetime_format}
-sealed class ZonedDateTimeFormat {
+abstract final class ZonedDateTimeFormat {
+  ZonedDateTimeFormat._();
+
   /// Formats the given [datetime] and [timeZone] into a string according to the
   /// formatter's configured locale and options.
   String format(DateTime datetime, String timeZone);
