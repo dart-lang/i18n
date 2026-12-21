@@ -20,18 +20,48 @@ DisplayNamesImpl getDisplayNames4X(
 
 //TODO(mosum): get more display names from icu4x, some are not exported yet.
 class DisplayNames4X extends DisplayNamesImpl {
-  final icu.LocaleDisplayNamesFormatter _formatter;
-  final icu.RegionDisplayNames _regionFormatter;
+  final icu.LocaleDisplayNamesFormatter? _formatter;
+  final icu.RegionDisplayNames? _regionFormatter;
 
   DisplayNames4X(Locale4x super.locale, super.options)
-    : _formatter = icu.LocaleDisplayNamesFormatter(locale.get4X, options.toX),
-      _regionFormatter = icu.RegionDisplayNames(locale.get4X, options.toX);
+    : _formatter = _createWithFallback(
+        locale.get4X,
+        options.toX,
+        icu.LocaleDisplayNamesFormatter.new,
+      ),
+      _regionFormatter = _createWithFallback(
+        locale.get4X,
+        options.toX,
+        icu.RegionDisplayNames.new,
+      );
 
   @override
-  String ofLocale(Locale locale) => _formatter.of((locale as Locale4x).get4X);
+  String ofLocale(Locale locale) =>
+      _formatter?.of((locale as Locale4x).get4X) ?? locale.toLanguageTag();
 
   @override
-  String ofRegion(String regionCode) => _regionFormatter.of(regionCode);
+  String ofRegion(String regionCode) =>
+      _regionFormatter?.of(regionCode) ?? regionCode;
+}
+
+T? _createWithFallback<T>(
+  icu.Locale locale,
+  icu.DisplayNamesOptions options,
+  T Function(icu.Locale, icu.DisplayNamesOptions) create,
+) {
+  final formatter = _tryCreate(() => create(locale, options));
+  if (formatter != null || locale.normalizingEq('und')) {
+    return formatter;
+  }
+  return _tryCreate(() => create(icu.Locale.unknown(), options));
+}
+
+T? _tryCreate<T>(T Function() create) {
+  try {
+    return create();
+  } on icu.DataError catch (_) {
+    return null;
+  }
 }
 
 extension on DisplayNamesOptions {
