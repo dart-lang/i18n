@@ -207,6 +207,28 @@ void main() {
         matches(r'12/17/2021[,]? GMT+?'),
       ),
     );
+
+    testWithFormatting(
+      'uses time of day on a metazone transition day',
+      // America/Cancun moved from Central Time to Eastern Time on 2015-02-01
+      // at 02:00 local time.
+      () {
+        final before = DateTime(2015, 2, 1, 1, 30);
+        final after = DateTime(2015, 2, 1, 3, 0);
+        expect(
+          ymd.withTimeZoneShort().format(before, 'America/Cancun'),
+          matches(r'^2/1/2015[,]? CST$'),
+        );
+        expect(
+          ymd.withTimeZoneShortGeneric().format(before, 'America/Cancun'),
+          matches(r'^2/1/2015[,]? CT$'),
+        );
+        expect(
+          ymd.withTimeZoneShort().format(after, 'America/Cancun'),
+          matches(r'^2/1/2015[,]? EST$'),
+        );
+      },
+    );
   });
 
   group('timezone ymdt', () {
@@ -259,6 +281,64 @@ void main() {
         matches(r'12/17/2021[,]? 3\sAM Pacific Time'),
       ),
     );
+  });
+
+  group('timezone time', () {
+    final time = DateTimeFormat.time(locale: Locale.parse('en-US'));
+    const timeZone = 'America/Cancun';
+
+    testWithFormatting(
+      'uses date for historical metazone names',
+      // America/Cancun moved from Central Time to Eastern Time on 2015-02-01.
+      () {
+        final summer = DateTime(2014, 7, 15, 12, 0);
+        expect(
+          time.withTimeZoneShort().format(summer, timeZone),
+          matches(r'^12:00:00\sPM CDT$'),
+        );
+        expect(
+          time.withTimeZoneLong().format(summer, timeZone),
+          matches(r'^12:00:00\sPM Central Daylight Time$'),
+        );
+        expect(
+          time.withTimeZoneShortGeneric().format(summer, timeZone),
+          matches(r'^12:00:00\sPM CT$'),
+        );
+        expect(
+          time.withTimeZoneLongGeneric().format(summer, timeZone),
+          matches(r'^12:00:00\sPM Central Time$'),
+        );
+
+        final winter = DateTime(2014, 1, 15, 12, 0);
+        expect(
+          time.withTimeZoneShort().format(winter, timeZone),
+          matches(r'^12:00:00\sPM CST$'),
+        );
+        expect(
+          time.withTimeZoneLong().format(winter, timeZone),
+          matches(r'^12:00:00\sPM Central Standard Time$'),
+        );
+        expect(
+          time.withTimeZoneShortGeneric().format(winter, timeZone),
+          matches(r'^12:00:00\sPM CT$'),
+        );
+        expect(
+          time.withTimeZoneLongGeneric().format(winter, timeZone),
+          matches(r'^12:00:00\sPM Central Time$'),
+        );
+      },
+    );
+
+    testWithFormatting('uses date and time on a metazone transition day', () {
+      expect(
+        time.withTimeZoneShort().format(DateTime(2015, 2, 1, 1, 30), timeZone),
+        matches(r'^1:30:00\sAM CST$'),
+      );
+      expect(
+        time.withTimeZoneShort().format(DateTime(2015, 2, 1, 3, 0), timeZone),
+        matches(r'^3:00:00\sAM EST$'),
+      );
+    });
   });
 
   group('date style', () {
