@@ -86,4 +86,18 @@ void main() {
     final es = Locale.parse('es-419');
     expect(regionNames(es, 'DE'), 'Alemania');
   });
+
+  testWithFormatting('unsupported locales do not throw', () {
+    for (final tag in ['xx-YY', 'gsw', 'und']) {
+      final displayNames = DisplayNames(locale: Locale.parse(tag));
+      final localeName = displayNames.ofLocale(Locale.parse('de-DE'));
+      final regionName = displayNames.ofRegion('US');
+      expect(localeName, isNotEmpty);
+      expect(regionName, isNotEmpty);
+      if (!const bool.fromEnvironment('dart.library.js_interop')) {
+        expect(localeName, 'de-DE');
+        expect(regionName, 'US');
+      }
+    }
+  });
 }
