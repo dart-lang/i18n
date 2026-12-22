@@ -5,6 +5,12 @@ Provides internationalization and localization facilities,
 including message translation, plurals and genders, date/number formatting
 and parsing, and bidirectional text.
 
+> **Note:** For locale-sensitive formatting, collation, display names, and
+> plural rules, consider trying [`package:intl4x`][intl4x] instead. It is a
+> lightweight internationalization library backed by ICU4X on native platforms
+> and the browser's built-in `Intl` API on the web. Message translation is not
+> part of `package:intl4x` and remains in `package:intl`.
+
 ## General
 The most important library is [intl][intl_lib]. It defines the [Intl][Intl]
 class, with the default locale and methods for accessing most of the
@@ -343,3 +349,4 @@ BidiFormatter.RTL().wrapWithSpan('xyz');
 [BidiFormatter.RTL]: https://pub.dev/documentation/intl/latest/intl/BidiFormatter/BidiFormatter.RTL.html
 [BidiFormatter.LTR]: https://pub.dev/documentation/intl/latest/intl/BidiFormatter/BidiFormatter.LTR.html
 [ARB]: https://github.com/google/app-resource-bundle
+[intl4x]: https://pub.dev/packages/intl4x
