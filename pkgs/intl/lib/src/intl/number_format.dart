@@ -524,17 +524,24 @@ class NumberFormat {
   NumberSymbols get symbols => _symbols;
 
   /// Format [number] according to our pattern and return the formatted string.
+  ///
+  /// A negative number that rounds to zero is formatted like zero, without a
+  /// minus sign.
   String format(dynamic number) {
     if (_isNaN(number)) return symbols.NAN;
-    if (_isInfinite(number)) return '${_signPrefix(number)}${symbols.INFINITY}';
+    final isNegative = number.isNegative as bool;
+    if (_isInfinite(number)) {
+      return '${_signPrefix(isNegative)}${symbols.INFINITY}';
+    }
 
-    _add(_signPrefix(number));
-    _formatNumber(number.abs());
-    _add(_signSuffix(number));
-
-    var result = _buffer.toString();
+    // Format the digits first, because the sign depends on the rounded value:
+    // -0.001 with two decimal digits is "0.00", not "-0.00".
+    final isZero = _formatNumber(number.abs());
+    final digits = _buffer.toString();
     _buffer.clear();
-    return result;
+
+    final showNegative = isNegative && !isZero;
+    return '${_signPrefix(showNegative)}$digits${_signSuffix(showNegative)}';
   }
 
   /// Parse the number represented by the string. If it's not
@@ -572,20 +579,20 @@ class NumberFormat {
   }
 
   /// Format the main part of the number in the form dictated by the pattern.
-  void _formatNumber(dynamic number) {
-    if (_useExponentialNotation) {
-      _formatExponential(number);
-    } else {
-      _formatFixed(number);
-    }
-  }
+  ///
+  /// Returns whether the number was rounded to zero, see [_formatFixed].
+  bool _formatNumber(dynamic number) => _useExponentialNotation
+      ? _formatExponential(number)
+      : _formatFixed(number);
 
   /// Format the number in exponential notation.
-  void _formatExponential(num number) {
+  ///
+  /// Returns whether the mantissa was rounded to zero, see [_formatFixed].
+  bool _formatExponential(num number) {
     if (number == 0.0) {
-      _formatFixed(number);
+      final isZero = _formatFixed(number);
       _formatExponent(0);
-      return;
+      return isZero;
     }
 
     var exponent = (log(number) / _ln10).floor();
@@ -612,8 +619,9 @@ class NumberFormat {
         mantissa *= pow(10, minimumIntegerDigits - 1);
       }
     }
-    _formatFixed(mantissa);
+    final isZero = _formatFixed(mantissa);
     _formatExponent(exponent);
+    return isZero;
   }
 
   /// Format the exponent portion, e.g. in "1.3e-5" the "e-5".
@@ -716,7 +724,9 @@ class NumberFormat {
   }
 
   /// Format the basic number portion, including the fractional digits.
-  void _formatFixed(dynamic number) {
+  ///
+  /// Returns whether all the digits are zero after rounding.
+  bool _formatFixed(dynamic number) {
     dynamic integerPart;
     int fractionPart;
     int extraIntegerDigits;
@@ -843,6 +853,12 @@ class NumberFormat {
     var digitLength = integerDigits.length;
     var fractionPresent =
         fractionDigits > 0 && (minFractionDigits > 0 || fractionPart > 0);
+    // Look at the printed digits instead of comparing [integerPart] to 0,
+    // because it might not be a [num]. Only zero starts with the digit 0.
+    final isZero =
+        (!fractionPresent || fractionPart == 0) &&
+        extraIntegerDigits == 0 &&
+        (integerDigits.isEmpty || integerDigits.startsWith('0'));
 
     if (_hasIntegerDigits(integerDigits)) {
       // Add the padding digits to the regular digits so that we get grouping.
@@ -862,6 +878,7 @@ class NumberFormat {
     if (fractionPresent) {
       _formatFractionPart((fractionPart + power).toString(), minFractionDigits);
     }
+    return isZero;
   }
 
   /// Compute the raw integer digits which will then be printed with
@@ -995,15 +1012,15 @@ class NumberFormat {
   /// the locale is set.
   final int _zeroOffset;
 
-  /// Returns the prefix for [x] based on whether it's positive or negative.
+  /// Returns the prefix for a positive or negative number.
   /// In en_US this would be '' and '-' respectively.
-  String _signPrefix(dynamic x) =>
-      x.isNegative ? negativePrefix : positivePrefix;
+  String _signPrefix(bool isNegative) =>
+      isNegative ? negativePrefix : positivePrefix;
 
-  /// Returns the suffix for [x] based on wether it's positive or negative.
+  /// Returns the suffix for a positive or negative number.
   /// In en_US there are no suffixes for positive or negative.
-  String _signSuffix(dynamic x) =>
-      x.isNegative ? negativeSuffix : positiveSuffix;
+  String _signSuffix(bool isNegative) =>
+      isNegative ? negativeSuffix : positiveSuffix;
 
   /// Explicitly turn off any grouping (e.g. by thousands) in this format.
   ///

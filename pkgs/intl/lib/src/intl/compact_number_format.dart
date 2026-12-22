@@ -465,20 +465,28 @@ class _CompactNumberFormat extends NumberFormat {
     _style = style;
     final divisor = style.isFallback ? 1 : style.divisor;
     final numberToFormat = _divide(number, divisor);
+    final isNegative = number.isNegative as bool;
     var formatted = style.isDirectValue
-        ? '${_signPrefix(number)}${style.pattern}${_signSuffix(number)}'
+        ? '${_signPrefix(isNegative)}${style.pattern}${_signSuffix(isNegative)}'
         : super.format(numberToFormat);
-    if (_explicitSign &&
-        style.isFallback &&
-        number >= 0 &&
-        !formatted.contains(symbols.PLUS_SIGN)) {
-      formatted = '${symbols.PLUS_SIGN}$formatted';
-    }
     if (_isForCurrency && !style.isFallback) {
       formatted = formatted.replaceFirst('\u00a4', currencySymbol);
     }
     _style = null;
     return formatted;
+  }
+
+  /// Adds the explicit plus sign, if requested, to numbers which aren't
+  /// compacted. For the others it is already part of the [_style].
+  @override
+  String _signPrefix(bool isNegative) {
+    final prefix = super._signPrefix(isNegative);
+    return _explicitSign &&
+            !isNegative &&
+            _style!.isFallback &&
+            !prefix.contains(symbols.PLUS_SIGN)
+        ? '${symbols.PLUS_SIGN}$prefix'
+        : prefix;
   }
 
   @override

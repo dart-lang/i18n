@@ -76,6 +76,12 @@ void main() {
     });
   });
 
+  test('negative micro money that rounds to zero has no minus sign', () {
+    var currency = NumberFormat.currency();
+    expect(currency.format(MicroMoney(Int64(-1000))), 'USD0.00');
+    expect(currency.format(MicroMoney(Int64(-10000))), '-USD0.01');
+  });
+
   test('micro money', () {
     microMoneyValues.forEach((number, expected) {
       // ignore: deprecated_member_use_from_same_package
