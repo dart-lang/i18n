@@ -165,4 +165,73 @@ abstract class MessageLookupByLibrary {
   /// An optimization for dart2js, used from the generated code.
   static String Function() simpleMessage(String translatedString) =>
       () => translatedString;
+
+  /// Evaluates a JSON message template [input] with positional [args].
+  ///
+  /// Expects one of the following forms for [input]:
+  /// * `null` -> `null`
+  /// * `String s` -> `s`
+  /// * `int n` -> `'${args[n]}'`
+  /// * `List`, one of:
+  ///   * `['Intl.plural', int howMany, (templates for zero, one, ...)]`
+  ///   * `['Intl.gender', String gender, (templates for female, male, other)]`
+  ///   * `['Intl.select', Object choice, {'case': template, ...}]`
+  ///   * `['text alternating with ', 0, ' indexes and nested templates']`
+  static String? evaluateJsonTemplate(Object? input, List<Object?> args) {
+    if (input == null) return null;
+    if (input is String) return input;
+    if (input is int) {
+      return '${args[input]}';
+    }
+
+    var template = input as List<Object?>;
+    if (template.isEmpty) return '';
+    var messageName = template.first;
+    if (messageName == 'Intl.plural') {
+      var howMany = args[template[1] as int] as num;
+      return evaluateJsonTemplate(
+        Intl.pluralLogic(
+          howMany,
+          zero: template[2],
+          one: template[3],
+          two: template[4],
+          few: template[5],
+          many: template[6],
+          other: template[7],
+        ),
+        args,
+      );
+    }
+    if (messageName == 'Intl.gender') {
+      var gender = args[template[1] as int] as String;
+      return evaluateJsonTemplate(
+        Intl.genderLogic(
+          gender,
+          female: template[2],
+          male: template[3],
+          other: template[4],
+        ),
+        args,
+      );
+    }
+    if (messageName == 'Intl.select') {
+      var select = args[template[1] as int] as Object;
+      var choices = template[2] as Map<Object, Object?>;
+      return evaluateJsonTemplate(Intl.selectLogic(select, choices), args);
+    }
+
+    // Composite interpolation of strings, argument indexes, and possibly nested
+    // submessage templates.
+    var output = StringBuffer();
+    for (var entry in template) {
+      if (entry is int) {
+        output.write('${args[entry]}');
+      } else if (entry is List<Object?>) {
+        output.write(evaluateJsonTemplate(entry, args) ?? '');
+      } else {
+        output.write('$entry');
+      }
+    }
+    return output.toString();
+  }
 }
