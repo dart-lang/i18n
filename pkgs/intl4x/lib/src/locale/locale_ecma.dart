@@ -19,7 +19,16 @@ extension type LocaleJS._(JSObject _) implements JSObject {
   external String? get region;
 }
 
-Locale parseLocale(String s) => LocaleEcma(LocaleJS(s));
+@JS('Intl.getCanonicalLocales')
+external JSArray<JSString> _getCanonicalLocales(JSString locales);
+
+Locale parseLocale(String s) {
+  try {
+    return LocaleEcma(LocaleJS(s.replaceAll('_', '-')));
+  } on Object catch (e) {
+    throw FormatException('Invalid locale identifier: $e', s);
+  }
+}
 
 class LocaleEcma implements Locale {
   final LocaleJS _locale;
@@ -34,6 +43,18 @@ class LocaleEcma implements Locale {
 
   @override
   String? get script => _locale.script;
+
+  @override
+  Locale get maximized => LocaleEcma(_locale.maximize());
+
+  @override
+  Locale get minimized => LocaleEcma(_locale.minimize());
+
+  @override
+  Locale get canonicalized {
+    final canonicalTags = _getCanonicalLocales(_locale.toString().toJS);
+    return LocaleEcma(LocaleJS(canonicalTags.toDart.first.toDart));
+  }
 
   @override
   String toLanguageTag([String separator = '-']) => _locale.toString();

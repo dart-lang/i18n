@@ -24,11 +24,45 @@ abstract class Locale {
   /// The script subtag (e.g. 'Hant', 'Latn'), or null if unspecified.
   String? get script;
 
+  /// Returns a new [Locale] with the most likely language, script, and region
+  /// subtags added based on CLDR likely subtags data.
+  ///
+  /// For example, `en` becomes `en-Latn-US`, `zh` becomes `zh-Hans-CN`, and
+  /// `sr` becomes `sr-Cyrl-RS`.
+  Locale get maximized;
+
+  /// Returns a new [Locale] with subtags removed if they match the likely
+  /// subtags that would be added by [maximized].
+  ///
+  /// For example, `en-Latn-US` becomes `en`, and `zh-Hant-TW` becomes `zh-TW`.
+  Locale get minimized;
+
+  /// Returns a new [Locale] in canonical BCP47 form.
+  ///
+  /// Replaces deprecated subtags with their preferred values (e.g. `in` ->
+  /// `id`, `iw` -> `he`, `mo` -> `ro`) and normalizes extensions.
+  Locale get canonicalized;
+
   /// Generate a language tag by joining the subtags with the [separator].
   String toLanguageTag([String separator = '-']);
 
-  /// Constructs a [Locale] by parsing a BCP47 language tag.
+  /// Constructs a [Locale] by parsing a Unicode locale identifier (BCP 47
+  /// language tag, accepting both `-` and `_` as subtag separators).
+  ///
+  /// Throws a [FormatException] if [s] is not a valid locale identifier.
   static Locale parse(String s) => parseLocale(s);
+
+  /// Parses [s] as a Unicode locale identifier, returning `null` if [s] is not
+  /// a valid locale identifier.
+  ///
+  /// Accepts both `-` and `_` as subtag separators.
+  static Locale? tryParse(String s) {
+    try {
+      return parse(s);
+    } on FormatException {
+      return null;
+    }
+  }
 
   /// Returns a new `Locale` with the given `calendar`.
   Locale withCalendar(Calendar calendar);
@@ -40,6 +74,14 @@ abstract class Locale {
   Locale withClockStyle(ClockStyle clockStyle);
 
   /// The system's current locale.
+  ///
+  /// On the web, this is the browser's `navigator.language`. Elsewhere, it is
+  /// derived from `Platform.localeName`, falling back to `und` if that can not
+  /// be parsed.
+  ///
+  /// On Android, `Platform.localeName` does not reflect the device locale. In
+  /// Flutter apps, prefer passing the locale explicitly, for example
+  /// `Locale.parse(PlatformDispatcher.instance.locale.toLanguageTag())`.
   static Locale get system => findSystemLocale();
 
   @override

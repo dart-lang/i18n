@@ -25,6 +25,27 @@ class Locale4x implements Locale {
   String? get script => _locale.script;
 
   @override
+  Locale get maximized {
+    final copy = _locale.clone();
+    _expander.maximize(copy);
+    return Locale4x(copy);
+  }
+
+  @override
+  Locale get minimized {
+    final copy = _locale.clone();
+    _expander.minimize(copy);
+    return Locale4x(copy);
+  }
+
+  @override
+  Locale get canonicalized {
+    final copy = _locale.clone();
+    _canonicalizer.canonicalize(copy);
+    return Locale4x(copy);
+  }
+
+  @override
   String toLanguageTag([String separator = '-']) => _locale.toString();
 
   @override
@@ -43,7 +64,7 @@ class Locale4x implements Locale {
       Locale4x(_locale.clone()..setUnicodeExtension('ca', calendar.jsName));
 
   @override
-  Locale withNumberingSystem(NumberingSystem system) =>
+  Locale4x withNumberingSystem(NumberingSystem system) =>
       Locale4x(_locale.clone()..setUnicodeExtension('nu', system.jsName));
 
   @override
@@ -53,4 +74,14 @@ class Locale4x implements Locale {
   );
 }
 
-Locale parseLocale(String s) => Locale4x(icu.Locale.fromString(s));
+Locale parseLocale(String s) {
+  try {
+    return Locale4x(icu.Locale.fromString(s.replaceAll('_', '-')));
+  } on icu.LocaleParseError catch (e) {
+    throw FormatException('Invalid locale identifier: ${e.name}', s);
+  }
+}
+
+final icu.LocaleExpander _expander = icu.LocaleExpander.extended();
+final icu.LocaleCanonicalizer _canonicalizer =
+    icu.LocaleCanonicalizer.extended();

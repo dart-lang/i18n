@@ -1,5 +1,13 @@
-## 1.0.2-wip
+## 1.1.1-wip
 
+- Fix zoned `DateTimeFormat.time` and date-only formatters on native platforms
+  ignoring the date or time of day when resolving time zone names.
+
+## 1.1.0
+
+- Allow underscore separators (e.g. `en_US`) in `Locale.parse`, throw
+  `FormatException` on invalid locale identifiers, and add `Locale.tryParse`.
+- Update `package:icu4x` to `>=2.4.0 <2.5.0` (CLDR 49)
 - Export `NumberingSystem` from `package:intl4x/number_format.dart`.
 - Fix `YearStyle.withEra` on web (ECMA) formatting a 2-digit year instead of a
   full year when `length` is `DateTimeLength.short` or omitted.
@@ -14,6 +22,27 @@
   formatting numbers that round to zero (e.g. `-0.4` with no fraction digits)
   as `-0` or `+0`. The sign display is now applied after rounding, matching
   ECMA-402.
+- Fix `Collation` on web (ECMA) overriding the locale's `-u-kn` extension when
+  `numeric` is `null`.
+- Fix `NumberFormat` ignoring the `numberingSystem` option on native platforms.
+- Add experimental `formatRange` method to `DateTimeFormat`.
+- Fix `DateTimeFormat` on web (ECMA) shifting wall-clock times that fall into
+  a DST gap of the browser's time zone (e.g. `DateTime.utc(2026, 3, 8, 2, 30)`
+  formatted as `3:30 AM` in US time zones), and formatting February 29 of the
+  years 0 to 99 as March 1. The fields of the `DateTime` are now formatted
+  as-is, matching ICU4X.
+- Fix time zone formatters on web (ECMA) using the wrong offset for wall-clock
+  times near a time zone transition.
+- Add `Locale.maximized`, `Locale.minimized`, and `Locale.canonicalized` getters.
+- Add optional `exact` parameter to `PluralRules.select` for explicit numeric overrides such as `=0`.
+- Fix `Locale.system` returning `und` on Linux, and for some Windows and Apple
+  locale names, by converting `Platform.localeName` to a BCP47 tag. Handles
+  POSIX names such as `en_US.UTF-8` and `sr_RS@latin`, Windows sort orders
+  such as `de-DE_phoneb`, and Apple identifiers such as
+  `en_US@calendar=japanese`. Preferences are kept as Unicode extensions, for
+  example `en-US-u-ca-japanese` or `de-DE-u-co-phonebk`.
+- Bump minimum Dart SDK to `3.13.0` so `record-use` tree-shaking is enabled by
+  default.
 
 ## 1.0.1
 

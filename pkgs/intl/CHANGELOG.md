@@ -1,5 +1,6 @@
 ## 0.20.4-wip
  * Validate locale paths in `FileDataReader` to ensure they remain inside the target data directory.
+ * Add a note in `README.md` encouraging users to try out `package:intl4x`.
  * Fix `DateFormat` parsing of fractional seconds (`S`): they are now read as
    a fraction of a second, so `.7` is 700 ms rather than 7 ms, and digits past
    milliseconds are dropped.

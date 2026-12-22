@@ -36,9 +36,9 @@ class CollationECMA extends CollationImpl {
   }
 
   static List<Locale> supportedLocalesOf(Locale locale) =>
-      Collator.supportedLocalesOf(
-        [locale.toLanguageTag().toJS].toJS,
-      ).toDart.map((e) => Locale.parse(e.toDart)).toList();
+      Collator.supportedLocalesOf([locale.toLanguageTag().toJS].toJS).toDart
+          .map((e) => Locale.parse(e.toDart))
+          .toList();
 
   @override
   int compareImpl(String a, String b) {
@@ -55,7 +55,7 @@ extension on CollationOptions {
     'usage': usage.name,
     if (sensitivity != null) 'sensitivity': sensitivity!.jsName,
     'ignorePunctuation': ignorePunctuation,
-    'numeric': numeric,
+    if (numeric != null) 'numeric': numeric,
     if (caseFirst != null) 'caseFirst': caseFirst!.jsName,
     if (collation != null) 'collation': collation,
   }.jsify()!;

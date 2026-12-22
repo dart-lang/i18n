@@ -5,6 +5,7 @@
 import 'dart:math';
 
 import 'package:icu4x/icu4x.dart' as icu;
+
 import '../locale/locale.dart';
 import '../locale/locale_4x.dart';
 import 'number_format_impl.dart';
@@ -19,7 +20,10 @@ class NumberFormat4X extends NumberFormatImpl {
   final icu.DecimalFormatter _formatter;
   NumberFormat4X(Locale4x super.locale, super.options)
     : _formatter = icu.DecimalFormatter.withGroupingStrategy(
-        locale.get4X,
+        (options.numberingSystem != null
+                ? locale.withNumberingSystem(options.numberingSystem!)
+                : locale)
+            .get4X,
         options.toX,
       );
 

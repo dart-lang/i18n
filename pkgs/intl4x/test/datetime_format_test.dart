@@ -207,6 +207,28 @@ void main() {
         matches(r'12/17/2021[,]? GMT+?'),
       ),
     );
+
+    testWithFormatting(
+      'uses time of day on a metazone transition day',
+      // America/Cancun moved from Central Time to Eastern Time on 2015-02-01
+      // at 02:00 local time.
+      () {
+        final before = DateTime(2015, 2, 1, 1, 30);
+        final after = DateTime(2015, 2, 1, 3, 0);
+        expect(
+          ymd.withTimeZoneShort().format(before, 'America/Cancun'),
+          matches(r'^2/1/2015[,]? CST$'),
+        );
+        expect(
+          ymd.withTimeZoneShortGeneric().format(before, 'America/Cancun'),
+          matches(r'^2/1/2015[,]? CT$'),
+        );
+        expect(
+          ymd.withTimeZoneShort().format(after, 'America/Cancun'),
+          matches(r'^2/1/2015[,]? EST$'),
+        );
+      },
+    );
   });
 
   group('timezone ymdt', () {
@@ -259,6 +281,64 @@ void main() {
         matches(r'12/17/2021[,]? 3\sAM Pacific Time'),
       ),
     );
+  });
+
+  group('timezone time', () {
+    final time = DateTimeFormat.time(locale: Locale.parse('en-US'));
+    const timeZone = 'America/Cancun';
+
+    testWithFormatting(
+      'uses date for historical metazone names',
+      // America/Cancun moved from Central Time to Eastern Time on 2015-02-01.
+      () {
+        final summer = DateTime(2014, 7, 15, 12, 0);
+        expect(
+          time.withTimeZoneShort().format(summer, timeZone),
+          matches(r'^12:00:00\sPM CDT$'),
+        );
+        expect(
+          time.withTimeZoneLong().format(summer, timeZone),
+          matches(r'^12:00:00\sPM Central Daylight Time$'),
+        );
+        expect(
+          time.withTimeZoneShortGeneric().format(summer, timeZone),
+          matches(r'^12:00:00\sPM CT$'),
+        );
+        expect(
+          time.withTimeZoneLongGeneric().format(summer, timeZone),
+          matches(r'^12:00:00\sPM Central Time$'),
+        );
+
+        final winter = DateTime(2014, 1, 15, 12, 0);
+        expect(
+          time.withTimeZoneShort().format(winter, timeZone),
+          matches(r'^12:00:00\sPM CST$'),
+        );
+        expect(
+          time.withTimeZoneLong().format(winter, timeZone),
+          matches(r'^12:00:00\sPM Central Standard Time$'),
+        );
+        expect(
+          time.withTimeZoneShortGeneric().format(winter, timeZone),
+          matches(r'^12:00:00\sPM CT$'),
+        );
+        expect(
+          time.withTimeZoneLongGeneric().format(winter, timeZone),
+          matches(r'^12:00:00\sPM Central Time$'),
+        );
+      },
+    );
+
+    testWithFormatting('uses date and time on a metazone transition day', () {
+      expect(
+        time.withTimeZoneShort().format(DateTime(2015, 2, 1, 1, 30), timeZone),
+        matches(r'^1:30:00\sAM CST$'),
+      );
+      expect(
+        time.withTimeZoneShort().format(DateTime(2015, 2, 1, 3, 0), timeZone),
+        matches(r'^3:00:00\sAM EST$'),
+      );
+    });
   });
 
   group('date style', () {
@@ -374,9 +454,8 @@ void main() {
     testWithFormatting(
       'medium short',
       () => expect(
-        DateTimeFormat.yearMonthDayTime(
-          locale: Locale.parse('en-US'),
-        ).format(dateTime),
+        DateTimeFormat.yearMonthDayTime(locale: Locale.parse('en-US'))
+            .format(dateTime),
         matches(r'^12/17/21, 4:00:42\sAM$'),
       ),
     );
@@ -395,9 +474,8 @@ void main() {
         'calendar - chinese',
         () => expect(
           DateTimeFormat.yearMonthDay(
-            locale: Locale.parse(
-              'en-US',
-            ).withCalendar(Calendar.traditionalChinese),
+            locale: Locale.parse('en-US')
+                .withCalendar(Calendar.traditionalChinese),
           ).format(dateTime),
           '5/23/2025',
         ),
@@ -432,9 +510,8 @@ void main() {
         'numberingSystem - arab',
         () => expect(
           DateTimeFormat.yearMonthDay(
-            locale: Locale.parse(
-              'en-US',
-            ).withNumberingSystem(NumberingSystem.arabic),
+            locale: Locale.parse('en-US')
+                .withNumberingSystem(NumberingSystem.arabic),
           ).format(DateTime(2025, 6, 18)),
           '٦/١٨/٢٥', // 18/6/25 in Arabic numerals
         ),
@@ -444,9 +521,8 @@ void main() {
         'numberingSystem - devanagari in locale',
         () => expect(
           DateTimeFormat.yearMonthDay(
-            locale: Locale.parse(
-              'en-US',
-            ).withNumberingSystem(NumberingSystem.devanagari),
+            locale: Locale.parse('en-US')
+                .withNumberingSystem(NumberingSystem.devanagari),
           ).format(DateTime(2025, 6, 18)),
           '६/१८/२५', // 18/6/25 in Devanagari numerals
         ),
@@ -456,9 +532,8 @@ void main() {
         'numberingSystem - thai',
         () => expect(
           DateTimeFormat.yearMonthDay(
-            locale: Locale.parse(
-              'en-US',
-            ).withNumberingSystem(NumberingSystem.thai),
+            locale: Locale.parse('en-US')
+                .withNumberingSystem(NumberingSystem.thai),
           ).format(DateTime(2025, 6, 18)),
           '๖/๑๘/๒๕', // 18/6/25 in Thai numerals
         ),
@@ -470,9 +545,8 @@ void main() {
         'clockstyle - 24-hour',
         () => expect(
           DateTimeFormat.time(
-            locale: Locale.parse(
-              'en-US',
-            ).withClockStyle(ClockStyle.zeroToTwentyThree),
+            locale: Locale.parse('en-US')
+                .withClockStyle(ClockStyle.zeroToTwentyThree),
             timePrecision: TimePrecision.minute,
           ).format(DateTime(2025, 6, 18, 15, 30, 0)),
           '15:30',
@@ -508,9 +582,8 @@ void main() {
       testWithFormatting(
         'month - twodigit',
         () => expect(
-          DateTimeFormat.monthDay(
-            locale: Locale.parse('en-US'),
-          ).format(DateTime(2025, 6, 18)),
+          DateTimeFormat.monthDay(locale: Locale.parse('en-US'))
+              .format(DateTime(2025, 6, 18)),
           '6/18',
         ),
       );
@@ -518,9 +591,8 @@ void main() {
       testWithFormatting(
         'month - narrow',
         () => expect(
-          DateTimeFormat.monthDay(
-            locale: Locale.parse('en-US'),
-          ).format(DateTime(2025, 1, 18)), // January
+          DateTimeFormat.monthDay(locale: Locale.parse('en-US'))
+              .format(DateTime(2025, 1, 18)), // January
           '1/18',
         ),
       );
@@ -587,9 +659,8 @@ void main() {
       testWithFormatting(
         'formatMatcher - basic',
         () => expect(
-          DateTimeFormat.yearMonthDay(
-            locale: Locale.parse('en-US'),
-          ).format(DateTime(2025, 6, 18)),
+          DateTimeFormat.yearMonthDay(locale: Locale.parse('en-US'))
+              .format(DateTime(2025, 6, 18)),
           '6/18/25',
         ),
       );
@@ -655,6 +726,132 @@ void main() {
           'Mi., 18.06.25, 10:30:45',
         ),
         tags: ['ecmaUnsupported'],
+      );
+    });
+  });
+
+  group('wall-clock fields', () {
+    final enUS = Locale.parse('en-US');
+
+    testWithFormatting(
+      'UTC time in a local DST gap',
+      // 02:30 does not exist on 2026-03-08 in US time zones. When run in such
+      // a time zone, the web implementation used to shift this to 03:30.
+      () => expect(
+        DateTimeFormat.yearMonthDayTime(
+          locale: enUS,
+          timePrecision: TimePrecision.minute,
+          yearStyle: YearStyle.full,
+        ).format(DateTime.utc(2026, 3, 8, 2, 30)),
+        matches(r'^3/8/2026[,]?\s2:30\sAM$'),
+      ),
+    );
+
+    testWithFormatting(
+      'February 29 in year 0',
+      // JS maps the years 0 to 99 to 1900 to 1999, and 1900 is no leap year.
+      () => expect(
+        DateTimeFormat.monthDay(
+          locale: enUS,
+          length: DateTimeLength.medium,
+        ).format(DateTime.utc(0, 2, 29)),
+        'Feb 29',
+      ),
+    );
+
+    testWithFormatting(
+      'time zone offset right before a transition',
+      // Berlin switches to summer time at 01:00 UTC on 2026-03-29, so 01:30
+      // local time is still at +1.
+      () => expect(
+        DateTimeFormat.time(locale: enUS, timePrecision: TimePrecision.minute)
+            .withTimeZoneShortOffset()
+            .format(DateTime(2026, 3, 29, 1, 30), 'Europe/Berlin'),
+        matches(r'^1:30\sAM\sGMT\+1$'),
+      ),
+    );
+
+    testWithFormatting(
+      'formatRange preserves UTC DST gap and year 0 leap day',
+      () {
+        expect(
+          DateTimeFormat.time(
+            locale: enUS,
+            timePrecision: TimePrecision.minute,
+          ).formatRange(
+            DateTime.utc(2026, 3, 8, 2, 15),
+            DateTime.utc(2026, 3, 8, 2, 45),
+          ),
+          matches(r'^2:15\s*[–-]\s*2:45\sAM$'),
+        );
+        expect(
+          DateTimeFormat.monthDay(
+            locale: enUS,
+            length: DateTimeLength.medium,
+          ).formatRange(DateTime.utc(0, 2, 28), DateTime.utc(0, 2, 29)),
+          matches(r'^Feb\s28\s*[–-]\s*29$'),
+        );
+      },
+    );
+  });
+
+  group('formatRange', () {
+    final start = DateTime(2023, 1, 10, 10, 0);
+    final end = DateTime(2023, 1, 20, 16, 30);
+    final enUS = Locale.parse('en-US');
+
+    testWithFormatting(
+      'yearMonthDay range',
+      () => expect(
+        DateTimeFormat.yearMonthDay(
+          locale: enUS,
+          yearStyle: YearStyle.full,
+        ).formatRange(start, end),
+        matches(r'1/10/2023\s–\s1/20/2023'),
+      ),
+    );
+
+    testWithFormatting(
+      'monthDay range',
+      () => expect(
+        DateTimeFormat.monthDay(locale: enUS).formatRange(start, end),
+        matches(r'1/10\s–\s1/20'),
+      ),
+    );
+
+    testWithFormatting(
+      'monthDay range with medium length',
+      () => expect(
+        DateTimeFormat.monthDay(
+          locale: enUS,
+          length: DateTimeLength.medium,
+        ).formatRange(start, end),
+        matches(r'Jan 10\s–\s20'),
+      ),
+    );
+
+    testWithFormatting('time range on same day', () {
+      final sameDayEnd = DateTime(2023, 1, 10, 16, 30);
+      final formatter = DateTimeFormat.time(
+        locale: enUS,
+        timePrecision: TimePrecision.minute,
+      );
+      expect(
+        formatter.formatRange(start, sameDayEnd),
+        matches(r'10:00\sAM\s–\s4:30\sPM'),
+      );
+    });
+
+    testWithFormatting('year range', () {
+      final startYear = DateTime(2020, 1, 1);
+      final endYear = DateTime(2025, 1, 1);
+      final formatter = DateTimeFormat.year(
+        locale: enUS,
+        yearStyle: YearStyle.full,
+      );
+      expect(
+        formatter.formatRange(startYear, endYear),
+        matches(r'2020\s–\s2025'),
       );
     });
   });
