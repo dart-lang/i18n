@@ -9,6 +9,8 @@
   unsupported `Fallback` from the public API.
 - Fix zoned `DateTimeFormat.time` and date-only formatters on native platforms
   ignoring the date or time of day when resolving time zone names.
+- Create the ICU4X range formatters lazily, so that they can be tree-shaken on
+  native platforms if `formatRange` is not used.
 
 ## 1.1.0
 
@@ -50,8 +52,6 @@
   example `en-US-u-ca-japanese` or `de-DE-u-co-phonebk`.
 - Bump minimum Dart SDK to `3.13.0` so `record-use` tree-shaking is enabled by
   default.
-- Create the ICU4X range formatters lazily, so that they can be tree-shaken on
-  native platforms if `formatRange` is not used.
 
 ## 1.0.1
 
