@@ -53,6 +53,8 @@
   example `en-US-u-ca-japanese` or `de-DE-u-co-phonebk`.
 - Bump minimum Dart SDK to `3.13.0` so `record-use` tree-shaking is enabled by
   default.
+- Create the ICU4X range formatters lazily, so that they can be tree-shaken on
+  native platforms if `formatRange` is not used.
 
 ## 1.0.1
 
