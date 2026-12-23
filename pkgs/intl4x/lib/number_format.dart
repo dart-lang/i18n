@@ -13,30 +13,9 @@ library;
 import 'src/number_format/number_format.dart' show NumberFormat;
 
 export 'src/locale/locale.dart' show Locale;
-export 'src/number_format/number_format.dart' show NumberFormat;
-export 'src/number_format/number_format_options.dart'
-    show
-        CompactDisplay,
-        CompactNotation,
-        CurrencyDisplay,
-        CurrencySign,
-        CurrencyStyle,
-        DecimalStyle,
-        Digits,
-        EngineeringNotation,
-        FormatStyle,
-        FractionDigits,
-        Grouping,
-        Notation,
-        PercentStyle,
-        RoundingMode,
-        RoundingPriority,
-        ScientificNotation,
-        SignDisplay,
-        SignificantDigits,
-        StandardNotation,
-        TrailingZeroDisplay,
-        Unit,
-        UnitDisplay,
-        UnitStyle;
+export 'src/number_format/number_format.dart'
+    if (dart.library.ffi) 'src/number_format/number_format_native.dart'
+    show NumberFormat;
+export 'src/number_format/number_format_options_web.dart'
+    if (dart.library.ffi) 'src/number_format/number_format_options_native.dart';
 export 'src/options.dart' show NumberingSystem;
