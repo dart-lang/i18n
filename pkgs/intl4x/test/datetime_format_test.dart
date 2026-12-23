@@ -471,12 +471,31 @@ void main() {
 
     group('calendar', () {
       testWithFormatting(
-        'calendar - chinese',
+        'default uses Gregorian calendar even if locale sets another',
         () => expect(
           DateTimeFormat.yearMonthDay(
-            locale: Locale.parse('en-US')
-                .withCalendar(Calendar.traditionalChinese),
+            locale: Locale.parse('en-US-u-ca-japanese'),
           ).format(dateTime),
+          '6/18/25',
+        ),
+      );
+
+      testWithFormatting(
+        'calendar - chinese via locale extension',
+        () => expect(
+          DateTimeFormat.yearMonthDay(
+            locale: Locale.parse('en-US-u-ca-chinese'),
+          ).withCalendar().format(dateTime),
+          '5/23/2025',
+        ),
+      );
+
+      testWithFormatting(
+        'calendar - chinese via withCalendar',
+        () => expect(
+          DateTimeFormat.yearMonthDay(locale: Locale.parse('en-US'))
+              .withCalendar(Calendar.traditionalChinese)
+              .format(dateTime),
           '5/23/2025',
         ),
       );
@@ -485,8 +504,8 @@ void main() {
         'calendar - japanese',
         () => expect(
           DateTimeFormat.yearMonthDay(
-            locale: Locale.parse('en-US').withCalendar(Calendar.japanese),
-          ).format(dateTime),
+            locale: Locale.parse('en-US-u-ca-japanese'),
+          ).withCalendar().format(dateTime),
           '6/18/7 R',
         ),
         tags: ['ecmaUnsupported'],
@@ -495,14 +514,205 @@ void main() {
       testWithFormatting(
         'calendar - islamic',
         () => expect(
-          DateTimeFormat.yearMonthDay(
-            locale: Locale.parse('ar').withCalendar(Calendar.hijriCivil),
-          ).format(dateTime),
+          DateTimeFormat.yearMonthDay(locale: Locale.parse('ar'))
+              .withCalendar(Calendar.hijriCivil)
+              .format(dateTime),
           // Dhu al-Hijjah 12, 1446 AH
           '21‏/12‏/1446 هـ', // 12/11/1446 AH
         ),
         tags: ['ecmaUnsupported'],
       );
+
+      testWithFormatting(
+        'calendar - zoned formatter with non-Gregorian calendar',
+        () => expect(
+          DateTimeFormat.yearMonthDay(locale: Locale.parse('en-US'))
+              .withCalendar(Calendar.japanese)
+              .withTimeZoneShortOffset()
+              .format(dateTime, 'Asia/Tokyo'),
+          '6/18/7 R GMT+9',
+        ),
+        tags: ['ecmaUnsupported'],
+      );
+
+      testWithFormatting(
+        'calendar - zoned formatter with chinese calendar',
+        () => expect(
+          DateTimeFormat.yearMonthDay(locale: Locale.parse('en-US'))
+              .withCalendar(Calendar.traditionalChinese)
+              .withTimeZoneShortOffset()
+              .format(dateTime, 'Asia/Tokyo'),
+          matches(r'^5/23/2025[,]?\sGMT\+9$'),
+        ),
+      );
+
+      testWithFormatting(
+        'calendar - chained withCalendar() resets to locale calendar',
+        () {
+          expect(
+            DateTimeFormat.yearMonthDay(locale: Locale.parse('en-US'))
+                .withCalendar(Calendar.japanese)
+                .withCalendar()
+                .format(dateTime),
+            '6/18/25',
+          );
+          expect(
+            DateTimeFormat.yearMonthDay(
+              locale: Locale.parse('en-US-u-ca-chinese'),
+            ).withCalendar(Calendar.japanese).withCalendar().format(dateTime),
+            '5/23/2025',
+          );
+        },
+      );
+
+      testWithFormatting(
+        'calendar - formatRange with non-Gregorian calendar',
+        () {
+          final end = DateTime(2025, 6, 20, 16, 45);
+          expect(
+            DateTimeFormat.yearMonthDay(locale: Locale.parse('en-US'))
+                .withCalendar(Calendar.traditionalChinese)
+                .formatRange(dateTime, end),
+            matches(r'^5/23/2025\s*[–-]\s*5/25/2025$'),
+          );
+          // Multi-day time formatRange must not leak the locale's non-Gregorian
+          // calendar on web without calling `.withCalendar()`.
+          expect(
+            DateTimeFormat.time(locale: Locale.parse('en-US-u-ca-japanese'))
+                .formatRange(dateTime, end),
+            isNot(contains('R')),
+          );
+        },
+      );
+
+      testWithFormatting(
+        'default ignores the calendar preferred by the locale',
+        () {
+          // th-TH prefers the Buddhist calendar, fa-IR the Persian calendar.
+          final thai = DateTimeFormat.yearMonthDay(
+            locale: Locale.parse('th-TH'),
+            yearStyle: YearStyle.full,
+          );
+          expect(thai.format(dateTime), contains('2025'));
+          expect(thai.withCalendar().format(dateTime), contains('2568'));
+          expect(
+            thai.withCalendar(Calendar.gregorian).format(dateTime),
+            contains('2025'),
+          );
+
+          final persian = DateTimeFormat.yearMonthDay(
+            locale: Locale.parse('fa-IR'),
+            yearStyle: YearStyle.full,
+          );
+          expect(persian.format(dateTime), contains('۲۰۲۵'));
+          expect(persian.withCalendar().format(dateTime), contains('۱۴۰۴'));
+        },
+      );
+
+      testWithFormatting('withCalendar works for all formatters', () {
+        final locale = Locale.parse('en-US');
+        final withYear = <DateTimeFormatterStandalone>[
+          DateTimeFormat.year(locale: locale, yearStyle: YearStyle.full),
+          DateTimeFormat.yearMonth(locale: locale, yearStyle: YearStyle.full),
+          DateTimeFormat.yearMonthDay(
+            locale: locale,
+            yearStyle: YearStyle.full,
+          ),
+          DateTimeFormat.yearMonthDayWeekday(
+            locale: locale,
+            yearStyle: YearStyle.full,
+          ),
+          DateTimeFormat.yearMonthDayTime(
+            locale: locale,
+            yearStyle: YearStyle.full,
+          ),
+          DateTimeFormat.yearMonthDayWeekdayTime(
+            locale: locale,
+            yearStyle: YearStyle.full,
+          ),
+        ];
+        for (final formatter in withYear) {
+          expect(formatter.format(dateTime), contains('2025'));
+          expect(
+            formatter.withCalendar(Calendar.buddhist).format(dateTime),
+            allOf(contains('2568'), isNot(contains('2025'))),
+          );
+        }
+
+        // The Buddhist calendar only differs from the Gregorian one in the
+        // year, so the output of these does not change.
+        final withoutYear = <DateTimeFormatterStandalone>[
+          DateTimeFormat.day(locale: locale),
+          DateTimeFormat.weekday(locale: locale),
+          DateTimeFormat.month(locale: locale),
+          DateTimeFormat.monthDay(locale: locale),
+          DateTimeFormat.monthDayWeekday(locale: locale),
+          DateTimeFormat.monthDayTime(locale: locale),
+          DateTimeFormat.time(locale: locale),
+        ];
+        for (final formatter in withoutYear) {
+          expect(
+            formatter.withCalendar(Calendar.buddhist).format(dateTime),
+            formatter.format(dateTime),
+          );
+        }
+      });
+
+      testWithFormatting('withCalendar is kept by all time zone styles', () {
+        final locale = Locale.parse('en-US');
+        final formatters = [
+          DateTimeFormat.yearMonthDay(
+            locale: locale,
+            yearStyle: YearStyle.full,
+          ),
+          DateTimeFormat.yearMonthDayTime(
+            locale: locale,
+            yearStyle: YearStyle.full,
+          ),
+        ];
+        for (final formatter in formatters) {
+          final buddhist = formatter.withCalendar(Calendar.buddhist);
+          final zoned = [
+            buddhist.withTimeZoneShort(),
+            buddhist.withTimeZoneLong(),
+            buddhist.withTimeZoneShortOffset(),
+            buddhist.withTimeZoneLongOffset(),
+            buddhist.withTimeZoneShortGeneric(),
+            buddhist.withTimeZoneLongGeneric(),
+          ];
+          for (final zonedFormatter in zoned) {
+            expect(
+              zonedFormatter.format(dateTime, 'Europe/Berlin'),
+              allOf(contains('2568'), isNot(contains('2025'))),
+            );
+          }
+        }
+      });
+
+      testWithFormatting('formatRange uses the calendar', () {
+        final locale = Locale.parse('en-US');
+        final end = DateTime(2025, 6, 20, 16, 45);
+        final formatters = <DateTimeFormatterStandalone>[
+          DateTimeFormat.year(locale: locale, yearStyle: YearStyle.full),
+          DateTimeFormat.yearMonthDay(
+            locale: locale,
+            yearStyle: YearStyle.full,
+          ),
+          DateTimeFormat.yearMonthDayTime(
+            locale: locale,
+            yearStyle: YearStyle.full,
+          ),
+        ];
+        for (final formatter in formatters) {
+          expect(formatter.formatRange(dateTime, end), contains('2025'));
+          expect(
+            formatter
+                .withCalendar(Calendar.buddhist)
+                .formatRange(dateTime, end),
+            allOf(contains('2568'), isNot(contains('2025'))),
+          );
+        }
+      });
     });
 
     group('numberingSystem', () {

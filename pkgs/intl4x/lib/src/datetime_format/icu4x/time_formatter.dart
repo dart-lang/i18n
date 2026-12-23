@@ -58,6 +58,10 @@ class TimeFormatterX extends FormatterImpl {
     return rangeFormatter.format(startTime, endTime);
   }
 
+  /// Times do not depend on the calendar.
+  @override
+  DateTimeFormatter withCalendar([Calendar? calendar]) => this;
+
   @override
   TimeFormatterZonedX withTimeZoneShort() => TimeFormatterZonedX.short(this);
 

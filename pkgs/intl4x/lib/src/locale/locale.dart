@@ -64,9 +64,6 @@ abstract class Locale {
     }
   }
 
-  /// Returns a new `Locale` with the given `calendar`.
-  Locale withCalendar(Calendar calendar);
-
   /// Returns a new `Locale` with the given [system].
   Locale withNumberingSystem(NumberingSystem system);
 

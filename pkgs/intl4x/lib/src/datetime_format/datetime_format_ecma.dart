@@ -16,6 +16,7 @@ DateTimeFormatImpl getDateTimeFormatterECMA(Locale locale, Null options) =>
 
 extension type _DateTimeJSOptions(JSObject _options) {
   _DateTimeJSOptions.from({
+    String? calendar,
     YearStyle? yearStyle,
     _TimeStyle? year,
     _MonthStyle? month,
@@ -26,6 +27,7 @@ extension type _DateTimeJSOptions(JSObject _options) {
     Style? weekday,
     int? fractionalSecondDigits,
   }) : _options = _optionsFrom(
+         calendar: calendar,
          yearStyle: yearStyle,
          year: year,
          month: month,
@@ -45,6 +47,7 @@ extension type _DateTimeJSOptions(JSObject _options) {
       );
 
   static JSObject _optionsFrom({
+    String? calendar,
     YearStyle? yearStyle,
     _TimeStyle? year,
     _MonthStyle? month,
@@ -62,6 +65,7 @@ extension type _DateTimeJSOptions(JSObject _options) {
             // so the output is exactly those fields, independent of the local
             // time zone and its DST transitions. `withTimeZone` overrides this.
             'timeZone': 'UTC',
+            'calendar': ?calendar,
             if (weekday != null) 'weekday': weekday.name,
             if (yearStyle == YearStyle.withEra) 'era': Style.short.name,
             if (year != null) 'year': year.jsName,
@@ -104,17 +108,20 @@ enum _MonthStyle {
 class _FormatterStandaloneECMA extends FormatterStandaloneImpl {
   final Locale locale;
   final DateTimeFormatImpl impl;
-  final _DateTimeFormat dateTimeFormat;
+  final _DateTimeJSOptions Function(String? calendar) _optionsJS;
+  final String? calendar;
 
   _FormatterStandaloneECMA._(
     this.impl,
-    _DateTimeJSOptions _optionsJS,
-    this.locale,
-  ) : dateTimeFormat = _DateTimeFormat(
-        [locale.toLanguageTag().toJS].toJS,
-        _optionsJS,
-      ),
-      super(impl);
+    this._optionsJS,
+    this.locale, {
+    this.calendar = 'gregory',
+  }) : super(impl);
+
+  late final _DateTimeFormat dateTimeFormat = _DateTimeFormat(
+    [locale.toLanguageTag().toJS].toJS,
+    _optionsJS(calendar),
+  );
 
   @override
   String formatInternal(DateTime datetime) =>
@@ -123,29 +130,41 @@ class _FormatterStandaloneECMA extends FormatterStandaloneImpl {
   @override
   String formatRangeInternal(DateTime start, DateTime end) =>
       dateTimeFormat.formatRange(start.jsUtc, end.jsUtc);
+
+  @override
+  DateTimeFormatterStandalone withCalendar([Calendar? calendar]) =>
+      _FormatterStandaloneECMA._(
+        impl,
+        _optionsJS,
+        locale,
+        calendar: calendar?.jsName,
+      );
 }
 
 class _FormatterECMA extends FormatterImpl {
   final Locale locale;
-  final _DateTimeJSOptions Function(bool omitMinute) _optionsJS;
+  final _DateTimeJSOptions Function(bool omitMinute, String? calendar)
+  _optionsJS;
   final DateTimeFormatImpl impl;
   final bool minuteOptional;
+  final String? calendar;
 
   _FormatterECMA._(
     this.impl,
     this._optionsJS,
     this.locale, {
     this.minuteOptional = false,
+    this.calendar = 'gregory',
   }) : super(impl);
 
   late final _DateTimeFormat _dateTimeFormat = _DateTimeFormat(
     [locale.toLanguageTag().toJS].toJS,
-    _optionsJS(false),
+    _optionsJS(false, calendar),
   );
 
   late final _DateTimeFormat _dateTimeFormatWithoutMinute = _DateTimeFormat(
     [locale.toLanguageTag().toJS].toJS,
-    _optionsJS(true),
+    _optionsJS(true, calendar),
   );
 
   late final bool _is12Hour = _dateTimeFormat.resolvedOptions().hour12 ?? false;
@@ -166,6 +185,15 @@ class _FormatterECMA extends FormatterImpl {
               ? _dateTimeFormatWithoutMinute
               : _dateTimeFormat)
           .formatRange(start.jsUtc, end.jsUtc);
+
+  @override
+  DateTimeFormatter withCalendar([Calendar? calendar]) => _FormatterECMA._(
+    impl,
+    _optionsJS,
+    locale,
+    minuteOptional: minuteOptional,
+    calendar: calendar?.jsName,
+  );
 
   @override
   ZonedDateTimeFormatter withTimeZoneLong() =>
@@ -211,7 +239,7 @@ class _FormatterZonedECMA extends FormatterZonedImpl {
     return _DateTimeFormat(
       localeJS,
       formatter
-          ._optionsJS(formatter._shouldOmitMinute(datetime))
+          ._optionsJS(formatter._shouldOmitMinute(datetime), formatter.calendar)
           .withTimeZone(timeZoneType, timeZone),
     );
   }
@@ -260,14 +288,18 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
   FormatterImpl d({DateTimeAlignment? alignment, DateTimeLength? length}) =>
       _FormatterECMA._(
         this,
-        (_) => _DateTimeJSOptions.from(day: _dayStyleD(alignment)),
+        (_, calendar) => _DateTimeJSOptions.from(
+          calendar: calendar,
+          day: _dayStyleD(alignment),
+        ),
         locale,
       );
 
   @override
   FormatterImpl e({DateTimeLength? length}) => _FormatterECMA._(
     this,
-    (_) => _DateTimeJSOptions.from(weekday: _weekday(length)),
+    (_, calendar) =>
+        _DateTimeJSOptions.from(calendar: calendar, weekday: _weekday(length)),
     locale,
   );
 
@@ -278,7 +310,10 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     bool standalone = true,
   }) => _FormatterStandaloneECMA._(
     this,
-    _DateTimeJSOptions.from(month: _monthStyle(alignment, length)),
+    (calendar) => _DateTimeJSOptions.from(
+      calendar: calendar,
+      month: _monthStyle(alignment, length),
+    ),
     locale,
   );
 
@@ -286,7 +321,8 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
   FormatterImpl md({DateTimeAlignment? alignment, DateTimeLength? length}) =>
       _FormatterECMA._(
         this,
-        (_) => _DateTimeJSOptions.from(
+        (_, calendar) => _DateTimeJSOptions.from(
+          calendar: calendar,
           month: _monthStyle(alignment, length),
           day: _dayStyle(alignment, length),
         ),
@@ -297,7 +333,8 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
   FormatterImpl mde({DateTimeAlignment? alignment, DateTimeLength? length}) =>
       _FormatterECMA._(
         this,
-        (_) => _DateTimeJSOptions.from(
+        (_, calendar) => _DateTimeJSOptions.from(
+          calendar: calendar,
           month: _monthStyle(alignment, length),
           day: _dayStyle(alignment, length),
           weekday: _weekday(length),
@@ -312,7 +349,8 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     TimePrecision? timePrecision,
   }) => _FormatterECMA._(
     this,
-    (omitMinute) => _DateTimeJSOptions.from(
+    (omitMinute, calendar) => _DateTimeJSOptions.from(
+      calendar: calendar,
       hour: _dayStyleD(alignment),
       minute: _style(
         timePrecision,
@@ -333,7 +371,8 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     YearStyle? yearStyle,
   }) => _FormatterStandaloneECMA._(
     this,
-    _DateTimeJSOptions.from(
+    (calendar) => _DateTimeJSOptions.from(
+      calendar: calendar,
       year: _yearStyle(length, alignment, yearStyle),
       yearStyle: yearStyle,
     ),
@@ -347,7 +386,8 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     YearStyle? yearStyle,
   }) => _FormatterECMA._(
     this,
-    (_) => _DateTimeJSOptions.from(
+    (_, calendar) => _DateTimeJSOptions.from(
+      calendar: calendar,
       year: _yearStyle(length, alignment, yearStyle),
       yearStyle: yearStyle,
       month: _monthStyle(alignment, length),
@@ -362,7 +402,8 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     YearStyle? yearStyle,
   }) => _FormatterECMA._(
     this,
-    (_) => _DateTimeJSOptions.from(
+    (_, calendar) => _DateTimeJSOptions.from(
+      calendar: calendar,
       year: _yearStyle(length, alignment, yearStyle),
       yearStyle: yearStyle,
       month: _monthStyle(alignment, length),
@@ -378,7 +419,8 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     YearStyle? yearStyle,
   }) => _FormatterECMA._(
     this,
-    (_) => _DateTimeJSOptions.from(
+    (_, calendar) => _DateTimeJSOptions.from(
+      calendar: calendar,
       year: _yearStyle(length, alignment, yearStyle),
       yearStyle: yearStyle,
       month: _monthStyle(alignment, length),
@@ -395,7 +437,8 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     TimePrecision? timePrecision,
   }) => _FormatterECMA._(
     this,
-    (omitMinute) => _DateTimeJSOptions.from(
+    (omitMinute, calendar) => _DateTimeJSOptions.from(
+      calendar: calendar,
       hour: _dayStyleD(alignment),
       minute: _style(
         timePrecision,
@@ -419,7 +462,8 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     YearStyle? yearStyle,
   }) => _FormatterECMA._(
     this,
-    (omitMinute) => _DateTimeJSOptions.from(
+    (omitMinute, calendar) => _DateTimeJSOptions.from(
+      calendar: calendar,
       hour: _dayStyleD(alignment),
       minute: _style(
         timePrecision,
@@ -445,7 +489,8 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     YearStyle? yearStyle,
   }) => _FormatterECMA._(
     this,
-    (omitMinute) => _DateTimeJSOptions.from(
+    (omitMinute, calendar) => _DateTimeJSOptions.from(
+      calendar: calendar,
       hour: _dayStyleD(alignment),
       minute: _style(
         timePrecision,

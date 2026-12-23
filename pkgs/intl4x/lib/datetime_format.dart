@@ -31,6 +31,9 @@
 /// * [DateTimeFormatter.withTimeZoneLongOffset]
 /// * [DateTimeFormatter.withTimeZoneShortGeneric]
 /// * [DateTimeFormatter.withTimeZoneLongGeneric]
+///
+/// Formatters use the Gregorian calendar by default. Use
+/// [DateTimeFormatter.withCalendar] to format in another calendar.
 library;
 
 import 'src/datetime_format/datetime_format.dart' show DateTimeFormat;

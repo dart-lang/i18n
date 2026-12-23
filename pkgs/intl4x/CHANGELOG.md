@@ -1,5 +1,14 @@
 ## 2.0.0-wip
 
+- **Breaking**: `DateTimeFormat` now uses the Gregorian calendar by default, so
+  that the non-Gregorian calendars can be tree-shaken on native platforms. This
+  changes the output for locales which prefer another calendar, such as
+  `th-TH`, `fa-IR`, or a locale with a `-u-ca-` extension like
+  `en-US-u-ca-japanese`, which `Locale.system` can also return. Chain
+  `.withCalendar()` on a formatter to use the calendar of the locale, or
+  `.withCalendar(calendar)` to use a specific one.
+- **Breaking**: Remove `Locale.withCalendar`; pass the calendar to
+  `DateTimeFormatter.withCalendar` instead.
 - **Breaking**: Split `DisplayNames` into typed `DisplayNames.locale(...)` and
   `DisplayNames.region(...)` constructors returning `DisplayNames<T>` with a
   single `.of(T)` method. This avoids eagerly instantiating both ICU4X
