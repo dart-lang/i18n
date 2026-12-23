@@ -144,6 +144,10 @@ abstract class FormatterZonedImpl extends ZonedDateTimeFormatter {
 
 /// A base class for formatters that can format a [DateTime] into a string.
 ///
+/// Formatters use the Gregorian calendar by default, even if the locale
+/// prefers another calendar. Call [withCalendar] to format in the calendar of
+/// the locale or in a specific calendar.
+///
 /// Most formatters are [DateTimeFormatter]s that can also format with time zone
 /// information. Only the formatters for year and month are standalone and do
 /// not support time zones, returning [DateTimeFormatterStandalone].
@@ -159,6 +163,25 @@ sealed class DateTimeFormatterStandalone {
   /// to the formatter's configured locale and options.
   @experimental
   String formatRange(DateTime start, DateTime end);
+
+  /// Returns a formatter that uses [calendar], or the calendar of the locale
+  /// if [calendar] is `null`, instead of the default Gregorian calendar.
+  ///
+  /// The calendar of the locale is the one set by its `-u-ca-` Unicode
+  /// extension, as in `en-US-u-ca-japanese`, or else the calendar preferred in
+  /// its region, such as the Buddhist calendar for `th-TH` or the Persian
+  /// calendar for `fa-IR`.
+  ///
+  /// Example:
+  /// {@example ../../../example/docs/datetime_format.dart#with_calendar}
+  ///
+  /// Calling this method anywhere in a program keeps the code and data for all
+  /// non-Gregorian calendars in native builds, no matter which [calendar] is
+  /// passed.
+  ///
+  /// When also formatting a time zone, chain [withCalendar] before calling a
+  /// `withTimeZone*` method.
+  DateTimeFormatterStandalone withCalendar([Calendar? calendar]);
 }
 
 /// Formatters that can format a [DateTime] with time zone information.
@@ -169,6 +192,9 @@ sealed class DateTimeFormatterStandalone {
 /// Example:
 /// {@example ../../../example/docs/datetime_format.dart#year_month_day}
 sealed class DateTimeFormatter extends DateTimeFormatterStandalone {
+  @override
+  DateTimeFormatter withCalendar([Calendar? calendar]);
+
   /// Returns a [ZonedDateTimeFormatter] that formats the datetime with a
   /// short time zone name.
   ZonedDateTimeFormatter withTimeZoneShort();

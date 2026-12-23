@@ -139,4 +139,25 @@ void main() {
     );
     // #endregion time
   }
+  {
+    // #region with_calendar
+    final date = DateTime(2025, 6, 18);
+    final formatter = DateTimeFormat.yearMonthDay(
+      locale: Locale.parse('th-TH'),
+      yearStyle: YearStyle.full,
+    );
+    // Gregorian by default, although `th-TH` prefers the Buddhist calendar.
+    expect(formatter.format(date), '18/6/2025');
+    // The calendar of the locale.
+    expect(formatter.withCalendar().format(date), '18/6/2568');
+    // A specific calendar.
+    expect(
+      DateTimeFormat.yearMonthDay(
+        locale: Locale.parse('en-US'),
+        length: DateTimeLength.long,
+      ).withCalendar(Calendar.japanese).format(date),
+      'June 18, 7 Reiwa',
+    );
+    // #endregion with_calendar
+  }
 }

@@ -16,6 +16,7 @@ DateTimeFormatImpl getDateTimeFormatterECMA(Locale locale, Null options) =>
 
 extension type _DateTimeJSOptions(JSObject _options) {
   _DateTimeJSOptions.from({
+    String? calendar,
     YearStyle? yearStyle,
     _YearVariant yearVariant = _YearVariant.standard,
     _TimeStyle? year,
@@ -27,6 +28,7 @@ extension type _DateTimeJSOptions(JSObject _options) {
     Style? weekday,
     int? fractionalSecondDigits,
   }) : _options = _optionsFrom(
+         calendar: calendar,
          yearStyle: yearStyle,
          yearVariant: yearVariant,
          year: year,
@@ -47,6 +49,7 @@ extension type _DateTimeJSOptions(JSObject _options) {
       );
 
   static JSObject _optionsFrom({
+    String? calendar,
     YearStyle? yearStyle,
     _YearVariant yearVariant = _YearVariant.standard,
     _TimeStyle? year,
@@ -65,6 +68,7 @@ extension type _DateTimeJSOptions(JSObject _options) {
             // so the output is exactly those fields, independent of the local
             // time zone and its DST transitions. `withTimeZone` overrides this.
             'timeZone': 'UTC',
+            'calendar': ?calendar,
             if (weekday != null) 'weekday': weekday.name,
             if (year != null &&
                 (yearStyle == YearStyle.withEra ||
@@ -128,28 +132,24 @@ enum _YearVariant {
   fullYearWithEra,
 }
 
-/// The [_YearVariant] needed to disambiguate [year] for a formatter with
-/// the given [yearStyle] whose base year style is two-digit if
-/// [twoDigitYear] is true. For a range, pass [endYear] as well so the more
-/// explicit variant disambiguates both ends. Formatters without a year
-/// ([hasYear] is false) always use the standard variant; [hasYear] is
-/// separate from `yearStyle != null`, as a null [yearStyle] means
-/// [YearStyle.auto].
+/// The [_YearVariant] needed to disambiguate [year] when [disambiguateYear] is
+/// true (a Gregorian-calendar formatter with a year and without
+/// [YearStyle.withEra]), whose base year style is two-digit if [twoDigitYear]
+/// is true. For a range, pass [endYear] as well so the more explicit variant
+/// disambiguates both ends.
 _YearVariant _yearVariantFor(
-  bool hasYear,
-  YearStyle? yearStyle,
+  bool disambiguateYear,
   bool twoDigitYear,
   int year, [
   int? endYear,
 ]) {
-  if (!hasYear || yearStyle == YearStyle.withEra) {
-    // No year to disambiguate, or the era is always shown already.
+  if (!disambiguateYear) {
     return _YearVariant.standard;
   }
   if (year < 1000 || (endYear != null && endYear < 1000)) {
     return _YearVariant.fullYearWithEra;
   }
-  bool outsideTwoDigitRange(int year) => year < 1950 || year > 2049;
+  bool outsideTwoDigitRange(int y) => y < 1950 || y > 2049;
   if (twoDigitYear &&
       (outsideTwoDigitRange(year) ||
           (endYear != null && outsideTwoDigitRange(endYear)))) {
@@ -161,10 +161,12 @@ _YearVariant _yearVariantFor(
 class _FormatterStandaloneECMA extends FormatterStandaloneImpl {
   final Locale locale;
   final DateTimeFormatImpl impl;
-  final _DateTimeJSOptions Function(_YearVariant yearVariant) _optionsJS;
+  final _DateTimeJSOptions Function(String? calendar, _YearVariant yearVariant)
+  _optionsJS;
   final bool hasYear;
   final YearStyle? yearStyle;
   final bool twoDigitYear;
+  final String? calendar;
 
   _FormatterStandaloneECMA._(
     this.impl,
@@ -173,12 +175,23 @@ class _FormatterStandaloneECMA extends FormatterStandaloneImpl {
     this.hasYear = false,
     this.yearStyle,
     this.twoDigitYear = false,
+    this.calendar = 'gregory',
   }) : super(impl);
 
   final _dateTimeFormats = <_YearVariant, _DateTimeFormat>{};
 
+  late final bool _disambiguateYear =
+      hasYear &&
+      yearStyle != YearStyle.withEra &&
+      (calendar == 'gregory' ||
+          (calendar == null &&
+              _formatForVariant(_YearVariant.standard)
+                      .resolvedOptions()
+                      .calendar ==
+                  'gregory'));
+
   _DateTimeFormat _formatFor(int year, [int? endYear]) => _formatForVariant(
-    _yearVariantFor(hasYear, yearStyle, twoDigitYear, year, endYear),
+    _yearVariantFor(_disambiguateYear, twoDigitYear, year, endYear),
   );
 
   _DateTimeFormat _formatForVariant(_YearVariant variant) =>
@@ -186,7 +199,7 @@ class _FormatterStandaloneECMA extends FormatterStandaloneImpl {
         variant,
         () => _DateTimeFormat(
           [locale.toLanguageTag().toJS].toJS,
-          _optionsJS(variant),
+          _optionsJS(calendar, variant),
         ),
       );
 
@@ -197,17 +210,34 @@ class _FormatterStandaloneECMA extends FormatterStandaloneImpl {
   @override
   String formatRangeInternal(DateTime start, DateTime end) =>
       _formatFor(start.year, end.year).formatRange(start.jsUtc, end.jsUtc);
+
+  @override
+  DateTimeFormatterStandalone withCalendar([Calendar? calendar]) =>
+      _FormatterStandaloneECMA._(
+        impl,
+        _optionsJS,
+        locale,
+        hasYear: hasYear,
+        yearStyle: yearStyle,
+        twoDigitYear: twoDigitYear,
+        calendar: calendar?.jsName,
+      );
 }
 
 class _FormatterECMA extends FormatterImpl {
   final Locale locale;
-  final _DateTimeJSOptions Function(bool omitMinute, _YearVariant yearVariant)
+  final _DateTimeJSOptions Function(
+    bool omitMinute,
+    String? calendar,
+    _YearVariant yearVariant,
+  )
   _optionsJS;
   final DateTimeFormatImpl impl;
   final bool minuteOptional;
   final bool hasYear;
   final YearStyle? yearStyle;
   final bool twoDigitYear;
+  final String? calendar;
 
   _FormatterECMA._(
     this.impl,
@@ -217,14 +247,26 @@ class _FormatterECMA extends FormatterImpl {
     this.hasYear = false,
     this.yearStyle,
     this.twoDigitYear = false,
+    this.calendar = 'gregory',
   }) : super(impl);
 
   final _dateTimeFormats = <(bool, _YearVariant), _DateTimeFormat>{};
 
+  late final bool _disambiguateYear =
+      hasYear &&
+      yearStyle != YearStyle.withEra &&
+      (calendar == 'gregory' ||
+          (calendar == null &&
+              _formatForVariant(
+                    false,
+                    _YearVariant.standard,
+                  ).resolvedOptions().calendar ==
+                  'gregory'));
+
   _DateTimeFormat _formatFor(bool omitMinute, int year, [int? endYear]) =>
       _formatForVariant(
         omitMinute,
-        _yearVariantFor(hasYear, yearStyle, twoDigitYear, year, endYear),
+        _yearVariantFor(_disambiguateYear, twoDigitYear, year, endYear),
       );
 
   _DateTimeFormat _formatForVariant(bool omitMinute, _YearVariant variant) =>
@@ -232,7 +274,7 @@ class _FormatterECMA extends FormatterImpl {
         (omitMinute, variant),
         () => _DateTimeFormat(
           [locale.toLanguageTag().toJS].toJS,
-          _optionsJS(omitMinute, variant),
+          _optionsJS(omitMinute, calendar, variant),
         ),
       );
 
@@ -258,6 +300,18 @@ class _FormatterECMA extends FormatterImpl {
     start.year,
     end.year,
   ).formatRange(start.jsUtc, end.jsUtc);
+
+  @override
+  DateTimeFormatter withCalendar([Calendar? calendar]) => _FormatterECMA._(
+    impl,
+    _optionsJS,
+    locale,
+    minuteOptional: minuteOptional,
+    hasYear: hasYear,
+    yearStyle: yearStyle,
+    twoDigitYear: twoDigitYear,
+    calendar: calendar?.jsName,
+  );
 
   @override
   ZonedDateTimeFormatter withTimeZoneLong() =>
@@ -305,9 +359,9 @@ class _FormatterZonedECMA extends FormatterZonedImpl {
       formatter
           ._optionsJS(
             formatter._shouldOmitMinute(datetime),
+            formatter.calendar,
             _yearVariantFor(
-              formatter.hasYear,
-              formatter.yearStyle,
+              formatter._disambiguateYear,
               formatter.twoDigitYear,
               datetime.year,
             ),
@@ -360,14 +414,18 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
   FormatterImpl d({DateTimeAlignment? alignment, DateTimeLength? length}) =>
       _FormatterECMA._(
         this,
-        (_, _) => _DateTimeJSOptions.from(day: _dayStyleD(alignment)),
+        (_, calendar, _) => _DateTimeJSOptions.from(
+          calendar: calendar,
+          day: _dayStyleD(alignment),
+        ),
         locale,
       );
 
   @override
   FormatterImpl e({DateTimeLength? length}) => _FormatterECMA._(
     this,
-    (_, _) => _DateTimeJSOptions.from(weekday: _weekday(length)),
+    (_, calendar, _) =>
+        _DateTimeJSOptions.from(calendar: calendar, weekday: _weekday(length)),
     locale,
   );
 
@@ -378,7 +436,10 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     bool standalone = true,
   }) => _FormatterStandaloneECMA._(
     this,
-    (_) => _DateTimeJSOptions.from(month: _monthStyle(alignment, length)),
+    (calendar, _) => _DateTimeJSOptions.from(
+      calendar: calendar,
+      month: _monthStyle(alignment, length),
+    ),
     locale,
   );
 
@@ -386,7 +447,8 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
   FormatterImpl md({DateTimeAlignment? alignment, DateTimeLength? length}) =>
       _FormatterECMA._(
         this,
-        (_, _) => _DateTimeJSOptions.from(
+        (_, calendar, _) => _DateTimeJSOptions.from(
+          calendar: calendar,
           month: _monthStyle(alignment, length),
           day: _dayStyle(alignment, length),
         ),
@@ -397,7 +459,8 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
   FormatterImpl mde({DateTimeAlignment? alignment, DateTimeLength? length}) =>
       _FormatterECMA._(
         this,
-        (_, _) => _DateTimeJSOptions.from(
+        (_, calendar, _) => _DateTimeJSOptions.from(
+          calendar: calendar,
           month: _monthStyle(alignment, length),
           day: _dayStyle(alignment, length),
           weekday: _weekday(length),
@@ -412,7 +475,8 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     TimePrecision? timePrecision,
   }) => _FormatterECMA._(
     this,
-    (omitMinute, _) => _DateTimeJSOptions.from(
+    (omitMinute, calendar, _) => _DateTimeJSOptions.from(
+      calendar: calendar,
       hour: _dayStyleD(alignment),
       minute: _style(
         timePrecision,
@@ -433,7 +497,8 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     YearStyle? yearStyle,
   }) => _FormatterStandaloneECMA._(
     this,
-    (yearVariant) => _DateTimeJSOptions.from(
+    (calendar, yearVariant) => _DateTimeJSOptions.from(
+      calendar: calendar,
       year: _yearStyle(length, alignment, yearStyle),
       yearStyle: yearStyle,
       yearVariant: yearVariant,
@@ -451,7 +516,8 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     YearStyle? yearStyle,
   }) => _FormatterECMA._(
     this,
-    (_, yearVariant) => _DateTimeJSOptions.from(
+    (_, calendar, yearVariant) => _DateTimeJSOptions.from(
+      calendar: calendar,
       year: _yearStyle(length, alignment, yearStyle),
       yearStyle: yearStyle,
       yearVariant: yearVariant,
@@ -470,7 +536,8 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     YearStyle? yearStyle,
   }) => _FormatterECMA._(
     this,
-    (_, yearVariant) => _DateTimeJSOptions.from(
+    (_, calendar, yearVariant) => _DateTimeJSOptions.from(
+      calendar: calendar,
       year: _yearStyle(length, alignment, yearStyle),
       yearStyle: yearStyle,
       yearVariant: yearVariant,
@@ -490,7 +557,8 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     YearStyle? yearStyle,
   }) => _FormatterECMA._(
     this,
-    (_, yearVariant) => _DateTimeJSOptions.from(
+    (_, calendar, yearVariant) => _DateTimeJSOptions.from(
+      calendar: calendar,
       year: _yearStyle(length, alignment, yearStyle),
       yearStyle: yearStyle,
       yearVariant: yearVariant,
@@ -511,7 +579,8 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     TimePrecision? timePrecision,
   }) => _FormatterECMA._(
     this,
-    (omitMinute, _) => _DateTimeJSOptions.from(
+    (omitMinute, calendar, _) => _DateTimeJSOptions.from(
+      calendar: calendar,
       hour: _dayStyleD(alignment),
       minute: _style(
         timePrecision,
@@ -535,7 +604,8 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     YearStyle? yearStyle,
   }) => _FormatterECMA._(
     this,
-    (omitMinute, yearVariant) => _DateTimeJSOptions.from(
+    (omitMinute, calendar, yearVariant) => _DateTimeJSOptions.from(
+      calendar: calendar,
       hour: _dayStyleD(alignment),
       minute: _style(
         timePrecision,
@@ -565,7 +635,8 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     YearStyle? yearStyle,
   }) => _FormatterECMA._(
     this,
-    (omitMinute, yearVariant) => _DateTimeJSOptions.from(
+    (omitMinute, calendar, yearVariant) => _DateTimeJSOptions.from(
+      calendar: calendar,
       hour: _dayStyleD(alignment),
       minute: _style(
         timePrecision,
@@ -738,6 +809,7 @@ extension type _DateTimeFormat._(JSObject _) implements JSObject {
 
 extension type _ResolvedDateTimeOptions._(JSObject _) implements JSObject {
   external bool? get hour12;
+  external String? get calendar;
 }
 
 @JS()

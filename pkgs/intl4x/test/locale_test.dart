@@ -32,10 +32,7 @@ void main() {
       expect(mixed, equals(Locale.parse('zh-Hans-CN')));
 
       final withExtension = Locale.parse('en_US_u_ca_buddhist');
-      expect(
-        withExtension,
-        equals(Locale.parse('en-US').withCalendar(Calendar.buddhist)),
-      );
+      expect(withExtension, equals(Locale.parse('en-US-u-ca-buddhist')));
     });
 
     test('parse throws FormatException on invalid input', () {
@@ -76,11 +73,6 @@ void main() {
     test('toLanguageTag', () {
       final locale = Locale.parse('de-DE');
       expect(locale.toLanguageTag(), 'de-DE');
-    });
-
-    test('withCalendar', () {
-      final locale = Locale.parse('en-US').withCalendar(Calendar.buddhist);
-      expect(locale.toLanguageTag(), 'en-US-u-ca-buddhist');
     });
 
     test('withNumberingSystem', () {
