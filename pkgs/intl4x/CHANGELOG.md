@@ -1,5 +1,12 @@
-## 1.1.1-wip
+## 2.0.0-wip
 
+- **Breaking**: Split `DisplayNames` into typed `DisplayNames.locale(...)` and
+  `DisplayNames.region(...)` constructors returning `DisplayNames<T>` with a
+  single `.of(T)` method. This avoids eagerly instantiating both ICU4X
+  formatters (improving native tree-shaking), caches `Intl.DisplayNames`
+  instances on web, fixes region fallback on native platforms returning an
+  empty string instead of the region code, and removes unused `DisplayType` and
+  unsupported `Fallback` from the public API.
 - Fix zoned `DateTimeFormat.time` and date-only formatters on native platforms
   ignoring the date or time of day when resolving time zone names.
 

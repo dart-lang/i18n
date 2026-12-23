@@ -8,61 +8,70 @@ import '../locale/locale.dart';
 import 'display_names_impl.dart';
 import 'display_names_options.dart';
 
-DisplayNamesImpl getDisplayNamesECMA(
+DisplayNamesImpl<Locale> getLocaleDisplayNamesECMA(
   Locale locale,
-  DisplayNamesOptions options,
-) => _DisplayNamesECMA.tryToBuild(locale, options);
+  LocaleDisplayNamesOptions options,
+) => _DisplayNamesECMA<Locale>(
+  _resolveLocale(locale),
+  options.toJsOptions(),
+  (value) => value.toLanguageTag(),
+);
+
+DisplayNamesImpl<String> getRegionDisplayNamesECMA(
+  Locale locale,
+  RegionDisplayNamesOptions options,
+) => _DisplayNamesECMA<String>(
+  _resolveLocale(locale),
+  options.toJsOptions(),
+  (value) => value,
+);
 
 @JS('Intl.DisplayNames')
-extension type DisplayNames._(JSObject _) implements JSObject {
-  external factory DisplayNames([JSArray<JSString> locales, JSAny options]);
-  external String of(String object);
+extension type _DisplayNamesJS._(JSObject _) implements JSObject {
+  external factory _DisplayNamesJS([JSArray<JSString> locales, JSAny options]);
+  external String? of(String object);
 
   external static JSArray<JSString> supportedLocalesOf(
-    JSArray<JSString> locales, [
-    JSAny options,
-  ]);
+    JSArray<JSString> locales,
+  );
 }
 
-class _DisplayNamesECMA extends DisplayNamesImpl {
-  _DisplayNamesECMA(super.locale, super.options);
+Locale _resolveLocale(Locale locale) {
+  final supportedLocales = _DisplayNamesJS.supportedLocalesOf(
+    [locale.toLanguageTag().toJS].toJS,
+  ).toDart;
+  return supportedLocales.isNotEmpty
+      ? Locale.parse(supportedLocales.first.toDart)
+      : Locale.parse('und');
+}
 
-  static DisplayNamesImpl tryToBuild(
-    Locale locale,
-    DisplayNamesOptions options,
-  ) {
-    final supportedLocales = supportedLocalesOf(locale);
-    return _DisplayNamesECMA(
-      supportedLocales.firstOrNull ?? Locale.parse('und'),
-      options,
-    );
-  }
+class _DisplayNamesECMA<T> extends DisplayNamesImpl<T> {
+  final _DisplayNamesJS _formatter;
+  final String Function(T) _toJsCode;
 
-  static List<Locale> supportedLocalesOf(Locale locale) =>
-      DisplayNames.supportedLocalesOf([locale.toLanguageTag().toJS].toJS).toDart
-          .map((e) => Locale.parse(e.toDart))
-          .toList();
-
-  String of(DisplayNamesOptions options, DisplayType type, String jsName) =>
-      DisplayNames(
+  _DisplayNamesECMA(super.locale, JSAny jsOptions, this._toJsCode)
+    : _formatter = _DisplayNamesJS(
         [locale.toLanguageTag().toJS].toJS,
-        options.toJsOptions(type),
-      ).of(jsName);
+        jsOptions,
+      );
 
   @override
-  String ofLocale(Locale locale) =>
-      of(options, DisplayType.language, locale.toLanguageTag());
-
-  @override
-  String ofRegion(String regionCode) =>
-      of(options, DisplayType.region, regionCode);
+  String of(T value) {
+    final code = _toJsCode(value);
+    return _formatter.of(code) ?? code;
+  }
 }
 
-extension on DisplayNamesOptions {
-  JSAny toJsOptions(DisplayType type) => {
+extension on LocaleDisplayNamesOptions {
+  JSAny toJsOptions() => {
     'style': style.name,
-    'type': type.name,
+    'type': 'language',
     'languageDisplay': languageDisplay.name,
-    'fallback': fallback.name,
+    'fallback': 'code',
   }.jsify()!;
+}
+
+extension on RegionDisplayNamesOptions {
+  JSAny toJsOptions() =>
+      {'style': style.name, 'type': 'region', 'fallback': 'code'}.jsify()!;
 }
