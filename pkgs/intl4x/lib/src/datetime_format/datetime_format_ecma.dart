@@ -66,8 +66,9 @@ extension type _DateTimeJSOptions(JSObject _options) {
             // time zone and its DST transitions. `withTimeZone` overrides this.
             'timeZone': 'UTC',
             if (weekday != null) 'weekday': weekday.name,
-            if (yearStyle == YearStyle.withEra ||
-                yearVariant == _YearVariant.fullYearWithEra)
+            if (year != null &&
+                (yearStyle == YearStyle.withEra ||
+                    yearVariant == _YearVariant.fullYearWithEra))
               'era': Style.short.name,
             if (year != null)
               'year': yearVariant == _YearVariant.standard
@@ -127,23 +128,31 @@ enum _YearVariant {
   fullYearWithEra,
 }
 
-/// The [_YearVariant] needed to disambiguate [years] for a formatter with
+/// The [_YearVariant] needed to disambiguate [year] for a formatter with
 /// the given [yearStyle] whose base year style is two-digit if
-/// [twoDigitYear] is true. For a range, pass both endpoint years so the more
-/// explicit variant disambiguates both ends.
+/// [twoDigitYear] is true. For a range, pass [endYear] as well so the more
+/// explicit variant disambiguates both ends. Formatters without a year
+/// ([hasYear] is false) always use the standard variant; [hasYear] is
+/// separate from `yearStyle != null`, as a null [yearStyle] means
+/// [YearStyle.auto].
 _YearVariant _yearVariantFor(
+  bool hasYear,
   YearStyle? yearStyle,
   bool twoDigitYear,
-  Iterable<int> years,
-) {
-  if (yearStyle == YearStyle.withEra) {
-    // The era is always shown already.
+  int year, [
+  int? endYear,
+]) {
+  if (!hasYear || yearStyle == YearStyle.withEra) {
+    // No year to disambiguate, or the era is always shown already.
     return _YearVariant.standard;
   }
-  if (years.any((year) => year < 1000)) {
+  if (year < 1000 || (endYear != null && endYear < 1000)) {
     return _YearVariant.fullYearWithEra;
   }
-  if (twoDigitYear && years.any((year) => year < 1950 || year > 2049)) {
+  bool outsideTwoDigitRange(int year) => year < 1950 || year > 2049;
+  if (twoDigitYear &&
+      (outsideTwoDigitRange(year) ||
+          (endYear != null && outsideTwoDigitRange(endYear)))) {
     return _YearVariant.fullYear;
   }
   return _YearVariant.standard;
@@ -153,6 +162,7 @@ class _FormatterStandaloneECMA extends FormatterStandaloneImpl {
   final Locale locale;
   final DateTimeFormatImpl impl;
   final _DateTimeJSOptions Function(_YearVariant yearVariant) _optionsJS;
+  final bool hasYear;
   final YearStyle? yearStyle;
   final bool twoDigitYear;
 
@@ -160,30 +170,33 @@ class _FormatterStandaloneECMA extends FormatterStandaloneImpl {
     this.impl,
     this._optionsJS,
     this.locale, {
+    this.hasYear = false,
     this.yearStyle,
     this.twoDigitYear = false,
   }) : super(impl);
 
   final _dateTimeFormats = <_YearVariant, _DateTimeFormat>{};
 
-  _DateTimeFormat _formatFor(Iterable<int> years) {
-    final variant = _yearVariantFor(yearStyle, twoDigitYear, years);
-    return _dateTimeFormats.putIfAbsent(
-      variant,
-      () => _DateTimeFormat(
-        [locale.toLanguageTag().toJS].toJS,
-        _optionsJS(variant),
-      ),
-    );
-  }
+  _DateTimeFormat _formatFor(int year, [int? endYear]) => _formatForVariant(
+    _yearVariantFor(hasYear, yearStyle, twoDigitYear, year, endYear),
+  );
+
+  _DateTimeFormat _formatForVariant(_YearVariant variant) =>
+      _dateTimeFormats.putIfAbsent(
+        variant,
+        () => _DateTimeFormat(
+          [locale.toLanguageTag().toJS].toJS,
+          _optionsJS(variant),
+        ),
+      );
 
   @override
   String formatInternal(DateTime datetime) =>
-      _formatFor([datetime.year]).format(datetime.jsUtc);
+      _formatFor(datetime.year).format(datetime.jsUtc);
 
   @override
   String formatRangeInternal(DateTime start, DateTime end) =>
-      _formatFor([start.year, end.year]).formatRange(start.jsUtc, end.jsUtc);
+      _formatFor(start.year, end.year).formatRange(start.jsUtc, end.jsUtc);
 }
 
 class _FormatterECMA extends FormatterImpl {
@@ -192,6 +205,7 @@ class _FormatterECMA extends FormatterImpl {
   _optionsJS;
   final DateTimeFormatImpl impl;
   final bool minuteOptional;
+  final bool hasYear;
   final YearStyle? yearStyle;
   final bool twoDigitYear;
 
@@ -200,25 +214,34 @@ class _FormatterECMA extends FormatterImpl {
     this._optionsJS,
     this.locale, {
     this.minuteOptional = false,
+    this.hasYear = false,
     this.yearStyle,
     this.twoDigitYear = false,
   }) : super(impl);
 
   final _dateTimeFormats = <(bool, _YearVariant), _DateTimeFormat>{};
 
-  _DateTimeFormat _formatFor(bool omitMinute, Iterable<int> years) {
-    final variant = _yearVariantFor(yearStyle, twoDigitYear, years);
-    return _dateTimeFormats.putIfAbsent(
-      (omitMinute, variant),
-      () => _DateTimeFormat(
-        [locale.toLanguageTag().toJS].toJS,
-        _optionsJS(omitMinute, variant),
-      ),
-    );
-  }
+  _DateTimeFormat _formatFor(bool omitMinute, int year, [int? endYear]) =>
+      _formatForVariant(
+        omitMinute,
+        _yearVariantFor(hasYear, yearStyle, twoDigitYear, year, endYear),
+      );
+
+  _DateTimeFormat _formatForVariant(bool omitMinute, _YearVariant variant) =>
+      _dateTimeFormats.putIfAbsent(
+        (omitMinute, variant),
+        () => _DateTimeFormat(
+          [locale.toLanguageTag().toJS].toJS,
+          _optionsJS(omitMinute, variant),
+        ),
+      );
 
   late final bool _is12Hour =
-      _formatFor(false, const []).resolvedOptions().hour12 ?? false;
+      _formatForVariant(
+        false,
+        _YearVariant.standard,
+      ).resolvedOptions().hour12 ??
+      false;
 
   bool _shouldOmitMinute(DateTime datetime) =>
       minuteOptional && datetime.minute == 0 && _is12Hour;
@@ -226,13 +249,14 @@ class _FormatterECMA extends FormatterImpl {
   @override
   String formatInternal(DateTime datetime) => _formatFor(
     _shouldOmitMinute(datetime),
-    [datetime.year],
+    datetime.year,
   ).format(datetime.jsUtc);
 
   @override
   String formatRangeInternal(DateTime start, DateTime end) => _formatFor(
     _shouldOmitMinute(start) && _shouldOmitMinute(end),
-    [start.year, end.year],
+    start.year,
+    end.year,
   ).formatRange(start.jsUtc, end.jsUtc);
 
   @override
@@ -281,9 +305,12 @@ class _FormatterZonedECMA extends FormatterZonedImpl {
       formatter
           ._optionsJS(
             formatter._shouldOmitMinute(datetime),
-            _yearVariantFor(formatter.yearStyle, formatter.twoDigitYear, [
+            _yearVariantFor(
+              formatter.hasYear,
+              formatter.yearStyle,
+              formatter.twoDigitYear,
               datetime.year,
-            ]),
+            ),
           )
           .withTimeZone(timeZoneType, timeZone),
     );
@@ -412,6 +439,7 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
       yearVariant: yearVariant,
     ),
     locale,
+    hasYear: true,
     yearStyle: yearStyle,
     twoDigitYear: _twoDigitYear(length, alignment, yearStyle),
   );
@@ -430,6 +458,7 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
       month: _monthStyle(alignment, length),
     ),
     locale,
+    hasYear: true,
     yearStyle: yearStyle,
     twoDigitYear: _twoDigitYear(length, alignment, yearStyle),
   );
@@ -449,6 +478,7 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
       day: _dayStyle(alignment, length),
     ),
     locale,
+    hasYear: true,
     yearStyle: yearStyle,
     twoDigitYear: _twoDigitYear(length, alignment, yearStyle),
   );
@@ -469,6 +499,7 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
       weekday: _weekday(length),
     ),
     locale,
+    hasYear: true,
     yearStyle: yearStyle,
     twoDigitYear: _twoDigitYear(length, alignment, yearStyle),
   );
@@ -521,6 +552,7 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     ),
     locale,
     minuteOptional: timePrecision == TimePrecision.minuteOptional,
+    hasYear: true,
     yearStyle: yearStyle,
     twoDigitYear: _twoDigitYear(length, alignment, yearStyle),
   );
@@ -551,6 +583,7 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     ),
     locale,
     minuteOptional: timePrecision == TimePrecision.minuteOptional,
+    hasYear: true,
     yearStyle: yearStyle,
     twoDigitYear: _twoDigitYear(length, alignment, yearStyle),
   );
