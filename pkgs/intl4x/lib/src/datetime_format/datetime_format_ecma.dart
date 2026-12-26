@@ -445,13 +445,13 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
   );
 
   @override
-  FormatterImpl ym({
+  FormatterStandaloneImpl ym({
     DateTimeAlignment? alignment,
     DateTimeLength? length,
     YearStyle? yearStyle,
-  }) => _FormatterECMA._(
+  }) => _FormatterStandaloneECMA._(
     this,
-    (_, yearVariant) => _DateTimeJSOptions.from(
+    (yearVariant) => _DateTimeJSOptions.from(
       year: _yearStyle(length, alignment, yearStyle),
       yearStyle: yearStyle,
       yearVariant: yearVariant,

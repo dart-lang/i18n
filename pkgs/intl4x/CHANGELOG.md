@@ -1,5 +1,9 @@
 ## 2.0.0-wip
 
+- **Breaking**: Change `DateTimeFormat.yearMonth` to return
+  `DateTimeFormatterStandalone` instead of `DateTimeFormatter`, as ICU4X does
+  not support formatting calendar periods (year, month, year-month) with a time
+  zone.
 - Fix `YearStyle.auto` and `YearStyle.full` on web (ECMA) not disambiguating
   years like ICU4X: two-digit years are now only used for 1950 to 2049, and
   the era is shown for years below 1000, including BC years.
