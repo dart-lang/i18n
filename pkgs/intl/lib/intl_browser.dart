@@ -21,6 +21,11 @@ import 'src/web.dart';
 /// the default for internationalization operations in the [Intl.systemLocale]
 /// variable.
 Future<String> findSystemLocale() {
-  Intl.systemLocale = Intl.canonicalizedLocale(window.navigator.language);
+  try {
+    Intl.systemLocale = Intl.canonicalizedLocale(window.navigator.language);
+  } catch (_) {
+    // If browser locale detection fails, keep the existing system locale
+    // instead of throwing during initialization.
+  }
   return Future.value(Intl.systemLocale);
 }
