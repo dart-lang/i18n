@@ -29,9 +29,25 @@ class NumberFormat4X extends NumberFormatImpl {
 
   @override
   String formatImpl(Object number) {
+    if (number is double && !number.isFinite) {
+      return _formatNonFinite(number);
+    }
     final fixedDecimal = _toDecimal(number);
     final format = _formatter.format(fixedDecimal);
     return format;
+  }
+
+  String _formatNonFinite(double number) {
+    if (number.isNaN) {
+      return options.signDisplay == SignDisplay.always ? '+NaN' : 'NaN';
+    }
+    final sign = switch (options.signDisplay) {
+      SignDisplay.never => '',
+      SignDisplay.always ||
+      SignDisplay.exceptZero => number.isNegative ? '-' : '+',
+      SignDisplay.auto || SignDisplay.negative => number.isNegative ? '-' : '',
+    };
+    return '$sign∞';
   }
 
   icu.Decimal _toDecimal(Object number) {
@@ -80,13 +96,24 @@ class NumberFormat4X extends NumberFormatImpl {
       fixedDecimal.padEnd(-minFractionDigits);
     }
     if (maxFractionDigits != null && !(useSignificant ?? false)) {
+      final roundingIncrement = options.digits?.roundingIncrement;
+      final hasIncrement = roundingIncrement != null && roundingIncrement != 1;
       final int position;
-      if (minFractionDigits != null) {
+      if (hasIncrement) {
+        position = -maxFractionDigits;
+      } else if (minFractionDigits != null) {
         position = min(maxFractionPosition, -minFractionDigits);
       } else {
         position = maxFractionPosition;
       }
-      _roundDecimal(fixedDecimal, position);
+      _roundDecimal(fixedDecimal, position, roundingIncrement);
+      if (hasIncrement) {
+        fixedDecimal.trimStart();
+        fixedDecimal.padStart(options.minimumIntegerDigits);
+        if (minFractionDigits != null) {
+          fixedDecimal.padEnd(-minFractionDigits);
+        }
+      }
     }
     if (minSignificantDigits != null &&
         fixedDecimal.length < minSignificantDigits) {
@@ -101,7 +128,11 @@ class NumberFormat4X extends NumberFormatImpl {
     return fixedDecimal;
   }
 
-  void _roundDecimal(icu.Decimal fixedDecimal, int maxSignificantPosition) {
+  void _roundDecimal(
+    icu.Decimal fixedDecimal,
+    int position, [
+    int? roundingIncrement,
+  ]) {
     final mode = switch (options.roundingMode) {
       RoundingMode.ceil => icu.DecimalSignedRoundingMode.ceil,
       RoundingMode.floor => icu.DecimalSignedRoundingMode.floor,
@@ -113,8 +144,37 @@ class NumberFormat4X extends NumberFormatImpl {
       RoundingMode.halfTrunc => icu.DecimalSignedRoundingMode.halfTrunc,
       RoundingMode.halfEven => icu.DecimalSignedRoundingMode.halfEven,
     };
-    fixedDecimal.roundWithMode(maxSignificantPosition, mode);
+    if (roundingIncrement == null || roundingIncrement == 1) {
+      fixedDecimal.roundWithMode(position, mode);
+    } else {
+      final (shift, increment) = _roundingIncrement(roundingIncrement);
+      fixedDecimal.roundWithModeAndIncrement(position + shift, mode, increment);
+    }
   }
+
+  static (int, icu.DecimalRoundingIncrement) _roundingIncrement(int value) =>
+      switch (value) {
+        2 => (0, icu.DecimalRoundingIncrement.multiplesOf2),
+        5 => (0, icu.DecimalRoundingIncrement.multiplesOf5),
+        10 => (1, icu.DecimalRoundingIncrement.multiplesOf1),
+        20 => (1, icu.DecimalRoundingIncrement.multiplesOf2),
+        25 => (0, icu.DecimalRoundingIncrement.multiplesOf25),
+        50 => (1, icu.DecimalRoundingIncrement.multiplesOf5),
+        100 => (2, icu.DecimalRoundingIncrement.multiplesOf1),
+        200 => (2, icu.DecimalRoundingIncrement.multiplesOf2),
+        250 => (1, icu.DecimalRoundingIncrement.multiplesOf25),
+        500 => (2, icu.DecimalRoundingIncrement.multiplesOf5),
+        1000 => (3, icu.DecimalRoundingIncrement.multiplesOf1),
+        2000 => (3, icu.DecimalRoundingIncrement.multiplesOf2),
+        2500 => (2, icu.DecimalRoundingIncrement.multiplesOf25),
+        5000 => (3, icu.DecimalRoundingIncrement.multiplesOf5),
+        _ => throw ArgumentError.value(
+          value,
+          'roundingIncrement',
+          'Must be one of 1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, '
+              '2000, 2500, or 5000',
+        ),
+      };
 }
 
 extension on SignDisplay {

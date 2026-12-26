@@ -295,6 +295,133 @@ void main() {
         ).format(1.25),
         r'$1.3',
       );
+      expect(
+        NumberFormat.currency(
+          locale: Locale.parse('en-US'),
+          currency: 'JPY',
+          digits: const Digits.withFractionDigits(maximum: 3),
+        ).format(100),
+        '¥100',
+      );
+      expect(
+        NumberFormat.currency(
+          locale: Locale.parse('en-US'),
+          currency: 'KWD',
+          digits: const Digits.withFractionDigits(maximum: 4),
+        ).format(100.25),
+        matches(r'^KWD\s100\.250$'),
+      );
     });
   }, tags: ['icu4xUnimplemented']);
+
+  group('roundingIncrement', () {
+    const expected = {
+      1: '12.35',
+      2: '12.34',
+      5: '12.35',
+      10: '12.30',
+      20: '12.40',
+      25: '12.25',
+      50: '12.50',
+      100: '12.00',
+      200: '12.00',
+      250: '12.50',
+      500: '10.00',
+      1000: '10.00',
+      2000: '20.00',
+      2500: '0.00',
+      5000: '0.00',
+    };
+
+    testWithFormatting('all ECMA-402 rounding increments', () {
+      for (final MapEntry(key: increment, value: formatted)
+          in expected.entries) {
+        final nf = NumberFormat(
+          locale: Locale.parse('en-US'),
+          digits: Digits.withFractionDigits(
+            minimum: 2,
+            maximum: 2,
+            roundingIncrement: increment,
+          ),
+        );
+        expect(nf.format(12.345), formatted, reason: 'increment=$increment');
+      }
+      expect(
+        NumberFormat(
+          locale: Locale.parse('en-US'),
+          digits: const Digits.withFractionDigits(
+            minimum: 0,
+            maximum: 0,
+            roundingIncrement: 5,
+          ),
+        ).format(12),
+        '10',
+      );
+    });
+  });
+
+  group('non-finite doubles', () {
+    testWithFormatting('NaN, Infinity, and -Infinity with SignDisplay', () {
+      final en = Locale.parse('en-US');
+      expect(NumberFormat(locale: en).format(double.nan), 'NaN');
+      expect(NumberFormat(locale: en).format(double.infinity), '∞');
+      expect(NumberFormat(locale: en).format(double.negativeInfinity), '-∞');
+
+      final always = NumberFormat(locale: en, signDisplay: SignDisplay.always);
+      expect(always.format(double.nan), '+NaN');
+      expect(always.format(double.infinity), '+∞');
+      expect(always.format(double.negativeInfinity), '-∞');
+
+      final never = NumberFormat(locale: en, signDisplay: SignDisplay.never);
+      expect(never.format(double.nan), 'NaN');
+      expect(never.format(double.infinity), '∞');
+      expect(never.format(double.negativeInfinity), '∞');
+
+      final exceptZero = NumberFormat(
+        locale: en,
+        signDisplay: SignDisplay.exceptZero,
+      );
+      expect(exceptZero.format(double.nan), 'NaN');
+      expect(exceptZero.format(double.infinity), '+∞');
+      expect(exceptZero.format(double.negativeInfinity), '-∞');
+    });
+  });
+
+  group('Digits and FractionDigits asserts', () {
+    test('rejects out-of-range FractionDigits maximum', () {
+      expect(() => FractionDigits(maximum: -1), throwsA(isA<AssertionError>()));
+      expect(() => FractionDigits(maximum: 21), throwsA(isA<AssertionError>()));
+    });
+
+    test('rejects roundingIncrement > 1 without equal min and max', () {
+      expect(
+        () => Digits.withFractionDigits(roundingIncrement: 5),
+        throwsA(isA<AssertionError>()),
+      );
+      expect(
+        () => Digits.withFractionDigits(
+          minimum: 1,
+          maximum: 2,
+          roundingIncrement: 5,
+        ),
+        throwsA(isA<AssertionError>()),
+      );
+      expect(
+        () => Digits.withFractionDigits(maximum: 2, roundingIncrement: 5),
+        throwsA(isA<AssertionError>()),
+      );
+      expect(
+        () => const Digits.withFractionDigits(
+          minimum: 2,
+          maximum: 2,
+          roundingIncrement: 5,
+        ),
+        returnsNormally,
+      );
+      expect(
+        () => const Digits.withFractionDigits(roundingIncrement: 1),
+        returnsNormally,
+      );
+    });
+  });
 }
