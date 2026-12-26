@@ -32,13 +32,20 @@ extension on icu.Locale {
       (numeric) => setUnicodeExtension('kn', numeric.toString()),
     );
 
-    options.caseFirst?.map(
-      (caseFirst) => setUnicodeExtension('kf', switch (caseFirst) {
-        CaseFirst.upper => caseFirst.name,
-        CaseFirst.lower => caseFirst.name,
-        CaseFirst.localeDependent => 'false',
-      }),
-    );
+    switch (options.caseFirst) {
+      case CaseFirst.upper:
+      case CaseFirst.lower:
+        setUnicodeExtension('kf', options.caseFirst!.name);
+      case CaseFirst.localeDependent:
+      case null:
+        break;
+    }
+
+    if (options.usage == Usage.search) {
+      setUnicodeExtension('co', 'search');
+    } else if (options.collation != null) {
+      setUnicodeExtension('co', options.collation!);
+    }
   }
 }
 
