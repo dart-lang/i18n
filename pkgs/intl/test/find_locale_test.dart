@@ -4,9 +4,26 @@
 
 import 'package:intl/find_locale.dart';
 import 'package:intl/intl.dart';
+import 'package:intl/locale.dart';
+import 'package:intl/src/intl_helpers.dart' show canonicalizedSystemLocale;
 import 'package:test/test.dart';
 
 void main() {
+  test('POSIX codesets are not part of the system locale', () {
+    final locale = canonicalizedSystemLocale('en_AU.UTF-8');
+    expect(Locale.parse(locale).toLanguageTag(), 'en-AU');
+    expect(canonicalizedSystemLocale('ko_KR.EUC-KR'), 'ko_KR');
+    expect(
+      canonicalizedSystemLocale('C.UTF-8'),
+      canonicalizedSystemLocale('C'),
+    );
+  });
+
+  test('Removing a codeset preserves locale modifiers', () {
+    expect(canonicalizedSystemLocale('sr_RS.UTF-8@latin'), 'sr_RS@latin');
+    expect(canonicalizedSystemLocale('de_DE@x=a.b'), 'de_DE@x=a.b');
+  });
+
   test('Find system locale in browser', () {
     // TODO (alanknight): This only verifies that we found some locale. We
     // should find a way to force the system locale before the test is run
