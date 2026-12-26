@@ -1,6 +1,20 @@
-## 1.1.0-wip
+## 2.0.0-wip
 
-- Update `package:icu4x` to `2.4.0` (CLDR 49)
+- **Breaking**: Split `DisplayNames` into typed `DisplayNames.locale(...)` and
+  `DisplayNames.region(...)` constructors returning `DisplayNames<T>` with a
+  single `.of(T)` method. This avoids eagerly instantiating both ICU4X
+  formatters (improving native tree-shaking), caches `Intl.DisplayNames`
+  instances on web, fixes region fallback on native platforms returning an
+  empty string instead of the region code, and removes unused `DisplayType` and
+  unsupported `Fallback` from the public API.
+- Fix zoned `DateTimeFormat.time` and date-only formatters on native platforms
+  ignoring the date or time of day when resolving time zone names.
+
+## 1.1.0
+
+- Allow underscore separators (e.g. `en_US`) in `Locale.parse`, throw
+  `FormatException` on invalid locale identifiers, and add `Locale.tryParse`.
+- Update `package:icu4x` to `>=2.4.0 <2.5.0` (CLDR 49)
 - Export `NumberingSystem` from `package:intl4x/number_format.dart`.
 - Fix `YearStyle.auto` and `YearStyle.full` on web (ECMA) not disambiguating
   years like ICU4X: two-digit years are now only used for 1950 to 2049, and
