@@ -339,6 +339,58 @@ void main() {
         matches(r'^3:00:00\sAM EST$'),
       );
     });
+
+    group('defaults length to short', () {
+      final dateTime = DateTime(2021, 12, 17, 3, 0, 42);
+      final shortTime = DateTimeFormat.time(
+        locale: Locale.parse('en-US'),
+        length: DateTimeLength.short,
+      );
+      const timeZone = 'America/Los_Angeles';
+
+      testWithFormatting(
+        'short',
+        () => expect(
+          time.withTimeZoneShort().format(dateTime, timeZone),
+          shortTime.withTimeZoneShort().format(dateTime, timeZone),
+        ),
+      );
+      testWithFormatting(
+        'long',
+        () => expect(
+          time.withTimeZoneLong().format(dateTime, timeZone),
+          shortTime.withTimeZoneLong().format(dateTime, timeZone),
+        ),
+      );
+      testWithFormatting(
+        'shortOffset',
+        () => expect(
+          time.withTimeZoneShortOffset().format(dateTime, timeZone),
+          shortTime.withTimeZoneShortOffset().format(dateTime, timeZone),
+        ),
+      );
+      testWithFormatting(
+        'longOffset',
+        () => expect(
+          time.withTimeZoneLongOffset().format(dateTime, timeZone),
+          shortTime.withTimeZoneLongOffset().format(dateTime, timeZone),
+        ),
+      );
+      testWithFormatting(
+        'shortGeneric',
+        () => expect(
+          time.withTimeZoneShortGeneric().format(dateTime, timeZone),
+          shortTime.withTimeZoneShortGeneric().format(dateTime, timeZone),
+        ),
+      );
+      testWithFormatting(
+        'longGeneric',
+        () => expect(
+          time.withTimeZoneLongGeneric().format(dateTime, timeZone),
+          shortTime.withTimeZoneLongGeneric().format(dateTime, timeZone),
+        ),
+      );
+    });
   });
 
   group('date style', () {

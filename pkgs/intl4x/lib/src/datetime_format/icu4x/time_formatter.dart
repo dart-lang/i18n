@@ -87,7 +87,7 @@ class TimeFormatterZonedX extends FormatterZonedImpl {
     : formatter = icu.ZonedTimeFormatter.specificShort(
         timeFormatter.localeX,
         alignment: timeFormatter.alignment,
-        length: timeFormatter.length,
+        length: timeFormatter.length ?? icu.DateTimeLength.short,
         timePrecision: timeFormatter.timePrecision,
       ),
       super(timeFormatter.impl, TimeZoneType.short);
@@ -96,7 +96,7 @@ class TimeFormatterZonedX extends FormatterZonedImpl {
     : formatter = icu.ZonedTimeFormatter.specificLong(
         timeFormatter.localeX,
         alignment: timeFormatter.alignment,
-        length: timeFormatter.length,
+        length: timeFormatter.length ?? icu.DateTimeLength.short,
         timePrecision: timeFormatter.timePrecision,
       ),
       super(timeFormatter.impl, TimeZoneType.long);
@@ -105,7 +105,7 @@ class TimeFormatterZonedX extends FormatterZonedImpl {
     : formatter = icu.ZonedTimeFormatter.localizedOffsetShort(
         timeFormatter.localeX,
         alignment: timeFormatter.alignment,
-        length: timeFormatter.length,
+        length: timeFormatter.length ?? icu.DateTimeLength.short,
         timePrecision: timeFormatter.timePrecision,
       ),
       super(timeFormatter.impl, TimeZoneType.shortOffset);
@@ -114,7 +114,7 @@ class TimeFormatterZonedX extends FormatterZonedImpl {
     : formatter = icu.ZonedTimeFormatter.localizedOffsetLong(
         timeFormatter.localeX,
         alignment: timeFormatter.alignment,
-        length: timeFormatter.length,
+        length: timeFormatter.length ?? icu.DateTimeLength.short,
         timePrecision: timeFormatter.timePrecision,
       ),
       super(timeFormatter.impl, TimeZoneType.longOffset);
@@ -123,7 +123,7 @@ class TimeFormatterZonedX extends FormatterZonedImpl {
     : formatter = icu.ZonedTimeFormatter.genericShort(
         timeFormatter.localeX,
         alignment: timeFormatter.alignment,
-        length: timeFormatter.length,
+        length: timeFormatter.length ?? icu.DateTimeLength.short,
         timePrecision: timeFormatter.timePrecision,
       ),
       super(timeFormatter.impl, TimeZoneType.shortGeneric);
@@ -132,7 +132,7 @@ class TimeFormatterZonedX extends FormatterZonedImpl {
     : formatter = icu.ZonedTimeFormatter.genericLong(
         timeFormatter.localeX,
         alignment: timeFormatter.alignment,
-        length: timeFormatter.length,
+        length: timeFormatter.length ?? icu.DateTimeLength.short,
         timePrecision: timeFormatter.timePrecision,
       ),
       super(timeFormatter.impl, TimeZoneType.longGeneric);
