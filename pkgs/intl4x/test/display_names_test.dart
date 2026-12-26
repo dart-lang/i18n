@@ -63,10 +63,12 @@ void main() {
       );
       expect(ofLocale(en, Locale.parse('en-US-u-hc-h23')), 'American English');
       expect(ofLocale(en, Locale.parse('en-US-x-priv')), 'American English');
-      expect(
-        ofLocale(en, Locale.parse('en-US-fonipa-u-ca-gregory')),
-        'American English (IPA Phonetics)',
-      );
+      // Variant subtags before the extension are preserved (Chrome trims the
+      // localized variant name to 'FONIPA', while ICU4X/Node use 'IPA
+      // Phonetics').
+      final fonipa = ofLocale(en, Locale.parse('en-US-fonipa'));
+      expect(fonipa, isNot('American English'));
+      expect(ofLocale(en, Locale.parse('en-US-fonipa-u-ca-gregory')), fonipa);
     });
   });
 
