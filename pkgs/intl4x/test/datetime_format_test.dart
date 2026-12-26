@@ -204,9 +204,54 @@ void main() {
       'invalid timezone',
       () => expect(
         ymd.withTimeZoneLongGeneric().format(dateTime, 'invalidTimeZoneString'),
-        matches(r'12/17/2021[,]? GMT+?'),
+        matches(r'12/17/2021[,]? GMT\+\?'),
       ),
     );
+
+    testWithFormatting(
+      'invalid timezone preserves GMT label in prefix-offset locales (fa-IR)',
+      () {
+        final formatted = DateTimeFormat.yearMonthDayTime(
+          locale: Locale.parse('fa-IR'),
+        ).withTimeZoneShort().format(DateTime.utc(2025, 6, 18, 14), 'Not/Zone');
+        expect(formatted, anyOf(contains('GMT'), contains('گرینویچ')));
+      },
+    );
+
+    testWithFormatting('case-insensitive and aliased IANA timezones', () {
+      expect(
+        ymd.withTimeZoneShort().format(dateTime, 'america/los_angeles'),
+        matches(r'12/17/2021[,]? PST'),
+      );
+      expect(
+        ymd.withTimeZoneShort().format(dateTime, 'EUROPE/BERLIN'),
+        matches(r'12/17/2021[,]? GMT\+1'),
+      );
+      expect(
+        ymd.withTimeZoneShort().format(dateTime, 'etc/gmt+8'),
+        matches(r'12/17/2021[,]? GMT-8'),
+      );
+      expect(
+        ymd.withTimeZoneShort().format(dateTime, 'UTC'),
+        matches(r'12/17/2021[,]? (UTC|GMT)'),
+      );
+      expect(
+        ymd.withTimeZoneShort().format(dateTime, 'utc'),
+        matches(r'12/17/2021[,]? (UTC|GMT)'),
+      );
+      expect(
+        ymd.withTimeZoneShort().format(dateTime, 'GMT'),
+        matches(r'12/17/2021[,]? (UTC|GMT)'),
+      );
+      expect(
+        ymd.withTimeZoneShort().format(dateTime, 'gmt'),
+        matches(r'12/17/2021[,]? (UTC|GMT)'),
+      );
+      expect(
+        ymd.withTimeZoneShort().format(dateTime, 'US/Eastern'),
+        matches(r'12/17/2021[,]? EST'),
+      );
+    });
 
     testWithFormatting(
       'uses time of day on a metazone transition day',
@@ -643,6 +688,24 @@ void main() {
         ).withTimeZoneShort().format(dateTime, 'America/Los_Angeles'),
         matches(r'^12/17/2021[,]? 4\sAM PST$'),
       ),
+    );
+    testWithFormatting(
+      'minuteOptional zoned keeps :30 in 30-minute DST spring-forward gap',
+      () {
+        // Australia/Lord_Howe springs forward 30 minutes at 02:00 on
+        // 2026-10-04 (+10:30 -> +11:00). On web, ECMA shifts 02:00 to 02:30, so
+        // minuteOptional must not omit the :30 minute.
+        final gapTime = DateTime.utc(2026, 10, 4, 2);
+        final formatted = DateTimeFormat.time(
+          locale: Locale.parse('en-US'),
+          timePrecision: TimePrecision.minuteOptional,
+        ).withTimeZoneShort().format(gapTime, 'Australia/Lord_Howe');
+        if (const bool.fromEnvironment('dart.library.js_interop')) {
+          expect(formatted, matches(r'^2:30\sAM GMT\+11$'));
+        } else {
+          expect(formatted, matches(r'^2\sAM GMT\+11$'));
+        }
+      },
     );
     testWithFormatting(
       'medium',

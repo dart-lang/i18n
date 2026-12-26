@@ -321,17 +321,21 @@ class _FormatterZonedECMA extends FormatterZonedImpl {
     try {
       // The fields of `datetime` are the wall-clock time in `timeZone`. ECMA
       // converts an instant into `timeZone`, so we pass the instant at which
-      // the wall clock in `timeZone` shows these fields.
-      final offset = offsetForTimeZone(datetime, timeZone);
+      // the wall clock in `timeZone` shows these fields. In a spring-forward
+      // DST gap (such as a 30-minute shift in `Australia/Lord_Howe`), ECMA
+      // advances the wall clock, so pass the shifted wall-clock time when
+      // selecting options like `minuteOptional`.
+      final (:offset, :wallClock) = _resolveTimeZoneOffset(datetime, timeZone);
       return _dateTimeFormatterJS(
         _formatter,
-        datetime,
+        wallClock,
         timeZoneType,
         timeZone,
       ).format(Date.fromTimeStamp(datetime._utcMillis - offset.inMilliseconds));
     } catch (e) {
-      // Unknown timezone. Format with UTC and append '+?'
-      // to construct a localized 'UTC+?'
+      // Unknown timezone. Format with UTC and replace the zero offset with
+      // '+?' to construct a localized unknown offset such as 'GMT+?' or
+      // '‎+? گرینویچ'.
       final parts = _dateTimeFormatterJS(
         _formatter,
         datetime,
@@ -339,12 +343,13 @@ class _FormatterZonedECMA extends FormatterZonedImpl {
         'UTC',
       ).formatToParts(datetime.jsUtc).toDart;
 
-      // Replace the timezone name, which will be UTC, with UTC+?
       final formattedDateTime = parts
           .map(Part._)
           .map(
             (part) => part.isTimezoneName
-                ? '${part.value.split('+')[0]}+?'
+                ? _utcZeroOffsetPattern.hasMatch(part.value)
+                      ? part.value.replaceFirst(_utcZeroOffsetPattern, '+?')
+                      : '${part.value}+?'
                 : part.value,
           )
           .join();
@@ -676,6 +681,8 @@ extension type Date._(JSObject _) implements JSObject {
   external factory Date.fromTimeStamp(int timeStamp);
 }
 
+final _utcZeroOffsetPattern = RegExp(r'\+\p{Nd}+', unicode: true);
+
 final _offsetFormatters = <String, _DateTimeFormat>{};
 
 /// The UTC offset of the time zone [iana] when its wall clock shows the fields
@@ -684,7 +691,13 @@ final _offsetFormatters = <String, _DateTimeFormat>{};
 /// The fields are first read as UTC to get an approximate instant. The offset
 /// at that instant can be on the wrong side of a transition in [iana], so the
 /// offset is looked up a second time at the corrected instant.
-Duration offsetForTimeZone(DateTime datetime, String iana) {
+Duration offsetForTimeZone(DateTime datetime, String iana) =>
+    _resolveTimeZoneOffset(datetime, iana).offset;
+
+({Duration offset, DateTime wallClock}) _resolveTimeZoneOffset(
+  DateTime datetime,
+  String iana,
+) {
   final formatter = _offsetFormatters.putIfAbsent(
     iana,
     () => _DateTimeFormat(
@@ -708,9 +721,15 @@ Duration offsetForTimeZone(DateTime datetime, String iana) {
       offsetAt(wallClockMillis - secondGuess.inMilliseconds) != secondGuess) {
     // Wall-clock time falls in a spring-forward DST gap; use the smaller
     // (pre-transition) offset so all time zones consistently shift forward.
-    return firstGuess < secondGuess ? firstGuess : secondGuess;
+    final preOffset = firstGuess < secondGuess ? firstGuess : secondGuess;
+    final postOffset = firstGuess < secondGuess ? secondGuess : firstGuess;
+    final shiftedWallClock = DateTime.fromMillisecondsSinceEpoch(
+      wallClockMillis + (postOffset - preOffset).inMilliseconds,
+      isUtc: true,
+    );
+    return (offset: preOffset, wallClock: shiftedWallClock);
   }
-  return secondGuess;
+  return (offset: secondGuess, wallClock: datetime);
 }
 
 @JS('Intl.DateTimeFormat')
