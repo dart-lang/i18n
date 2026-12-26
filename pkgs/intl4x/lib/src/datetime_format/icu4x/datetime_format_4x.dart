@@ -36,10 +36,8 @@ class DateTimeFormat4X extends DateTimeFormatImpl {
       DateFormatterX.e(this, localeX, length?.toX);
 
   @override
-  FormatterStandaloneImpl m({
-    DateTimeAlignment? alignment,
-    DateTimeLength? length,
-  }) => DateFormatterUX.m(this, localeX, alignment?.toX, length?.toX);
+  FormatterBaseImpl m({DateTimeAlignment? alignment, DateTimeLength? length}) =>
+      DateFormatterUX.m(this, localeX, alignment?.toX, length?.toX);
 
   @override
   FormatterImpl md({DateTimeAlignment? alignment, DateTimeLength? length}) =>
@@ -50,7 +48,7 @@ class DateTimeFormat4X extends DateTimeFormatImpl {
       DateFormatterX.mde(this, localeX, alignment?.toX, length?.toX);
 
   @override
-  FormatterStandaloneImpl y({
+  FormatterBaseImpl y({
     DateTimeAlignment? alignment,
     DateTimeLength? length,
     YearStyle? yearStyle,

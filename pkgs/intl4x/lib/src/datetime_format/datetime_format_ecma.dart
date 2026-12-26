@@ -158,7 +158,7 @@ _YearVariant _yearVariantFor(
   return _YearVariant.standard;
 }
 
-class _FormatterStandaloneECMA extends FormatterStandaloneImpl {
+final class _FormatterBaseECMA extends FormatterBaseImpl {
   final Locale locale;
   final DateTimeFormatImpl impl;
   final _DateTimeJSOptions Function(_YearVariant yearVariant) _optionsJS;
@@ -166,7 +166,7 @@ class _FormatterStandaloneECMA extends FormatterStandaloneImpl {
   final YearStyle? yearStyle;
   final bool twoDigitYear;
 
-  _FormatterStandaloneECMA._(
+  _FormatterBaseECMA._(
     this.impl,
     this._optionsJS,
     this.locale, {
@@ -199,7 +199,7 @@ class _FormatterStandaloneECMA extends FormatterStandaloneImpl {
       _formatFor(start.year, end.year).formatRange(start.jsUtc, end.jsUtc);
 }
 
-class _FormatterECMA extends FormatterImpl {
+final class _FormatterECMA extends FormatterImpl {
   final Locale locale;
   final _DateTimeJSOptions Function(bool omitMinute, _YearVariant yearVariant)
   _optionsJS;
@@ -260,31 +260,31 @@ class _FormatterECMA extends FormatterImpl {
   ).formatRange(start.jsUtc, end.jsUtc);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneLong() =>
+  ZonedDateTimeFormat withTimeZoneLong() =>
       _FormatterZonedECMA(TimeZoneType.long, this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneLongGeneric() =>
+  ZonedDateTimeFormat withTimeZoneLongGeneric() =>
       _FormatterZonedECMA(TimeZoneType.longGeneric, this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneLongOffset() =>
+  ZonedDateTimeFormat withTimeZoneLongOffset() =>
       _FormatterZonedECMA(TimeZoneType.longOffset, this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneShort() =>
+  ZonedDateTimeFormat withTimeZoneShort() =>
       _FormatterZonedECMA(TimeZoneType.short, this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneShortGeneric() =>
+  ZonedDateTimeFormat withTimeZoneShortGeneric() =>
       _FormatterZonedECMA(TimeZoneType.shortGeneric, this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneShortOffset() =>
+  ZonedDateTimeFormat withTimeZoneShortOffset() =>
       _FormatterZonedECMA(TimeZoneType.shortOffset, this);
 }
 
-class _FormatterZonedECMA extends FormatterZonedImpl {
+final class _FormatterZonedECMA extends FormatterZonedImpl {
   final _FormatterECMA _formatter;
 
   _FormatterZonedECMA(TimeZoneType timeZoneType, this._formatter)
@@ -372,11 +372,11 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
   );
 
   @override
-  FormatterStandaloneImpl m({
+  FormatterBaseImpl m({
     DateTimeAlignment? alignment,
     DateTimeLength? length,
     bool standalone = true,
-  }) => _FormatterStandaloneECMA._(
+  }) => _FormatterBaseECMA._(
     this,
     (_) => _DateTimeJSOptions.from(month: _monthStyle(alignment, length)),
     locale,
@@ -427,11 +427,11 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
   );
 
   @override
-  FormatterStandaloneImpl y({
+  FormatterBaseImpl y({
     DateTimeAlignment? alignment,
     DateTimeLength? length,
     YearStyle? yearStyle,
-  }) => _FormatterStandaloneECMA._(
+  }) => _FormatterBaseECMA._(
     this,
     (yearVariant) => _DateTimeJSOptions.from(
       year: _yearStyle(length, alignment, yearStyle),

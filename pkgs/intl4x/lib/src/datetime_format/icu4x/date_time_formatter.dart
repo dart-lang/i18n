@@ -14,7 +14,7 @@ import '../datetime_format_options.dart';
 import 'datetime_format_4x.dart';
 
 /// Wraps an [icu.DateTimeFormatter]
-class DateTimeFormatterX extends FormatterImpl {
+final class DateTimeFormatterX extends FormatterImpl {
   final icu.DateTimeFormatter formatter;
   final icu.DateTimeRangeFormatterGregorian rangeFormatter;
   final DateTimeFormatImpl impl;
@@ -105,32 +105,31 @@ class DateTimeFormatterX extends FormatterImpl {
   }
 
   @override
-  ZonedDateTimeFormatter withTimeZoneShort() =>
+  ZonedDateTimeFormat withTimeZoneShort() =>
       DateTimeFormatterZonedX.short(this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneLong() =>
-      DateTimeFormatterZonedX.long(this);
+  ZonedDateTimeFormat withTimeZoneLong() => DateTimeFormatterZonedX.long(this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneShortOffset() =>
+  ZonedDateTimeFormat withTimeZoneShortOffset() =>
       DateTimeFormatterZonedX.shortOffset(this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneLongOffset() =>
+  ZonedDateTimeFormat withTimeZoneLongOffset() =>
       DateTimeFormatterZonedX.longOffset(this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneShortGeneric() =>
+  ZonedDateTimeFormat withTimeZoneShortGeneric() =>
       DateTimeFormatterZonedX.shortGeneric(this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneLongGeneric() =>
+  ZonedDateTimeFormat withTimeZoneLongGeneric() =>
       DateTimeFormatterZonedX.longGeneric(this);
 }
 
 /// Wraps an [icu.ZonedDateTimeFormatter]
-class DateTimeFormatterZonedX extends FormatterZonedImpl {
+final class DateTimeFormatterZonedX extends FormatterZonedImpl {
   final DateTimeFormatterX dateFormatter;
   final icu.ZonedDateTimeFormatter formatter;
 

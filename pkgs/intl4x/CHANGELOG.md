@@ -1,5 +1,9 @@
 ## 2.0.0-wip
 
+- **Breaking**: Unify `DateTimeFormat` and `DateTimeFormatterStandalone` into
+  `DateTimeFormat` as the base formatter class (hosting all static factories),
+  rename `DateTimeFormatter` to `ZoneableDateTimeFormat`, and rename
+  `ZonedDateTimeFormatter` to `ZonedDateTimeFormat`.
 - Fix `YearStyle.auto` and `YearStyle.full` on web (ECMA) not disambiguating
   years like ICU4X: two-digit years are now only used for 1950 to 2049, and
   the era is shown for years below 1000, including BC years.

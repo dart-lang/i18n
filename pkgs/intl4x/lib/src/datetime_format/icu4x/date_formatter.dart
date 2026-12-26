@@ -14,7 +14,7 @@ import '../datetime_format_options.dart';
 import 'datetime_format_4x.dart';
 
 /// Wraps an [icu.DateFormatter]
-class DateFormatterX extends FormatterImpl {
+final class DateFormatterX extends FormatterImpl {
   final icu.DateFormatter formatter;
   final icu.DateRangeFormatterGregorian rangeFormatter;
   final DateTimeFormatImpl impl;
@@ -182,30 +182,30 @@ class DateFormatterX extends FormatterImpl {
       rangeFormatter.formatIso(start.toX.$1, end.toX.$1);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneShort() => DateFormatterZonedX.short(this);
+  ZonedDateTimeFormat withTimeZoneShort() => DateFormatterZonedX.short(this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneLong() => DateFormatterZonedX.long(this);
+  ZonedDateTimeFormat withTimeZoneLong() => DateFormatterZonedX.long(this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneShortOffset() =>
+  ZonedDateTimeFormat withTimeZoneShortOffset() =>
       DateFormatterZonedX.shortOffset(this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneLongOffset() =>
+  ZonedDateTimeFormat withTimeZoneLongOffset() =>
       DateFormatterZonedX.longOffset(this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneShortGeneric() =>
+  ZonedDateTimeFormat withTimeZoneShortGeneric() =>
       DateFormatterZonedX.shortGeneric(this);
 
   @override
-  ZonedDateTimeFormatter withTimeZoneLongGeneric() =>
+  ZonedDateTimeFormat withTimeZoneLongGeneric() =>
       DateFormatterZonedX.longGeneric(this);
 }
 
 /// Wraps an [icu.DateFormatter]
-class DateFormatterUX extends FormatterStandaloneImpl {
+final class DateFormatterUX extends FormatterBaseImpl {
   final icu.DateFormatter formatter;
   final icu.DateRangeFormatterGregorian rangeFormatter;
   final DateTimeFormatImpl impl;
@@ -258,7 +258,7 @@ class DateFormatterUX extends FormatterStandaloneImpl {
 }
 
 /// Wraps an [icu.ZonedDateFormatter]
-class DateFormatterZonedX extends FormatterZonedImpl {
+final class DateFormatterZonedX extends FormatterZonedImpl {
   final DateFormatterX dateFormatter;
   final icu.ZonedDateFormatter formatter;
 
