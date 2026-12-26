@@ -4,6 +4,9 @@
   integer zeros, trailing zero trimming after rounding, `RoundingPriority`, and
   `TrailingZeroDisplay.stripIfInteger` on native platforms, and stop injecting
   default fraction digits for `Digits.withSignificantDigits`.
+- Fix `YearStyle.auto` and `YearStyle.full` on web (ECMA) not disambiguating
+  years like ICU4X: two-digit years are now only used for 1950 to 2049, and
+  the era is shown for years below 1000, including BC years.
 - **Breaking**: Split `DisplayNames` into typed `DisplayNames.locale(...)` and
   `DisplayNames.region(...)` constructors returning `DisplayNames<T>` with a
   single `.of(T)` method. This avoids eagerly instantiating both ICU4X
