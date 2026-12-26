@@ -64,5 +64,9 @@ final class DisplayNames<T> {
 
   /// Returns the localized display name for [value], falling back to the code
   /// itself if no display name is available.
+  ///
+  /// For [DisplayNames.region], throws an [ArgumentError] if [value] is not a
+  /// syntactically valid Unicode region subtag (two ASCII letters or three
+  /// ASCII digits).
   String of(T value) => isInTest ? '$value//${_impl.locale}' : _impl.of(value);
 }

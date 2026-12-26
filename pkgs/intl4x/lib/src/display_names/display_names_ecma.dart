@@ -14,7 +14,7 @@ DisplayNamesImpl<Locale> getLocaleDisplayNamesECMA(
 ) => _DisplayNamesECMA<Locale>(
   _resolveLocale(locale),
   options.toJsOptions(),
-  (value) => value.toLanguageTag(),
+  (value) => _stripExtensions(value.toLanguageTag()),
 );
 
 DisplayNamesImpl<String> getRegionDisplayNamesECMA(
@@ -34,6 +34,19 @@ extension type _DisplayNamesJS._(JSObject _) implements JSObject {
   external static JSArray<JSString> supportedLocalesOf(
     JSArray<JSString> locales,
   );
+}
+
+/// Matches the start of any BCP 47 extension or private-use singleton subtag.
+///
+/// `Intl.DisplayNames` with `type: 'language'` only accepts a Unicode language
+/// identifier (language, script, region, and variants) and throws a
+/// `RangeError` if `-u-`, `-x-`, or other extensions are present, whereas
+/// ICU4X's `LocaleDisplayNamesFormatter` ignores them.
+final _extensionSingleton = RegExp(r'-[0-9A-Za-z](?:-|$)');
+
+String _stripExtensions(String languageTag) {
+  final match = _extensionSingleton.firstMatch(languageTag);
+  return match == null ? languageTag : languageTag.substring(0, match.start);
 }
 
 Locale _resolveLocale(Locale locale) {
@@ -58,7 +71,11 @@ class _DisplayNamesECMA<T> extends DisplayNamesImpl<T> {
   @override
   String of(T value) {
     final code = _toJsCode(value);
-    return _formatter.of(code) ?? code;
+    try {
+      return _formatter.of(code) ?? code;
+    } on Object {
+      throw ArgumentError.value(value, 'value', 'Invalid display name code');
+    }
   }
 }
 

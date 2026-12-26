@@ -56,6 +56,20 @@ void main() {
     testWithFormatting('unknown language falls back to code', () {
       expect(ofLocale(en, Locale.parse('qaa')), 'qaa');
     });
+    testWithFormatting('locale with Unicode and private-use extensions', () {
+      expect(
+        ofLocale(en, Locale.parse('de-DE-u-ca-gregory')),
+        'German (Germany)',
+      );
+      expect(ofLocale(en, Locale.parse('en-US-u-hc-h23')), 'American English');
+      expect(ofLocale(en, Locale.parse('en-US-x-priv')), 'American English');
+      // Variant subtags before the extension are preserved (Chrome trims the
+      // localized variant name to 'FONIPA', while ICU4X/Node use 'IPA
+      // Phonetics').
+      final fonipa = ofLocale(en, Locale.parse('en-US-fonipa'));
+      expect(fonipa, isNot('American English'));
+      expect(ofLocale(en, Locale.parse('en-US-fonipa-u-ca-gregory')), fonipa);
+    });
   });
 
   testWithFormatting('language with languageDisplay', () {
@@ -100,6 +114,13 @@ void main() {
     final en = DisplayNames.region(locale: Locale.parse('en'));
     expect(en.of('QM'), 'QM');
     expect(en.of('qm'), 'qm');
+  });
+
+  testWithFormatting('invalid region code throws ArgumentError', () {
+    final en = DisplayNames.region(locale: Locale.parse('en'));
+    for (final invalid in ['invalid', '1234', '']) {
+      expect(() => en.of(invalid), throwsArgumentError);
+    }
   });
 
   test('in test mode returns placeholder without withFormatting', () {

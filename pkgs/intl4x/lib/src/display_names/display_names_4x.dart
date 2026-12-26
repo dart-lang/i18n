@@ -46,7 +46,12 @@ class _RegionDisplayNames4X extends DisplayNamesImpl<String> {
 
   @override
   String of(String value) {
-    final result = _formatter.of(value);
+    final String result;
+    try {
+      result = _formatter.of(value);
+    } on icu.LocaleParseError {
+      throw ArgumentError.value(value, 'value', 'Invalid region code');
+    }
     // ICU4X's RegionDisplayNames.of currently ignores Fallback.code and returns
     // an empty string when a valid region code has no CLDR display name.
     return result.isEmpty ? value : result;

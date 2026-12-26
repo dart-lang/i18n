@@ -1,5 +1,9 @@
 ## 2.0.0-wip
 
+- Fix `DisplayNames.locale().of` throwing on web (ECMA) when the target
+  `Locale` contains Unicode or private-use extensions (such as `-u-ca-` or
+  `-x-`), and throw `ArgumentError` consistently across native and web when
+  `DisplayNames.region().of` is called with an invalid region code.
 - Fix `YearStyle.auto` and `YearStyle.full` on web (ECMA) not disambiguating
   years like ICU4X: two-digit years are now only used for 1950 to 2049, and
   the era is shown for years below 1000, including BC years.
