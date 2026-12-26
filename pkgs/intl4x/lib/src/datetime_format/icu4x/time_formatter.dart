@@ -15,7 +15,6 @@ import 'datetime_format_4x.dart';
 
 class TimeFormatterX extends FormatterImpl {
   final icu.TimeFormatter formatter;
-  final icu.TimeRangeFormatter rangeFormatter;
   final DateTimeFormatImpl impl;
   final icu.Locale localeX;
 
@@ -35,13 +34,16 @@ class TimeFormatterX extends FormatterImpl {
         length: length ?? icu.DateTimeLength.short,
         timePrecision: timePrecision,
       ),
-      rangeFormatter = icu.TimeRangeFormatter(
-        localeX,
-        alignment: alignment,
-        length: length ?? icu.DateTimeLength.short,
-        timePrecision: timePrecision,
-      ),
       super(impl);
+
+  /// Created lazily, so that range formatting can be tree-shaken if
+  /// `formatRange` is never called.
+  late final icu.TimeRangeFormatter rangeFormatter = icu.TimeRangeFormatter(
+    localeX,
+    alignment: alignment,
+    length: length ?? icu.DateTimeLength.short,
+    timePrecision: timePrecision,
+  );
 
   @override
   String formatInternal(DateTime datetime) {
