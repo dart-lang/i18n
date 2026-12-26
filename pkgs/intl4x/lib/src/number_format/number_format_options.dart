@@ -136,6 +136,15 @@ final class NumberFormatOptions {
 
   static Digits? getDigits(FormatStyle style, Digits? digits) {
     if (digits == null) return null;
+    final defaults = switch (style) {
+      DecimalStyle() => (0, 3),
+      PercentStyle() => (0, 0),
+      UnitStyle() => (0, 3),
+      // Leave currency fraction digit defaults to the formatter so currencies
+      // use their ISO 4217 minor units (e.g. 0 for JPY, 3 for KWD).
+      CurrencyStyle() => null,
+    };
+    if (defaults == null) return digits;
     final fractionDigits = digits.fractionDigits;
     final hasFractionDigits =
         fractionDigits.$1 != null || fractionDigits.$2 != null;
@@ -145,15 +154,9 @@ final class NumberFormatOptions {
     if (hasFractionDigits ||
         !hasSignificantDigits ||
         digits.roundingPriority != null) {
+      final (defaultMin, defaultMax) = defaults;
       final int newMin;
       if (fractionDigits.$1 == null) {
-        final defaultMin = switch (style) {
-          DecimalStyle() => 0,
-          // TODO(mosum): get by ISO 4217 currency code list instead
-          CurrencyStyle() => 2,
-          PercentStyle() => 0,
-          UnitStyle() => 0,
-        };
         // As in ECMA-402, the default minimum must not exceed an explicitly
         // given maximum.
         final maximum = fractionDigits.$2;
@@ -161,18 +164,7 @@ final class NumberFormatOptions {
       } else {
         newMin = fractionDigits.$1!;
       }
-      final int newMax;
-      if (fractionDigits.$2 == null) {
-        newMax = switch (style) {
-          DecimalStyle() => max(newMin, 3),
-          // TODO(mosum): get by ISO 4217 currency code list instead
-          CurrencyStyle() => max(newMin, 2),
-          PercentStyle() => max(newMin, 0),
-          UnitStyle() => max(newMin, 3),
-        };
-      } else {
-        newMax = fractionDigits.$2!;
-      }
+      final newMax = fractionDigits.$2 ?? max(newMin, defaultMax);
       return Digits._(
         roundingIncrement: digits.roundingIncrement,
         fractionDigits: (newMin, newMax),
@@ -200,6 +192,7 @@ final class FractionDigits {
   /// If both are provided, [minimum] must be less than or equal to [maximum].
   const FractionDigits({this.minimum, this.maximum})
     : assert(minimum != null ? 0 <= minimum && minimum <= 20 : true),
+      assert(maximum != null ? 0 <= maximum && maximum <= 20 : true),
       assert(minimum != null && maximum != null ? minimum <= maximum : true);
 }
 
@@ -265,7 +258,8 @@ final class Digits {
        roundingPriority = null,
        assert(
          roundingIncrement == null ||
-             ((minimum != null || maximum != null) || minimum == maximum),
+             roundingIncrement == 1 ||
+             (minimum != null && minimum == maximum),
        ),
        assert((minimum == null || maximum == null) || minimum <= maximum);
 

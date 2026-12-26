@@ -73,7 +73,13 @@ icu.Decimal _applyDigits(
         roundingMode,
       );
     } else {
-      _applyFractionDigits(result, minFraction, maxFraction, roundingMode);
+      _applyFractionDigits(
+        result,
+        minFraction,
+        maxFraction,
+        roundingMode,
+        digits.roundingIncrement,
+      );
     }
   }
   return result;
@@ -108,10 +114,12 @@ void _applyFractionDigits(
   icu.Decimal decimal,
   int? minFraction,
   int? maxFraction,
-  RoundingMode roundingMode,
-) {
+  RoundingMode roundingMode, [
+  int? roundingIncrement,
+]) {
   if (maxFraction != null) {
-    _roundDecimal(decimal, -maxFraction, roundingMode);
+    _roundDecimal(decimal, -maxFraction, roundingMode, roundingIncrement);
+    decimal.trimStart();
     decimal.trimEnd();
   }
   if (minFraction != null && minFraction > 0) {
@@ -122,8 +130,9 @@ void _applyFractionDigits(
 void _roundDecimal(
   icu.Decimal decimal,
   int position,
-  RoundingMode roundingMode,
-) {
+  RoundingMode roundingMode, [
+  int? roundingIncrement,
+]) {
   final mode = switch (roundingMode) {
     RoundingMode.ceil => icu.DecimalSignedRoundingMode.ceil,
     RoundingMode.floor => icu.DecimalSignedRoundingMode.floor,
@@ -135,5 +144,34 @@ void _roundDecimal(
     RoundingMode.halfTrunc => icu.DecimalSignedRoundingMode.halfTrunc,
     RoundingMode.halfEven => icu.DecimalSignedRoundingMode.halfEven,
   };
-  decimal.roundWithMode(position, mode);
+  if (roundingIncrement == null || roundingIncrement == 1) {
+    decimal.roundWithMode(position, mode);
+  } else {
+    final (shift, increment) = _roundingIncrement(roundingIncrement);
+    decimal.roundWithModeAndIncrement(position + shift, mode, increment);
+  }
 }
+
+(int, icu.DecimalRoundingIncrement) _roundingIncrement(int value) =>
+    switch (value) {
+      2 => (0, icu.DecimalRoundingIncrement.multiplesOf2),
+      5 => (0, icu.DecimalRoundingIncrement.multiplesOf5),
+      10 => (1, icu.DecimalRoundingIncrement.multiplesOf1),
+      20 => (1, icu.DecimalRoundingIncrement.multiplesOf2),
+      25 => (0, icu.DecimalRoundingIncrement.multiplesOf25),
+      50 => (1, icu.DecimalRoundingIncrement.multiplesOf5),
+      100 => (2, icu.DecimalRoundingIncrement.multiplesOf1),
+      200 => (2, icu.DecimalRoundingIncrement.multiplesOf2),
+      250 => (1, icu.DecimalRoundingIncrement.multiplesOf25),
+      500 => (2, icu.DecimalRoundingIncrement.multiplesOf5),
+      1000 => (3, icu.DecimalRoundingIncrement.multiplesOf1),
+      2000 => (3, icu.DecimalRoundingIncrement.multiplesOf2),
+      2500 => (2, icu.DecimalRoundingIncrement.multiplesOf25),
+      5000 => (3, icu.DecimalRoundingIncrement.multiplesOf5),
+      _ => throw ArgumentError.value(
+        value,
+        'roundingIncrement',
+        'Must be one of 1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, '
+            '2000, 2500, or 5000',
+      ),
+    };
