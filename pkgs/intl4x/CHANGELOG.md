@@ -1,5 +1,10 @@
 ## 2.0.0-wip
 
+- Fix `PluralRules.select` on native platforms selecting `other` for doubles
+  with integer values, for example `21.0` in Russian, and ignoring the
+  `digits`, `roundingMode` and `trailingZeroDisplay` options. The plural
+  operands are now computed from the same rounded ICU4X `Decimal` as
+  `NumberFormat`, matching ECMA-402.
 - Fix `NumberFormat` significant digits for numbers with `|x| < 1` and leading
   integer zeros, trailing zero trimming after rounding, `RoundingPriority`, and
   `TrailingZeroDisplay.stripIfInteger` on native platforms, and stop injecting
