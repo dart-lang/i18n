@@ -1,5 +1,11 @@
 ## 2.0.0-wip
 
+- Fix `NumberFormat` on native platforms ignoring `roundingIncrement` and
+  throwing `DecimalLimitError` on `NaN`, `Infinity`, and `-Infinity`.
+- Fix `NumberFormat.currency` on web (ECMA) forcing 2 default fraction digits
+  when `digits` is passed for currencies with different ISO 4217 minor units
+  (such as `JPY` or `KWD`), and fix the `FractionDigits` and
+  `Digits.withFractionDigits` constructor asserts.
 - Fix `YearStyle.auto` and `YearStyle.full` on web (ECMA) not disambiguating
   years like ICU4X: two-digit years are now only used for 1950 to 2049, and
   the era is shown for years below 1000, including BC years.
