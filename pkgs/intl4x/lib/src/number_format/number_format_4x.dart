@@ -2,12 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:math';
-
 import 'package:icu4x/icu4x.dart' as icu;
 
 import '../locale/locale.dart';
 import '../locale/locale_4x.dart';
+import 'decimal_4x.dart';
 import 'number_format_impl.dart';
 import 'number_format_options.dart';
 
@@ -29,91 +28,14 @@ class NumberFormat4X extends NumberFormatImpl {
 
   @override
   String formatImpl(Object number) {
-    final fixedDecimal = _toDecimal(number);
-    final format = _formatter.format(fixedDecimal);
-    return format;
-  }
-
-  icu.Decimal _toDecimal(Object number) {
-    final icu.Decimal fixedDecimal;
-    fixedDecimal = switch (number) {
-      final int i => icu.Decimal.fromInt(i),
-      final double d => icu.Decimal.fromDoubleWithRoundTripPrecision(d),
-      final String s => icu.Decimal.fromString(s),
-      Object() => icu.Decimal.fromString(number.toString()),
-    };
-    return _constructDouble(fixedDecimal)
-      ..applySignDisplay(options.signDisplay.toX);
-  }
-
-  icu.Decimal _constructDouble(icu.Decimal fixedDecimal) {
-    fixedDecimal.padStart(options.minimumIntegerDigits);
-    final minFractionDigits = options.digits?.fractionDigits.$1;
-    final maxFractionDigits = options.digits?.fractionDigits.$2;
-    final minSignificantDigits = options.digits?.significantDigits.$1;
-    final maxSignificantDigits = options.digits?.significantDigits.$2;
-
-    final overhead = fixedDecimal.length - (maxSignificantDigits ?? 0);
-    final maxSignificantPosition = fixedDecimal.magnitudeStart + overhead;
-    final maxFractionPosition = max(
-      fixedDecimal.magnitudeStart,
-      -(maxFractionDigits ?? 0),
-    );
-
-    final roundingPriority = options.digits?.roundingPriority;
-    final bool? useSignificant;
-    if (maxFractionDigits != null &&
-        maxSignificantDigits != null &&
-        roundingPriority != null) {
-      useSignificant = switch (roundingPriority) {
-        RoundingPriority.auto => true,
-        RoundingPriority.morePrecision =>
-          maxSignificantPosition < maxFractionPosition,
-        RoundingPriority.lessPrecision =>
-          maxSignificantPosition > maxFractionPosition,
-      };
-    } else {
-      useSignificant = null;
-    }
-
-    if (minFractionDigits != null) {
-      fixedDecimal.padEnd(-minFractionDigits);
-    }
-    if (maxFractionDigits != null && !(useSignificant ?? false)) {
-      final int position;
-      if (minFractionDigits != null) {
-        position = min(maxFractionPosition, -minFractionDigits);
-      } else {
-        position = maxFractionPosition;
-      }
-      _roundDecimal(fixedDecimal, position);
-    }
-    if (minSignificantDigits != null &&
-        fixedDecimal.length < minSignificantDigits) {
-      final missingZeroes = minSignificantDigits - fixedDecimal.length;
-      fixedDecimal.padEnd(fixedDecimal.magnitudeStart - missingZeroes);
-    }
-    if (maxSignificantDigits != null &&
-        fixedDecimal.length > maxSignificantDigits &&
-        (useSignificant ?? true)) {
-      _roundDecimal(fixedDecimal, maxSignificantPosition);
-    }
-    return fixedDecimal;
-  }
-
-  void _roundDecimal(icu.Decimal fixedDecimal, int maxSignificantPosition) {
-    final mode = switch (options.roundingMode) {
-      RoundingMode.ceil => icu.DecimalSignedRoundingMode.ceil,
-      RoundingMode.floor => icu.DecimalSignedRoundingMode.floor,
-      RoundingMode.expand => icu.DecimalSignedRoundingMode.expand,
-      RoundingMode.trunc => icu.DecimalSignedRoundingMode.trunc,
-      RoundingMode.halfCeil => icu.DecimalSignedRoundingMode.halfCeil,
-      RoundingMode.halfFloor => icu.DecimalSignedRoundingMode.halfFloor,
-      RoundingMode.halfExpand => icu.DecimalSignedRoundingMode.halfExpand,
-      RoundingMode.halfTrunc => icu.DecimalSignedRoundingMode.halfTrunc,
-      RoundingMode.halfEven => icu.DecimalSignedRoundingMode.halfEven,
-    };
-    fixedDecimal.roundWithMode(maxSignificantPosition, mode);
+    final decimal = toDecimal4X(
+      number,
+      digits: options.digits,
+      roundingMode: options.roundingMode,
+      minimumIntegerDigits: options.minimumIntegerDigits,
+      trailingZeroDisplay: options.trailingZeroDisplay,
+    )..applySignDisplay(options.signDisplay.toX);
+    return _formatter.format(decimal);
   }
 }
 
@@ -134,10 +56,4 @@ extension on NumberFormatOptions {
     Grouping.never => icu.DecimalGroupingStrategy.never,
     Grouping.min2 => icu.DecimalGroupingStrategy.min2,
   };
-}
-
-extension on icu.Decimal {
-  int get length => fractionLength + integerLength;
-  int get fractionLength => max(0, -magnitudeStart);
-  int get integerLength => max(0, magnitudeEnd + 1);
 }

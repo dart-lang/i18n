@@ -135,8 +135,16 @@ final class NumberFormatOptions {
   );
 
   static Digits? getDigits(FormatStyle style, Digits? digits) {
-    final fractionDigits = digits?.fractionDigits;
-    if (fractionDigits != null) {
+    if (digits == null) return null;
+    final fractionDigits = digits.fractionDigits;
+    final hasFractionDigits =
+        fractionDigits.$1 != null || fractionDigits.$2 != null;
+    final hasSignificantDigits =
+        digits.significantDigits.$1 != null ||
+        digits.significantDigits.$2 != null;
+    if (hasFractionDigits ||
+        !hasSignificantDigits ||
+        digits.roundingPriority != null) {
       final int newMin;
       if (fractionDigits.$1 == null) {
         final defaultMin = switch (style) {
@@ -166,7 +174,7 @@ final class NumberFormatOptions {
         newMax = fractionDigits.$2!;
       }
       return Digits._(
-        roundingIncrement: digits!.roundingIncrement,
+        roundingIncrement: digits.roundingIncrement,
         fractionDigits: (newMin, newMax),
         roundingPriority: digits.roundingPriority,
         significantDigits: digits.significantDigits,
