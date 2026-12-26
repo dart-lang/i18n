@@ -56,7 +56,8 @@ extension on CollationOptions {
     if (sensitivity != null) 'sensitivity': sensitivity!.jsName,
     'ignorePunctuation': ignorePunctuation,
     if (numeric != null) 'numeric': numeric,
-    if (caseFirst != null) 'caseFirst': caseFirst!.jsName,
+    if (caseFirst case CaseFirst.upper || CaseFirst.lower)
+      'caseFirst': caseFirst!.name,
     if (collation != null) 'collation': collation,
   }.jsify()!;
 }
@@ -68,16 +69,6 @@ extension on Sensitivity {
     Sensitivity.caseSensitivity => 'case',
     // All other cases implicitly use the enum's name (e.g., 'base', 'accent',
     // 'variant').
-    _ => name,
-  };
-}
-
-extension on CaseFirst {
-  /// The JavaScript-compatible string representation of the case first option.
-  String get jsName => switch (this) {
-    // Map the custom name 'localeDependent' to 'false'.
-    CaseFirst.localeDependent => 'false',
-    // All other cases implicitly use the enum's name (e.g., 'upper', 'lower').
     _ => name,
   };
 }

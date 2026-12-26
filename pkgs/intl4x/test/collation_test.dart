@@ -48,23 +48,61 @@ void main() {
     },
   );
 
-  testWithFormatting('Search vs. Sort', () {
-    final list = ['AE', 'Ä'];
-
-    final searchCollation = Collation(
+  testWithFormatting('Collation option', () {
+    final defaultDe = Collation(locale: Locale.parse('de'));
+    final phonebkDe = Collation(
       locale: Locale.parse('de'),
-      usage: Usage.search,
+      collation: 'phonebk',
     );
-    expect(list..sort(searchCollation.compare), orderedEquals(list));
+    expect(['ad', 'ä']..sort(defaultDe.compare), orderedEquals(['ä', 'ad']));
+    expect(['ad', 'ä']..sort(phonebkDe.compare), orderedEquals(['ad', 'ä']));
 
+    final defaultEs = Collation(locale: Locale.parse('es'));
+    final tradEs = Collation(locale: Locale.parse('es'), collation: 'trad');
+    expect(['ch', 'cz']..sort(defaultEs.compare), orderedEquals(['ch', 'cz']));
+    expect(['ch', 'cz']..sort(tradEs.compare), orderedEquals(['cz', 'ch']));
+  });
+
+  testWithFormatting('CaseFirst.localeDependent respects locale default', () {
+    final da = Locale.parse('da');
+    final defaultDa = Collation(locale: da);
+    final localeDependentDa = Collation(
+      locale: da,
+      caseFirst: CaseFirst.localeDependent,
+    );
+    final upperDa = Collation(locale: da, caseFirst: CaseFirst.upper);
+    final lowerDa = Collation(locale: da, caseFirst: CaseFirst.lower);
+
+    expect(defaultDa.compare('A', 'a'), lessThan(0));
+    expect(localeDependentDa.compare('A', 'a'), lessThan(0));
+    expect(upperDa.compare('A', 'a'), lessThan(0));
+    expect(lowerDa.compare('A', 'a'), greaterThan(0));
+  });
+
+  testWithFormatting('Sort order for DE', () {
     final sortCollation = Collation(
       locale: Locale.parse('de'),
       usage: Usage.sort,
     );
     expect(
-      list..sort(sortCollation.compare),
-      orderedEquals(list.reversed),
-      skip: 'This should pass, see https://github.com/tc39/ecma402/issues/256',
+      ['AE', 'Ä']..sort(sortCollation.compare),
+      orderedEquals(['Ä', 'AE']),
     );
   });
+
+  testWithFormatting(
+    'Search order for DE',
+    () {
+      final searchCollation = Collation(
+        locale: Locale.parse('de'),
+        usage: Usage.search,
+      );
+      expect(
+        ['AE', 'Ä']..sort(searchCollation.compare),
+        orderedEquals(['AE', 'Ä']),
+      );
+    },
+    // ICU4X default compiled data excludes `co-search` collation tables.
+    tags: ['icu4xUnimplemented'],
+  );
 }

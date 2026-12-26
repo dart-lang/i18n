@@ -1,5 +1,8 @@
 ## 2.0.0-wip
 
+- Fix `Collation` on native platforms ignoring the `collation` option (and
+  `Usage.search`), and fix `CaseFirst.localeDependent` overriding uppercase-first
+  locale defaults such as Danish (`da`) on both native and web.
 - Fix `YearStyle.auto` and `YearStyle.full` on web (ECMA) not disambiguating
   years like ICU4X: two-digit years are now only used for 1950 to 2049, and
   the era is shown for years below 1000, including BC years.
