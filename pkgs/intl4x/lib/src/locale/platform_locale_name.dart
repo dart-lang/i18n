@@ -146,7 +146,8 @@ String platformLocaleNameToBcp47(String localeName) {
     }
   }
 
-  if (base.isEmpty || base == 'C' || base == 'POSIX') {
+  final upperBase = base.toUpperCase();
+  if (base.isEmpty || upperBase == 'C' || upperBase == 'POSIX') {
     return 'und';
   }
 

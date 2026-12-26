@@ -67,6 +67,22 @@ void main() {
         ).format(1234),
         '١٢٣٤',
       );
+      expect(
+        NumberFormat(
+          locale: Locale.parse('en-US'),
+          numberingSystem: NumberingSystem.hanjadecimal,
+          useGrouping: Grouping.never,
+        ).format(1234567890),
+        '一二三四五六七八九〇',
+      );
+      expect(
+        NumberFormat(
+          locale: Locale.parse('en-US'),
+          numberingSystem: NumberingSystem.tamildecimal,
+          useGrouping: Grouping.never,
+        ).format(1234567890),
+        '௧௨௩௪௫௬௭௮௯௦',
+      );
     });
   });
 

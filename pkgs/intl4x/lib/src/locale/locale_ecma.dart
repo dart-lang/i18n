@@ -57,7 +57,10 @@ class LocaleEcma implements Locale {
   }
 
   @override
-  String toLanguageTag([String separator = '-']) => _locale.toString();
+  String toLanguageTag([String separator = '-']) {
+    final tag = _locale.toString();
+    return separator == '-' ? tag : tag.replaceAll('-', separator);
+  }
 
   @override
   bool operator ==(Object other) =>
