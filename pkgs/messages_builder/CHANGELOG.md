@@ -2,6 +2,7 @@
 
 - Adapt to output data files to assets.
 - Allow `intl: ^0.20.0`.
+- Support ICU single-quote escaping (`''` and quoted `{`/`}`) in `Parser`.
 
 ## 0.2.1
 
