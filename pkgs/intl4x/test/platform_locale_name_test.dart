@@ -24,8 +24,11 @@ void main() {
     'uz_UZ.UTF-8@cyrillic': 'uz-Cyrl-UZ',
     'sd_IN@devanagari': 'sd-Deva-IN',
     'C': 'und',
+    'c': 'und',
     'C.UTF-8': 'und',
     'POSIX': 'und',
+    'posix': 'und',
+    'posix.UTF-8': 'und',
     '': 'und',
     // Windows: `GetUserDefaultLocaleName`.
     'en-US': 'en-US',

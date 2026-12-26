@@ -76,6 +76,11 @@ void main() {
     test('toLanguageTag', () {
       final locale = Locale.parse('de-DE');
       expect(locale.toLanguageTag(), 'de-DE');
+      expect(locale.toLanguageTag('_'), 'de_DE');
+      expect(
+        Locale.parse('zh-Hans-CN-u-ca-buddhist').toLanguageTag('_'),
+        'zh_Hans_CN_u_ca_buddhist',
+      );
     });
 
     test('withCalendar', () {
@@ -87,6 +92,18 @@ void main() {
       final locale = Locale.parse('en-US')
           .withNumberingSystem(NumberingSystem.arabic);
       expect(locale.toLanguageTag(), 'en-US-u-nu-arab');
+      expect(
+        Locale.parse('en-US')
+            .withNumberingSystem(NumberingSystem.hanjadecimal)
+            .toLanguageTag(),
+        'en-US-u-nu-hanidec',
+      );
+      expect(
+        Locale.parse('en-US')
+            .withNumberingSystem(NumberingSystem.tamildecimal)
+            .toLanguageTag(),
+        'en-US-u-nu-tamldec',
+      );
     });
 
     test('withClockStyle', () {

@@ -1,5 +1,9 @@
 ## 2.0.0-wip
 
+- Fix `Locale.toLanguageTag` ignoring its `separator` parameter, fix the CLDR
+  numbering system codes for `NumberingSystem.hanjadecimal` (`hanidec`) and
+  `NumberingSystem.tamildecimal` (`tamldec`), and match `C` / `POSIX`
+  case-insensitively in `platformLocaleNameToBcp47`.
 - Fix `YearStyle.auto` and `YearStyle.full` on web (ECMA) not disambiguating
   years like ICU4X: two-digit years are now only used for 1950 to 2049, and
   the era is shown for years below 1000, including BC years.
