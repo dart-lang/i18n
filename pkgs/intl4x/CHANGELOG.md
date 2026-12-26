@@ -1,5 +1,10 @@
 ## 2.0.0-wip
 
+- Fix `NumberFormat` on native platforms ignoring `roundingIncrement`, stop
+  hardcoding 2 default fraction digits for `CurrencyStyle` on web (ECMA) when
+  `digits` is passed for currencies with different ISO 4217 minor units (such as
+  `JPY` or `KWD`), and fix the `FractionDigits` and `Digits.withFractionDigits`
+  constructor asserts.
 - Fix `NumberFormat` significant digits for numbers with `|x| < 1` and leading
   integer zeros, trailing zero trimming after rounding, `RoundingPriority`, and
   `TrailingZeroDisplay.stripIfInteger` on native platforms, and stop injecting
