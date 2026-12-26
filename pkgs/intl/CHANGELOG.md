@@ -1,6 +1,11 @@
 ## 0.20.4-wip
  * Validate locale paths in `FileDataReader` to ensure they remain inside the target data directory.
  * Add a note in `README.md` encouraging users to try out `package:intl4x`.
+ * Format negative numbers that round to zero, and -0.0, without a minus sign in
+   `NumberFormat`, so -0.001 in USD is now `$0.00` instead of `-$0.00`. Compact
+   formats with an explicit sign print `+0`. Fixes issues
+   [#231](https://github.com/dart-lang/i18n/issues/231) and
+   [#962](https://github.com/dart-lang/i18n/issues/962).
 
 ## 0.20.3
  * Updated the Turkish Lira (TRY) currency symbol in `simpleCurrencySymbols`

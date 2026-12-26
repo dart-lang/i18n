@@ -115,6 +115,28 @@ void main() {
   compactWithExplicitSign.forEach(_validateWithExplicitSign);
   parsingTestCases.forEach(_validateParsing);
 
+  test('Negative numbers that round to zero have no minus sign', () {
+    var compact = NumberFormat.compact(locale: 'en_US')
+      ..maximumFractionDigits = 0;
+    expect(compact.format(-0.4), '0');
+    expect(compact.format(-0.0), '0');
+    expect(compact.format(-0.6), '-1');
+
+    var currency = NumberFormat.compactCurrency(locale: 'en_US', symbol: r'$');
+    expect(currency.format(-0.001), r'$0.00');
+    expect(currency.format(-0.01), r'-$0.01');
+  });
+
+  test('Explicit sign is chosen after rounding', () {
+    var format = NumberFormat.compact(locale: 'en_US', explicitSign: true)
+      ..maximumFractionDigits = 0;
+    expect(format.format(0), '+0');
+    expect(format.format(0.4), '+0');
+    expect(format.format(-0.0), '+0');
+    expect(format.format(-0.4), '+0');
+    expect(format.format(-0.6), '-1');
+  });
+
   test('Patterns are consistent across locales', () {
     void checkPatterns(Map<int, Map<String, String>> patterns) {
       expect(patterns, isNotEmpty);

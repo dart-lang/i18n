@@ -444,6 +444,77 @@ void runTests(Map<String, num> allTestNumbers) {
     expect(f.format(0.12), '+12%');
   });
 
+  group('Negative numbers that round to zero have no minus sign', () {
+    void expectFormats(NumberFormat format, Map<num, String> expected) {
+      expected.forEach((number, text) {
+        expect(format.format(number), text, reason: '$number');
+      });
+    }
+
+    test('currency', () {
+      expectFormats(NumberFormat.currency(locale: 'en_US', symbol: r'$'), {
+        -0.001: r'$0.00',
+        -0.0049: r'$0.00',
+        -0.0: r'$0.00',
+        -0.005: r'-$0.01',
+        -0.01: r'-$0.01',
+        -0.999: r'-$1.00',
+        -1: r'-$1.00',
+      });
+    });
+
+    test('decimal without fraction digits', () {
+      expectFormats(
+        NumberFormat.decimalPattern('en_US')..maximumFractionDigits = 0,
+        {-0.001: '0', -0.01: '0', -0.4: '0', -0.0: '0', -0.5: '-1', -10: '-10'},
+      );
+    });
+
+    test('percent', () {
+      expectFormats(NumberFormat.percentPattern('en_US'), {
+        -0.001: '0%',
+        -0.01: '-1%',
+        -1: '-100%',
+      });
+    });
+
+    test('padded integer digits', () {
+      expectFormats(NumberFormat('000', 'en_US'), {-0.4: '000', -1: '-001'});
+    });
+
+    test('non-ASCII digits', () {
+      expectFormats(NumberFormat('0.00', 'ar_EG'), {-0.001: '٠٫٠٠'});
+    });
+
+    test('exponential', () {
+      expectFormats(NumberFormat('0.##E0', 'en_US'), {
+        -0.0: '0E0',
+        -0.001: '-1E-3',
+      });
+    });
+
+    test('significant digits', () {
+      expectFormats(
+        NumberFormat.decimalPattern('en_US')..maximumSignificantDigits = 2,
+        {-0.0: '0', -0.00123: '-0.0012'},
+      );
+      // The fraction rounds up to 0.10, but isn't printed.
+      expectFormats(
+        NumberFormat.currency(locale: 'en_US', symbol: r'$')
+          ..minimumSignificantDigits = 0,
+        {-0.095: r'$0', -1.5: r'-$2'},
+      );
+    });
+
+    test('positive and negative affixes', () {
+      expectFormats(NumberFormat('+0.0;(0.0)', 'en_US'), {
+        0: '+0.0',
+        -0.01: '+0.0',
+        -0.1: '(0.1)',
+      });
+    });
+  });
+
   test('Unparseable', () {
     var format = NumberFormat.currency();
     expect(() => format.parse('abcdefg'), throwsFormatException);
