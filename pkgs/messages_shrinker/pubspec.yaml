@@ -12,8 +12,7 @@ dependencies:
   analyzer: ^6.2.0
   args: ^2.4.2
   messages: ^0.3.0-wip
-  messages_builder: ^0.2.0
-  messages_serializer: ^0.3.0-wip
+  messages_builder: ^0.3.0-wip
 
 dev_dependencies:
   dart_flutter_team_lints: ^3.0.0

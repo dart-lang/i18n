@@ -8,7 +8,7 @@ import 'package:messages/messages.dart';
 import 'package:messages_builder/arb_parser.dart';
 import 'package:messages_builder/located_message_file.dart';
 import 'package:messages_builder/message_family.dart';
-import 'package:messages_serializer/messages_serializer.dart';
+import 'package:messages_builder/serializer.dart';
 import 'package:test/test.dart';
 
 /// Parses [arb] the same way as an ARB file read from disk.

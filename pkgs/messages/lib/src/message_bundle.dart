@@ -34,7 +34,7 @@ class MessageBundle {
         _cache = List<Message?>.filled(rawMessages.length, null),
         _pluralRule = pluralRule;
 
-  /// Parses a JSON message data file produced by `messages_serializer`.
+  /// Parses a JSON message data file produced by `messages_builder`.
   ///
   /// Throws a [FormatException] if the payload version is unsupported or
   /// malformed, and an [ArgumentError] if [expectedHash] does not match [hash].
