@@ -26,8 +26,9 @@ class MethodGeneration {
     final indexStr = options.indexType == IndexType.enumerate
         ? '${enumName(context)}.${message.name}.index'
         : index.toString();
-    final body =
-        '_currentMessages.generateStringAtIndex($indexStr, [$arguments])';
+    final body = arguments.isEmpty
+        ? '_currentMessages.format($indexStr)'
+        : '_currentMessages.format($indexStr, [$arguments])';
     final methodType = message.placeholders.isEmpty ? MethodType.getter : null;
     return Method(
       (mb) => mb
@@ -63,7 +64,11 @@ class MethodGeneration {
         final loading = switch (options.deserialization) {
           DeserializationType.web => '''
           final data = await _assetLoader(dataFile);
-          final messageList = MessageListJson.fromString(data, _pluralSelector);''',
+          final messageList = MessageBundle.fromJson(
+            data,
+            expectedHash: info?.\$2,
+            pluralRule: _pluralRule,
+          );''',
         };
         final loadLibraries = emptyFiles.entries
             .map(
@@ -91,10 +96,6 @@ if (locale == '${e.key}') {
             }
             $loadLibraries
             $loading
-            if (messageList.preamble.hash != info?.\$2) {
-              throw ArgumentError(\'\'\'
-              Messages file for locale \$locale has different hash "\${messageList.preamble.hash}" than generated code "\${info?.\$2}".\'\'\');
-            }
             _messages[locale] = messageList;
           }
           _currentLocale = locale;
@@ -130,7 +131,7 @@ if (locale == '${e.key}') {
         ..type = MethodType.getter
         ..lambda = true
         ..body = const Code('_messages[currentLocale]!')
-        ..returns = const Reference('MessageList'),
+        ..returns = const Reference('MessageBundle'),
     );
     final getCurrentLocale = Method(
       (mb) => mb
@@ -140,24 +141,6 @@ if (locale == '${e.key}') {
         ..body = const Code('_currentLocale')
         ..returns = const Reference('String'),
     );
-    final getMessagebyId = Method((mb) => mb
-      ..name = 'getById'
-      ..requiredParameters.addAll([
-        Parameter(
-          (pb) => pb
-            ..name = 'id'
-            ..type = const Reference('String'),
-        )
-      ])
-      ..optionalParameters.add(Parameter(
-        (pb) => pb
-          ..name = 'args'
-          ..type = const Reference('List<dynamic>')
-          ..defaultTo = const Code('const []'),
-      ))
-      ..body =
-          const Code('return _currentMessages.generateStringAtId(id, args);')
-      ..returns = const Reference('String'));
     final findByEnum = Method((mb) => mb
       ..name = 'getByEnum'
       ..annotations
@@ -173,15 +156,13 @@ if (locale == '${e.key}') {
           ..type = const Reference('List<dynamic>')
           ..defaultTo = const Code('const []'),
       ))
-      ..body =
-          const Code('_currentMessages.generateStringAtIndex(val.index, args)')
+      ..body = const Code('_currentMessages.format(val.index, args)')
       ..lambda = true
       ..returns = const Reference('String'));
 
     return [
       getCurrentLocale,
       getCurrentMessages,
-      if (options.findById) getMessagebyId,
       if (options.indexType == IndexType.enumerate) findByEnum,
       getKnownLocales,
       loadLocale,

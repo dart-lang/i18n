@@ -57,7 +57,7 @@ class MessageDataFileBuilder {
         final arbFilePath = messageFile.path;
         print('Generating $arbFilePath, bundle this in your assets.');
 
-        final serializer = JsonSerializer(options.findById);
+        const serializer = JsonSerializer();
 
         final data = _arbToData(messageFile.file, serializer);
 
@@ -78,13 +78,11 @@ class MessageDataFileBuilder {
 
   String _arbToData(
     MessageFile messageBundle,
-    Serializer<String> serializer,
+    JsonSerializer serializer,
   ) =>
-      serializer
-          .serialize(
-            messageBundle.hash,
-            messageBundle.locale ?? 'en_US',
-            messageBundle.messages.map((e) => e.message).toList(),
-          )
-          .data;
+      serializer.serialize(
+        messageBundle.hash,
+        messageBundle.locale ?? 'en_US',
+        messageBundle.messages.map((e) => e.message).toList(),
+      );
 }

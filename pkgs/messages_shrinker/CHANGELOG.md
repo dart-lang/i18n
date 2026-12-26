@@ -2,6 +2,7 @@
 
 - Add license header.
 - Fixes related to API change in package:messages_builder.
+- Adapt to `MessageBundle` and JSON format v1.
 
 ## 0.2.1
 

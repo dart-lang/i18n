@@ -2,63 +2,53 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:math';
-
 import 'package:intl/intl.dart' as old_intl;
-import 'package:messages/messages_json.dart';
+import 'package:messages/messages.dart';
 import 'package:messages_serializer/messages_serializer.dart';
 import 'package:test/test.dart';
 
-Message intlPluralSelector(
-  num howMany,
-  String locale, {
-  Map<int, Message>? numberCases,
-  Map<int, Message>? wordCases,
-  Message? few,
-  Message? many,
-  required Message other,
-}) {
-  return old_intl.Intl.pluralLogic(
-    howMany,
-    few: few,
-    many: many,
-    zero: numberCases?[0] ?? wordCases?[0],
-    one: numberCases?[1] ?? wordCases?[1],
-    two: numberCases?[2] ?? wordCases?[2],
-    other: other,
-    locale: locale,
-  );
-}
+PluralCategory intlPluralRule(num count, String locale) =>
+    old_intl.Intl.pluralLogic(
+      count,
+      zero: PluralCategory.zero,
+      one: PluralCategory.one,
+      two: PluralCategory.two,
+      few: PluralCategory.few,
+      many: PluralCategory.many,
+      other: PluralCategory.other,
+      locale: locale,
+    );
 
-StringMessage stringMessage = StringMessage('Hello World', id: 'hello_world');
+final stringMessage = StringMessage.literal('Hello World');
+const interpolatedMessage = StringMessage([0, ' meets ', 1]);
 
-CombinedMessage combinedMessage = CombinedMessage('combined', [
-  StringMessage('First '),
-  StringMessage('Second'),
+final combinedMessage = CombinedMessage([
+  StringMessage.literal('First '),
+  StringMessage.literal('Second'),
 ]);
 
-PluralMessage pluralMessage = PluralMessage(
-  id: 'pluralMes',
-  few: StringMessage('few case'),
-  many: StringMessage('many case'),
-  numberCases: {1: StringMessage('oneNumber case')},
-  wordCases: {2: StringMessage('twoWord case')},
-  other: StringMessage('Other case'),
+final pluralMessage = PluralMessage(
   argIndex: 0,
+  exactCases: {1: StringMessage.literal('oneNumber case')},
+  categoryCases: {
+    PluralCategory.two: StringMessage.literal('twoWord case'),
+    PluralCategory.few: StringMessage.literal('few case'),
+    PluralCategory.many: StringMessage.literal('many case'),
+  },
+  other: StringMessage.literal('Other case'),
 );
 
-SelectMessage selectMessage = SelectMessage(
-  StringMessage('Other'),
-  {
-    'case1': StringMessage('Case1'),
-    'case2': StringMessage('Case2'),
+final selectMessage = SelectMessage(
+  argIndex: 0,
+  cases: {
+    'case1': StringMessage.literal('Case1'),
+    'case2': StringMessage.literal('Case2'),
   },
-  0,
-  'selectMes',
+  other: StringMessage.literal('Other'),
 );
 
 void main() {
-  test('Serialize with IDs', () {
+  test('Serialize partially preserves original indices', () {
     final messages = [
       stringMessage,
       combinedMessage,
@@ -66,112 +56,44 @@ void main() {
       selectMessage,
     ];
     final serialized =
-        JsonSerializer(true).serialize('hash', 'locale', messages);
-    final deserialize =
-        JsonDeserializer(serialized.data).deserialize(intlPluralSelector);
-    expect(
-      deserialize.messages.map((e) => e.id),
-      orderedEquals(messages.map((e) => e.id)),
+        const JsonSerializer().serialize('hash', 'en', messages, {1, 3});
+    final bundle = MessageBundle.fromJson(
+      serialized,
+      expectedHash: 'hash',
+      pluralRule: intlPluralRule,
     );
-  });
-
-  test('Serialize partially', () {
-    final messages = [
-      stringMessage,
-      combinedMessage,
-      pluralMessage,
-      selectMessage,
-    ];
-    final serialized =
-        JsonSerializer(true).serialize('hash', 'locale', messages, [1, 3]);
-    final deserialize =
-        JsonDeserializer(serialized.data).deserialize(intlPluralSelector);
-    expect(
-      deserialize.messages.map((e) => e.id),
-      orderedEquals([messages[1], messages[3]].map((e) => e.id)),
-    );
+    expect(bundle.messageAt(0), isNull);
+    expect(bundle.format(1), 'First Second');
+    expect(bundle.messageAt(2), isNull);
+    expect(bundle.format(3, ['case1']), 'Case1');
   });
 
   test('First serialize, then deserialize again', () {
-    final messageTypes = [
-      [stringMessage],
-      [
-        stringMessage,
-        combinedMessage,
-        pluralMessage,
-        selectMessage,
-      ]
+    final messages = [
+      stringMessage,
+      interpolatedMessage,
+      combinedMessage,
+      pluralMessage,
+      selectMessage,
     ];
-    final params = [
-      for (var writeId in [true, false])
-        for (var messages in messageTypes) (writeId, messages)
-    ];
-    for (final (writeId, messages) in params) {
-      serializeThenDeserialize<String>(
-        messages,
-        JsonSerializer(writeId),
-        JsonDeserializer.new,
-      );
-    }
+    const hash = 'testhash';
+    const locale = 'de_DE';
+    final serialized = const JsonSerializer().serialize(hash, locale, messages);
+    final bundle = MessageBundle.fromJson(
+      serialized,
+      expectedHash: hash,
+      pluralRule: intlPluralRule,
+    );
+
+    expect(bundle.hash, hash);
+    expect(bundle.locale, locale);
+    expect(bundle.length, messages.length);
+    expect(bundle.format(0), 'Hello World');
+    expect(bundle.format(1, ['Ada', 'Charles']), 'Ada meets Charles');
+    expect(bundle.format(2), 'First Second');
+    expect(bundle.format(3, [1]), 'oneNumber case');
+    expect(bundle.format(3, [5]), 'Other case');
+    expect(bundle.format(4, ['case2']), 'Case2');
+    expect(bundle.format(4, ['other']), 'Other');
   });
-}
-
-void serializeThenDeserialize<T>(
-  List<Message> messages,
-  Serializer<T> serializer,
-  Deserializer Function(T data) deserializerBuilder,
-) {
-  final hash = 'testhash';
-  final locale = 'de_DE';
-  final serialized = serializer.serialize(hash, locale, messages);
-
-  final deserializer = deserializerBuilder(serialized.data);
-  final deserialized = deserializer.deserialize(intlPluralSelector);
-
-  expect(deserialized.preamble.hash, hash);
-  expect(deserialized.preamble.locale, locale);
-  if (deserialized is MessageListJson) {
-    compareMessages(deserialized.messages, messages);
-  }
-}
-
-void compareMessages(
-  List<Message> deserializedMessages,
-  List<Message> originalMessages,
-) {
-  final maxLength = max(deserializedMessages.length, originalMessages.length);
-  for (var i = 0; i < maxLength; i++) {
-    compareMessage(originalMessages[i], deserializedMessages[i]);
-  }
-}
-
-void compareMessage(Message? original, Message? deserialized) {
-  if (original is StringMessage) {
-    expect((deserialized as StringMessage).value, original.value);
-  } else if (original is PluralMessage) {
-    final deserialized2 = deserialized as PluralMessage;
-    for (final key in original.wordCases.keys) {
-      compareMessage(
-        deserialized2.wordCases[key],
-        original.wordCases[key],
-      );
-    }
-    for (final key in original.numberCases.keys) {
-      compareMessage(
-        deserialized.numberCases[key],
-        original.numberCases[key],
-      );
-    }
-    compareMessage(deserialized.few, original.few);
-    compareMessage(deserialized.many, original.many);
-    compareMessage(deserialized.other, original.other);
-    expect(deserialized.argIndex, original.argIndex);
-  } else if (original is SelectMessage) {
-    compareMessage((deserialized as SelectMessage).other, original.other);
-    for (var caseKey in original.cases.keys) {
-      expect(deserialized.cases.keys, contains(caseKey));
-      compareMessage(deserialized.cases[caseKey]!, original.cases[caseKey]!);
-    }
-    expect(deserialized.argIndex, original.argIndex);
-  }
 }
