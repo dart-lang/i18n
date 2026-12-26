@@ -524,4 +524,11 @@ void runDateTests(SubsetFuncType subsetFunc) {
     expect(oneToTwelve.format(late), '12');
     expect(zeroToEleven.format(late), '00');
   });
+
+  test('Scottish Gaelic date formatting', () {
+    if (!subset.contains('gd')) return;
+    var date = DateTime(2012, 1, 27);
+    expect(DateFormat.yMMMMd('gd').format(date), '27mh dhen Fhaoilleach 2012');
+    expect(DateFormat.yMd('gd').format(date), '27/1/2012');
+  });
 }

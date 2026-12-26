@@ -345,6 +345,21 @@ void main() {
     var result = format.format(98765);
     expect(result, '()9.88\u4e07');
   });
+
+  test('Scottish Gaelic (gd) compact number and currency formatting', () {
+    expect(NumberFormat.compact(locale: 'gd').format(1234), '1.23K');
+    expect(NumberFormat.compact(locale: 'gd').format(1234567), '1.23M');
+    expect(NumberFormat.compactLong(locale: 'gd').format(1000), '1 mhìle');
+    expect(NumberFormat.compactLong(locale: 'gd').format(3000), '3 mìltean');
+    expect(
+      NumberFormat.compactLong(locale: 'gd').format(1234000),
+      '1.23 millean',
+    );
+    expect(
+      NumberFormat.compactSimpleCurrency(locale: 'gd').format(1234),
+      '£1.23K',
+    );
+  });
 }
 
 /// Tests for [NumberFormat.compactSimpleCurrency] and

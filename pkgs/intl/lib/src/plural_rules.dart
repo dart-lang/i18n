@@ -319,6 +319,19 @@ PluralCase _ga_rule() {
   return OTHER;
 }
 
+PluralCase _gd_rule() {
+  if (_n == 1 || _n == 11) {
+    return ONE;
+  }
+  if (_n == 2 || _n == 12) {
+    return TWO;
+  }
+  if ([3, 4, 5, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19].contains(_n)) {
+    return FEW;
+  }
+  return OTHER;
+}
+
 PluralCase _he_rule() {
   if ((_i == 1) && (_v == 0) || (_i == 0) && !(_v == 0)) {
     return ONE;
@@ -544,6 +557,7 @@ final pluralRules = {
   'fr_CH': _fr_rule,
   'fur': _af_rule,
   'ga': _ga_rule,
+  'gd': _gd_rule,
   'gl': _ast_rule,
   'gsw': _af_rule,
   'gu': _am_rule,

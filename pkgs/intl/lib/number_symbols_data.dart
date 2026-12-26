@@ -934,6 +934,25 @@ Map<String, NumberSymbols> numberFormatSymbols = <String, NumberSymbols>{
     CURRENCY_PATTERN: '\u00A4#,##0.00',
     DEF_CURRENCY_CODE: 'EUR',
   ),
+  // Number formatting symbols for locale gd.
+  "gd": new NumberSymbols(
+    NAME: "gd",
+    DECIMAL_SEP: '.',
+    GROUP_SEP: ',',
+    PERCENT: '%',
+    ZERO_DIGIT: '0',
+    PLUS_SIGN: '+',
+    MINUS_SIGN: '-',
+    EXP_SYMBOL: 'E',
+    PERMILL: '\u2030',
+    INFINITY: '\u221E',
+    NAN: 'NaN',
+    DECIMAL_PATTERN: '#,##0.###',
+    SCIENTIFIC_PATTERN: '#E0',
+    PERCENT_PATTERN: '#,##0%',
+    CURRENCY_PATTERN: '\u00A4#,##0.00',
+    DEF_CURRENCY_CODE: 'GBP',
+  ),
   // Number formatting symbols for locale gl.
   "gl": new NumberSymbols(
     NAME: "gl",
@@ -3664,6 +3683,47 @@ Map<String, CompactNumberSymbols> compactNumberSymbols = {
     },
     COMPACT_DECIMAL_SHORT_CURRENCY_PATTERN: const {
       3: {'other': '\u00A40k'},
+      6: {'other': '\u00A40M'},
+      9: {'other': '\u00A40B'},
+      12: {'other': '\u00A40T'},
+    },
+  ),
+  // Compact number symbols for locale gd.
+  "gd": new CompactNumberSymbols(
+    COMPACT_DECIMAL_SHORT_PATTERN: const {
+      3: {'other': '0K'},
+      6: {'other': '0M'},
+      9: {'other': '0B'},
+      12: {'other': '0T'},
+    },
+    COMPACT_DECIMAL_LONG_PATTERN: const {
+      3: {
+        'few': '0 m\u00ECltean',
+        'one': '0 mh\u00ECle',
+        'other': '0 m\u00ECle',
+        'two': '0 mh\u00ECle',
+      },
+      6: {
+        'few': '0 milleanan',
+        'one': '0 mhillean',
+        'other': '0 millean',
+        'two': '0 mhillean',
+      },
+      9: {
+        'few': '0 billeanan',
+        'one': '0 bhillean',
+        'other': '0 billean',
+        'two': '0 bhillean',
+      },
+      12: {
+        'few': '0 trilleanan',
+        'one': '0 trillean',
+        'other': '0 trillean',
+        'two': '0 thrillean',
+      },
+    },
+    COMPACT_DECIMAL_SHORT_CURRENCY_PATTERN: const {
+      3: {'other': '\u00A40K'},
       6: {'other': '\u00A40M'},
       9: {'other': '\u00A40B'},
       12: {'other': '\u00A40T'},

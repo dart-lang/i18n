@@ -674,6 +674,15 @@ void runTests(Map<String, num> allTestNumbers) {
     expect(NumberFormat.currency(locale: 'zh_Hant_TW').format(12), 'TWD12.00');
     expect(NumberFormat.currency(locale: 'zh_Hant_CN').format(12), 'CNY12.00');
   });
+
+  test('Scottish Gaelic (gd) decimal and currency formatting', () {
+    expect(NumberFormat.decimalPattern('gd').format(1234.56), '1,234.56');
+    expect(NumberFormat.currency(locale: 'gd').format(1234.56), 'GBP1,234.56');
+    expect(
+      NumberFormat.simpleCurrency(locale: 'gd').format(1234.56),
+      '£1,234.56',
+    );
+  });
 }
 
 String stripExtras(String input) {

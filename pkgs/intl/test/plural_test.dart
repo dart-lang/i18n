@@ -161,6 +161,34 @@ const String expectedSr = '''
 25:Other
 ''';
 
+const String expectedGd = '''
+0:Other
+1:One
+2:Two
+3:Few
+4:Few
+5:Few
+6:Few
+7:Few
+8:Few
+9:Few
+10:Few
+11:One
+12:Two
+13:Few
+14:Few
+15:Few
+16:Few
+17:Few
+18:Few
+19:Few
+20:Other
+21:Other
+100:Other
+101:Other
+1000:Other
+''';
+
 String plural(dynamic n, String? locale) => Intl.plural(
   n,
   locale: locale,
@@ -188,6 +216,19 @@ String pluralNoZero(dynamic n, String? locale) => Intl.plural(
   other: '$n:Other',
 );
 
+String pluralGd(dynamic n, String? locale) => Intl.plural(
+  n,
+  locale: locale,
+  name: 'plural',
+  desc: 'A simple plural test case',
+  examples: {'n': 1},
+  args: [n],
+  one: '$n:One',
+  two: '$n:Two',
+  few: '$n:Few',
+  other: '$n:Other',
+);
+
 void main() {
   verifyLocaleDefinition();
 
@@ -196,6 +237,20 @@ void main() {
   verify(expectedEn, 'en', plural);
   verify(expectedRo, 'ro', pluralNoZero);
   verify(expectedSr, 'sr', pluralNoZero);
+  verify(expectedGd, 'gd', pluralGd);
+
+  test('Check gd decimal plural rules', () {
+    expect(pluralGd(0.5, 'gd'), '0.5:Other');
+    expect(pluralGd(1.5, 'gd'), '1.5:Other');
+    expect(pluralGd(2.5, 'gd'), '2.5:Other');
+    expect(pluralGd(3.5, 'gd'), '3.5:Other');
+    expect(pluralGd(10.5, 'gd'), '10.5:Other');
+    expect(pluralGd(11.5, 'gd'), '11.5:Other');
+    expect(pluralGd(12.5, 'gd'), '12.5:Other');
+    expect(pluralGd(13.5, 'gd'), '13.5:Other');
+    expect(pluralGd(19.5, 'gd'), '19.5:Other');
+    expect(pluralGd(20.5, 'gd'), '20.5:Other');
+  });
 
   test('Check null howMany', () {
     expect(plural(0, null), '0:Zero');
