@@ -30,7 +30,7 @@ Locale parseLocale(String s) {
   }
 }
 
-class LocaleEcma implements Locale {
+final class LocaleEcma extends LocaleImpl {
   final LocaleJS _locale;
 
   LocaleEcma(this._locale);
@@ -58,17 +58,6 @@ class LocaleEcma implements Locale {
 
   @override
   String toLanguageTag([String separator = '-']) => _locale.toString();
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is Locale && toLanguageTag() == other.toLanguageTag());
-
-  @override
-  int get hashCode => toLanguageTag().hashCode;
-
-  @override
-  String toString() => toLanguageTag();
 
   @override
   Locale withCalendar(Calendar calendar) => LocaleEcma(

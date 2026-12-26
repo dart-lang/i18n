@@ -1,5 +1,8 @@
 ## 2.0.0-wip
 
+- Breaking: Make `Locale`, `DateTimeFormat`, `DateTimeFormatterStandalone`,
+  `DateTimeFormatter`, `ZonedDateTimeFormatter`, `Notation`, and `FormatStyle`
+  `abstract final` classes so every public class in `package:intl4x` is `final`.
 - Fix `YearStyle.auto` and `YearStyle.full` on web (ECMA) not disambiguating
   years like ICU4X: two-digit years are now only used for 1950 to 2049, and
   the era is shown for years below 1000, including BC years.

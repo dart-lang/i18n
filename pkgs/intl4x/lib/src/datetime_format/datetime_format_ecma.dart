@@ -158,7 +158,7 @@ _YearVariant _yearVariantFor(
   return _YearVariant.standard;
 }
 
-class _FormatterStandaloneECMA extends FormatterStandaloneImpl {
+final class _FormatterStandaloneECMA extends FormatterStandaloneImpl {
   final Locale locale;
   final DateTimeFormatImpl impl;
   final _DateTimeJSOptions Function(_YearVariant yearVariant) _optionsJS;
@@ -199,7 +199,7 @@ class _FormatterStandaloneECMA extends FormatterStandaloneImpl {
       _formatFor(start.year, end.year).formatRange(start.jsUtc, end.jsUtc);
 }
 
-class _FormatterECMA extends FormatterImpl {
+final class _FormatterECMA extends FormatterImpl {
   final Locale locale;
   final _DateTimeJSOptions Function(bool omitMinute, _YearVariant yearVariant)
   _optionsJS;
@@ -284,7 +284,7 @@ class _FormatterECMA extends FormatterImpl {
       _FormatterZonedECMA(TimeZoneType.shortOffset, this);
 }
 
-class _FormatterZonedECMA extends FormatterZonedImpl {
+final class _FormatterZonedECMA extends FormatterZonedImpl {
   final _FormatterECMA _formatter;
 
   _FormatterZonedECMA(TimeZoneType timeZoneType, this._formatter)
