@@ -5,7 +5,7 @@
 import 'dart:async';
 
 import 'package:meta/meta.dart';
-import 'package:test/test.dart';
+import 'package:test/scaffolding.dart';
 
 @isTest
 void testWithFormatting<T>(

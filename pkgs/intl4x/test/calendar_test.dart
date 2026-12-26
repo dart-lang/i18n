@@ -2,8 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
+import 'package:checks/checks.dart';
 import 'package:intl4x/calendar.dart';
-import 'package:test/test.dart';
+import 'package:test/scaffolding.dart';
 
 import 'utils.dart';
 
@@ -11,36 +12,36 @@ void main() {
   group('firstDayOfWeek', () {
     testWithFormatting('en-US', () {
       final locale = Locale.parse('en-US');
-      expect(Weekday.firstDayOfWeek(locale), Weekday.sunday);
+      check(Weekday.firstDayOfWeek(locale)).equals(Weekday.sunday);
     });
 
     testWithFormatting('fr-FR', () {
       final locale = Locale.parse('fr-FR');
-      expect(Weekday.firstDayOfWeek(locale), Weekday.monday);
+      check(Weekday.firstDayOfWeek(locale)).equals(Weekday.monday);
     });
 
     testWithFormatting('ar-EG', () {
       final locale = Locale.parse('ar-EG');
-      expect(Weekday.firstDayOfWeek(locale), Weekday.saturday);
+      check(Weekday.firstDayOfWeek(locale)).equals(Weekday.saturday);
     });
   });
 
   group('Weekday ISO enum', () {
     test('values', () {
-      expect(Weekday.monday.isoIndex, 1);
-      expect(Weekday.tuesday.isoIndex, 2);
-      expect(Weekday.wednesday.isoIndex, 3);
-      expect(Weekday.thursday.isoIndex, 4);
-      expect(Weekday.friday.isoIndex, 5);
-      expect(Weekday.saturday.isoIndex, 6);
-      expect(Weekday.sunday.isoIndex, 7);
+      check(Weekday.monday.isoIndex).equals(1);
+      check(Weekday.tuesday.isoIndex).equals(2);
+      check(Weekday.wednesday.isoIndex).equals(3);
+      check(Weekday.thursday.isoIndex).equals(4);
+      check(Weekday.friday.isoIndex).equals(5);
+      check(Weekday.saturday.isoIndex).equals(6);
+      check(Weekday.sunday.isoIndex).equals(7);
     });
 
     test('fromIsoIndex', () {
-      expect(Weekday.fromIsoIndex(1), Weekday.monday);
-      expect(Weekday.fromIsoIndex(7), Weekday.sunday);
-      expect(() => Weekday.fromIsoIndex(0), throwsArgumentError);
-      expect(() => Weekday.fromIsoIndex(8), throwsArgumentError);
+      check(Weekday.fromIsoIndex(1)).equals(Weekday.monday);
+      check(Weekday.fromIsoIndex(7)).equals(Weekday.sunday);
+      check(() => Weekday.fromIsoIndex(0)).throws<ArgumentError>();
+      check(() => Weekday.fromIsoIndex(8)).throws<ArgumentError>();
     });
   });
 }

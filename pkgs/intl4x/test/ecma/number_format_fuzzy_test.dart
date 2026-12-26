@@ -8,8 +8,9 @@ library;
 import 'dart:js_interop';
 import 'dart:math';
 
+import 'package:checks/checks.dart';
 import 'package:intl4x/number_format.dart';
-import 'package:test/test.dart';
+import 'package:test/scaffolding.dart';
 
 import '../utils.dart';
 
@@ -75,11 +76,10 @@ void main() {
         object,
       ).format(number.toJS);
       final dartFormat = formatter(locale).format(number);
-      expect(
+      check(
         dartFormat,
-        jsFormat,
-        reason: 'With number $number, locale $locale, options $desc',
-      );
+        because: 'With number $number, locale $locale, options $desc',
+      ).equals(jsFormat);
     }
   });
 }

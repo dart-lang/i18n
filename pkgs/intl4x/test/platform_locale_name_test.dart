@@ -2,9 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
+import 'package:checks/checks.dart';
 import 'package:intl4x/locale.dart';
 import 'package:intl4x/src/locale/platform_locale_name.dart';
-import 'package:test/test.dart';
+import 'package:test/scaffolding.dart';
 
 void main() {
   const cases = {
@@ -73,16 +74,15 @@ void main() {
     for (final MapEntry(key: localeName, value: expected) in cases.entries) {
       test('"$localeName" -> "$expected"', () {
         final tag = platformLocaleNameToBcp47(localeName);
-        expect(tag, expected);
-        expect(() => Locale.parse(tag), returnsNormally);
+        check(tag).equals(expected);
+        check(() => Locale.parse(tag)).returnsNormally();
       });
     }
 
     test('POSIX variant parses identically as -u-va-posix', () {
-      expect(
+      check(
         Locale.parse(platformLocaleNameToBcp47('en_US_POSIX')).toLanguageTag(),
-        'en-US-u-va-posix',
-      );
+      ).equals('en-US-u-va-posix');
     });
   });
 }

@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
+import 'package:checks/checks.dart';
 import 'package:intl4x/case_mapping.dart';
-import 'package:test/test.dart';
 
 void main() {
   {
@@ -12,34 +12,34 @@ void main() {
     final en = Locale.parse('en');
 
     final upper = 'TICKET';
-    expect(upper.toLocaleLowerCase(en), 'ticket');
-    expect(upper.toLocaleLowerCase(tr), 'tıcket');
+    check(upper.toLocaleLowerCase(en)).equals('ticket');
+    check(upper.toLocaleLowerCase(tr)).equals('tıcket');
 
     final lower = 'i';
-    expect(lower.toLocaleUpperCase(en), 'I');
-    expect(lower.toLocaleUpperCase(tr), 'İ');
+    check(lower.toLocaleUpperCase(en)).equals('I');
+    check(lower.toLocaleUpperCase(tr)).equals('İ');
     // #endregion case_mapping
   }
   {
     // #region to_locale_lower_case
-    expect('İ'.toLocaleLowerCase(Locale.parse('en-US')), 'i̇');
+    check('İ'.toLocaleLowerCase(Locale.parse('en-US'))).equals('i̇');
     // #endregion to_locale_lower_case
   }
   {
     // #region to_locale_upper_case
-    expect('i'.toLocaleUpperCase(Locale.parse('tr')), 'İ');
+    check('i'.toLocaleUpperCase(Locale.parse('tr'))).equals('İ');
     // #endregion to_locale_upper_case
   }
   {
     // #region to_lower_case
     final caseMapping = CaseMapping(locale: Locale.parse('en-US'));
-    expect(caseMapping.toLowerCase('İ'), 'i̇');
+    check(caseMapping.toLowerCase('İ')).equals('i̇');
     // #endregion to_lower_case
   }
   {
     // #region to_upper_case
     final caseMapping = CaseMapping(locale: Locale.parse('tr'));
-    expect(caseMapping.toUpperCase('i'), 'İ');
+    check(caseMapping.toUpperCase('i')).equals('İ');
     // #endregion to_upper_case
   }
 }
