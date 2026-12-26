@@ -11,7 +11,5 @@ class LocatedMessageFile {
   String get locale => file.locale ?? 'en_US';
   String get hash => file.hash;
 
-  String namespacedPath(String packageName) => 'packages/$packageName/$path';
-
   LocatedMessageFile({required this.path, required this.file});
 }
