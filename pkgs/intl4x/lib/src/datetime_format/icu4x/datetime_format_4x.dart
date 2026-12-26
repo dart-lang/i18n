@@ -206,6 +206,8 @@ extension on DateTimeAlignment {
   };
 }
 
+final _ianaParser = icu.IanaParserExtended();
+
 icu.TimeZoneInfo timeZoneToX(
   String timeZone,
   DateTime datetime,
@@ -215,10 +217,13 @@ icu.TimeZoneInfo timeZoneToX(
   if (!timeZoneDatabase.isInitialized) {
     initializeTimeZones();
   }
-  final location = timeZoneDatabase.locations[timeZone];
+  final parsed = _ianaParser.parse(timeZone);
+  final location =
+      timeZoneDatabase.locations[timeZone] ??
+      timeZoneDatabase.locations[parsed.canonical] ??
+      timeZoneDatabase.locations[parsed.normalized];
   final timeZoneX = location != null
-      ? icu.IanaParser()
-            .parse(timeZone)
+      ? parsed.timeZone
             .withOffset(
               icu.UtcOffset.fromSeconds(
                 TZDateTime(

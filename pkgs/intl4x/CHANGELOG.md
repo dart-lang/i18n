@@ -1,5 +1,12 @@
 ## 2.0.0-wip
 
+- Fix native time zone resolution failing with `GMT+?` for case-insensitive or
+  aliased IANA identifiers (such as `america/los_angeles`, `UTC`, `GMT`, or
+  `US/Eastern`).
+- Fix web (ECMA) `TimePrecision.minuteOptional` dropping `:30` in 30-minute DST
+  spring-forward gaps (such as `Australia/Lord_Howe`), and fix unknown time zone
+  formatting on web dropping the localized GMT label in prefix-offset locales
+  such as `fa-IR`.
 - Fix `YearStyle.auto` and `YearStyle.full` on web (ECMA) not disambiguating
   years like ICU4X: two-digit years are now only used for 1950 to 2049, and
   the era is shown for years below 1000, including BC years.
