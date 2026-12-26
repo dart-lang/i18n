@@ -56,6 +56,18 @@ void main() {
     testWithFormatting('unknown language falls back to code', () {
       expect(ofLocale(en, Locale.parse('qaa')), 'qaa');
     });
+    testWithFormatting('locale with Unicode and private-use extensions', () {
+      expect(
+        ofLocale(en, Locale.parse('de-DE-u-ca-gregory')),
+        'German (Germany)',
+      );
+      expect(ofLocale(en, Locale.parse('en-US-u-hc-h23')), 'American English');
+      expect(ofLocale(en, Locale.parse('en-US-x-priv')), 'American English');
+      expect(
+        ofLocale(en, Locale.parse('en-US-fonipa-u-ca-gregory')),
+        'American English (IPA Phonetics)',
+      );
+    });
   });
 
   testWithFormatting('language with languageDisplay', () {
@@ -100,6 +112,13 @@ void main() {
     final en = DisplayNames.region(locale: Locale.parse('en'));
     expect(en.of('QM'), 'QM');
     expect(en.of('qm'), 'qm');
+  });
+
+  testWithFormatting('invalid region code throws ArgumentError', () {
+    final en = DisplayNames.region(locale: Locale.parse('en'));
+    for (final invalid in ['invalid', '1234', '']) {
+      expect(() => en.of(invalid), throwsArgumentError);
+    }
   });
 
   test('in test mode returns placeholder without withFormatting', () {
