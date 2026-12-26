@@ -966,11 +966,12 @@ void main() {
     testWithFormatting(
       'time zone offset right before a transition',
       // Berlin switches to summer time at 01:00 UTC on 2026-03-29, so 01:30
-      // local time is still at +1.
+      // local time is still at +1. This uses UTC, as a local 01:30 does not
+      // exist in time zones such as Europe/London that switch at that time.
       () => expect(
         DateTimeFormat.time(locale: enUS, timePrecision: TimePrecision.minute)
             .withTimeZoneShortOffset()
-            .format(DateTime(2026, 3, 29, 1, 30), 'Europe/Berlin'),
+            .format(DateTime.utc(2026, 3, 29, 1, 30), 'Europe/Berlin'),
         matches(r'^1:30\sAM\sGMT\+1$'),
       ),
     );

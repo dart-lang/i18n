@@ -84,5 +84,19 @@ void main() {
         'en-US-u-va-posix',
       );
     });
+
+    test('line terminators in the modifier do not throw', () {
+      const cases = {
+        'de_DE@euro\n': 'de-DE',
+        'sr_RS@\nlatin': 'sr-RS',
+        'en_US.UTF-8@calendar=japanese\r\n': 'en-US-u-ca-japanese',
+        'en_US@calendar=japanese;\nhours=h23': 'en-US-u-ca-japanese-hc-h23',
+      };
+      for (final MapEntry(key: localeName, value: expected) in cases.entries) {
+        final tag = platformLocaleNameToBcp47(localeName);
+        expect(tag, expected, reason: 'for "$localeName"');
+        expect(() => Locale.parse(tag), returnsNormally);
+      }
+    });
   });
 }

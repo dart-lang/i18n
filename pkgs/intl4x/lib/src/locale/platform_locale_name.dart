@@ -18,8 +18,12 @@
 ///   string, captured as group 2, for example `latin`.
 ///
 /// The pattern matches every input, as each part except the base is optional
-/// and the base may be empty.
-final _posixLocalePattern = RegExp(r'^([^.@]*)(?:\.[^@]*)?(?:@(.*))?$');
+/// and the base may be empty. `dotAll` makes the `.` in the modifier also match
+/// line terminators, which the negated character classes already do.
+final _posixLocalePattern = RegExp(
+  r'^([^.@]*)(?:\.[^@]*)?(?:@(.*))?$',
+  dotAll: true,
+);
 
 /// Matches the subtag separators found in platform locale names: `-` (BCP47,
 /// Windows, Apple) and `_` (POSIX, Apple's `CFLocale` identifiers).

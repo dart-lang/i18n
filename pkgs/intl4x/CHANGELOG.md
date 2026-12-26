@@ -12,6 +12,8 @@
   unsupported `Fallback` from the public API.
 - Fix zoned `DateTimeFormat.time` and date-only formatters on native platforms
   ignoring the date or time of day when resolving time zone names.
+- Fix `Locale.system` throwing on platform locale names with a line terminator
+  after the `@` modifier separator.
 
 ## 1.1.0
 
