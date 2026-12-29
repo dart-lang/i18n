@@ -11,5 +11,14 @@ void main() {
   expect(rules.select(2, one: 'message', other: 'messages'), 'messages');
   expect(rules.select(1, one: 'message', other: 'messages'), 'message');
   expect(rules.select(0, one: 'message', other: 'messages'), 'messages');
+  expect(
+    rules.select(
+      0,
+      exact: {0: 'no messages'},
+      one: 'message',
+      other: 'messages',
+    ),
+    'no messages',
+  );
   // #endregion plural_rules
 }

@@ -101,16 +101,19 @@ void main() {
 
 ### Display Names
 
-Get localized display names for locales, regions, scripts, and currencies.
+Get localized display names for locales and regions.
 
 ```dart
 import 'package:intl4x/display_names.dart';
 
 void main() {
-  final displayNames = DisplayNames(locale: Locale.parse('en'));
+  final english = Locale.parse('en');
 
-  print(displayNames.ofLocale(Locale.parse('fr-CA'))); // "Canadian French"
-  print(displayNames.ofRegion('419')); // "Latin America"
+  final localeNames = DisplayNames.locale(locale: english);
+  print(localeNames.of(Locale.parse('fr-CA'))); // "Canadian French"
+
+  final regionNames = DisplayNames.region(locale: english);
+  print(regionNames.of('419')); // "Latin America"
 }
 ```
 

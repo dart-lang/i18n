@@ -17,6 +17,7 @@ DateTimeFormatImpl getDateTimeFormatterECMA(Locale locale, Null options) =>
 extension type _DateTimeJSOptions(JSObject _options) {
   _DateTimeJSOptions.from({
     YearStyle? yearStyle,
+    _YearVariant yearVariant = _YearVariant.standard,
     _TimeStyle? year,
     _MonthStyle? month,
     _TimeStyle? day,
@@ -24,11 +25,10 @@ extension type _DateTimeJSOptions(JSObject _options) {
     _TimeStyle? minute,
     _TimeStyle? second,
     Style? weekday,
-    String? timeZone,
-    TimeZoneType? timeZoneType,
     int? fractionalSecondDigits,
   }) : _options = _optionsFrom(
          yearStyle: yearStyle,
+         yearVariant: yearVariant,
          year: year,
          month: month,
          day: day,
@@ -36,8 +36,6 @@ extension type _DateTimeJSOptions(JSObject _options) {
          minute: minute,
          second: second,
          weekday: weekday,
-         timeZone: timeZone,
-         timeZoneType: timeZoneType,
          fractionalSecondDigits: fractionalSecondDigits,
        );
 
@@ -50,6 +48,7 @@ extension type _DateTimeJSOptions(JSObject _options) {
 
   static JSObject _optionsFrom({
     YearStyle? yearStyle,
+    _YearVariant yearVariant = _YearVariant.standard,
     _TimeStyle? year,
     _MonthStyle? month,
     _TimeStyle? day,
@@ -57,18 +56,24 @@ extension type _DateTimeJSOptions(JSObject _options) {
     _TimeStyle? minute,
     _TimeStyle? second,
     Style? weekday,
-    String? timeZone,
-    TimeZoneType? timeZoneType,
     int? fractionalSecondDigits,
   }) =>
       {
-            if (timeZone != null) ...{
-              'timeZone': timeZone,
-              'timeZoneName': timeZoneType!.name,
-            },
+            // Without a time zone, `Intl.DateTimeFormat` formats in the
+            // browser's local time zone. We pass the wall-clock fields of the
+            // `DateTime` as a UTC instant (see `jsUtc`) and format it in UTC,
+            // so the output is exactly those fields, independent of the local
+            // time zone and its DST transitions. `withTimeZone` overrides this.
+            'timeZone': 'UTC',
             if (weekday != null) 'weekday': weekday.name,
-            if (yearStyle == YearStyle.withEra) 'era': Style.short.name,
-            if (year != null) 'year': year.jsName,
+            if (year != null &&
+                (yearStyle == YearStyle.withEra ||
+                    yearVariant == _YearVariant.fullYearWithEra))
+              'era': Style.short.name,
+            if (year != null)
+              'year': yearVariant == _YearVariant.standard
+                  ? year.jsName
+                  : _TimeStyle.numeric.jsName,
             if (month != null) 'month': month.jsName,
             if (day != null) 'day': day.jsName,
             if (hour != null) 'hour': hour.jsName,
@@ -105,71 +110,154 @@ enum _MonthStyle {
   const _MonthStyle([this._jsName]);
 }
 
+/// How explicitly the year is shown, beyond the formatter's base options.
+///
+/// ICU4X disambiguates the year for [YearStyle.auto] and [YearStyle.full]:
+/// two-digit years are only used for 1950 to 2049, and the era is shown for
+/// years below 1000, including all BC years. `Intl.DateTimeFormat` options
+/// are fixed at construction, so formatters lazily build and cache a variant
+/// per value of this enum and pick one based on the year being formatted.
+enum _YearVariant {
+  /// The base options, as constructed.
+  standard,
+
+  /// A full (numeric) year instead of a two-digit year.
+  fullYear,
+
+  /// A full year with era, for years below 1000.
+  fullYearWithEra,
+}
+
+/// The [_YearVariant] needed to disambiguate [year] for a formatter with
+/// the given [yearStyle] whose base year style is two-digit if
+/// [twoDigitYear] is true. For a range, pass [endYear] as well so the more
+/// explicit variant disambiguates both ends. Formatters without a year
+/// ([hasYear] is false) always use the standard variant; [hasYear] is
+/// separate from `yearStyle != null`, as a null [yearStyle] means
+/// [YearStyle.auto].
+_YearVariant _yearVariantFor(
+  bool hasYear,
+  YearStyle? yearStyle,
+  bool twoDigitYear,
+  int year, [
+  int? endYear,
+]) {
+  if (!hasYear || yearStyle == YearStyle.withEra) {
+    // No year to disambiguate, or the era is always shown already.
+    return _YearVariant.standard;
+  }
+  if (year < 1000 || (endYear != null && endYear < 1000)) {
+    return _YearVariant.fullYearWithEra;
+  }
+  bool outsideTwoDigitRange(int year) => year < 1950 || year > 2049;
+  if (twoDigitYear &&
+      (outsideTwoDigitRange(year) ||
+          (endYear != null && outsideTwoDigitRange(endYear)))) {
+    return _YearVariant.fullYear;
+  }
+  return _YearVariant.standard;
+}
+
 class _FormatterStandaloneECMA extends FormatterStandaloneImpl {
   final Locale locale;
   final DateTimeFormatImpl impl;
-  final _DateTimeFormat dateTimeFormat;
+  final _DateTimeJSOptions Function(_YearVariant yearVariant) _optionsJS;
+  final bool hasYear;
+  final YearStyle? yearStyle;
+  final bool twoDigitYear;
 
   _FormatterStandaloneECMA._(
     this.impl,
-    _DateTimeJSOptions _optionsJS,
-    this.locale,
-  ) : dateTimeFormat = _DateTimeFormat(
-        [locale.toLanguageTag().toJS].toJS,
-        _optionsJS,
-      ),
-      super(impl);
+    this._optionsJS,
+    this.locale, {
+    this.hasYear = false,
+    this.yearStyle,
+    this.twoDigitYear = false,
+  }) : super(impl);
+
+  final _dateTimeFormats = <_YearVariant, _DateTimeFormat>{};
+
+  _DateTimeFormat _formatFor(int year, [int? endYear]) => _formatForVariant(
+    _yearVariantFor(hasYear, yearStyle, twoDigitYear, year, endYear),
+  );
+
+  _DateTimeFormat _formatForVariant(_YearVariant variant) =>
+      _dateTimeFormats.putIfAbsent(
+        variant,
+        () => _DateTimeFormat(
+          [locale.toLanguageTag().toJS].toJS,
+          _optionsJS(variant),
+        ),
+      );
 
   @override
   String formatInternal(DateTime datetime) =>
-      dateTimeFormat.format(datetime.js);
+      _formatFor(datetime.year).format(datetime.jsUtc);
 
   @override
   String formatRangeInternal(DateTime start, DateTime end) =>
-      dateTimeFormat.formatRange(start.js, end.js);
+      _formatFor(start.year, end.year).formatRange(start.jsUtc, end.jsUtc);
 }
 
 class _FormatterECMA extends FormatterImpl {
   final Locale locale;
-  final _DateTimeJSOptions Function(bool omitMinute) _optionsJS;
+  final _DateTimeJSOptions Function(bool omitMinute, _YearVariant yearVariant)
+  _optionsJS;
   final DateTimeFormatImpl impl;
   final bool minuteOptional;
+  final bool hasYear;
+  final YearStyle? yearStyle;
+  final bool twoDigitYear;
 
   _FormatterECMA._(
     this.impl,
     this._optionsJS,
     this.locale, {
     this.minuteOptional = false,
+    this.hasYear = false,
+    this.yearStyle,
+    this.twoDigitYear = false,
   }) : super(impl);
 
-  late final _DateTimeFormat _dateTimeFormat = _DateTimeFormat(
-    [locale.toLanguageTag().toJS].toJS,
-    _optionsJS(false),
-  );
+  final _dateTimeFormats = <(bool, _YearVariant), _DateTimeFormat>{};
 
-  late final _DateTimeFormat _dateTimeFormatWithoutMinute = _DateTimeFormat(
-    [locale.toLanguageTag().toJS].toJS,
-    _optionsJS(true),
-  );
+  _DateTimeFormat _formatFor(bool omitMinute, int year, [int? endYear]) =>
+      _formatForVariant(
+        omitMinute,
+        _yearVariantFor(hasYear, yearStyle, twoDigitYear, year, endYear),
+      );
 
-  late final bool _is12Hour = _dateTimeFormat.resolvedOptions().hour12 ?? false;
+  _DateTimeFormat _formatForVariant(bool omitMinute, _YearVariant variant) =>
+      _dateTimeFormats.putIfAbsent(
+        (omitMinute, variant),
+        () => _DateTimeFormat(
+          [locale.toLanguageTag().toJS].toJS,
+          _optionsJS(omitMinute, variant),
+        ),
+      );
+
+  late final bool _is12Hour =
+      _formatForVariant(
+        false,
+        _YearVariant.standard,
+      ).resolvedOptions().hour12 ??
+      false;
 
   bool _shouldOmitMinute(DateTime datetime) =>
       minuteOptional && datetime.minute == 0 && _is12Hour;
 
   @override
-  String formatInternal(DateTime datetime) =>
-      (_shouldOmitMinute(datetime)
-              ? _dateTimeFormatWithoutMinute
-              : _dateTimeFormat)
-          .format(datetime.js);
+  String formatInternal(DateTime datetime) => _formatFor(
+    _shouldOmitMinute(datetime),
+    datetime.year,
+  ).format(datetime.jsUtc);
 
   @override
-  String formatRangeInternal(DateTime start, DateTime end) =>
-      (_shouldOmitMinute(start) && _shouldOmitMinute(end)
-              ? _dateTimeFormatWithoutMinute
-              : _dateTimeFormat)
-          .formatRange(start.js, end.js);
+  String formatRangeInternal(DateTime start, DateTime end) => _formatFor(
+    _shouldOmitMinute(start) && _shouldOmitMinute(end),
+    start.year,
+    end.year,
+  ).formatRange(start.jsUtc, end.jsUtc);
 
   @override
   ZonedDateTimeFormatter withTimeZoneLong() =>
@@ -215,7 +303,15 @@ class _FormatterZonedECMA extends FormatterZonedImpl {
     return _DateTimeFormat(
       localeJS,
       formatter
-          ._optionsJS(formatter._shouldOmitMinute(datetime))
+          ._optionsJS(
+            formatter._shouldOmitMinute(datetime),
+            _yearVariantFor(
+              formatter.hasYear,
+              formatter.yearStyle,
+              formatter.twoDigitYear,
+              datetime.year,
+            ),
+          )
           .withTimeZone(timeZoneType, timeZone),
     );
   }
@@ -223,17 +319,16 @@ class _FormatterZonedECMA extends FormatterZonedImpl {
   @override
   String formatInternal(DateTime datetime, String timeZone) {
     try {
-      // ECMA will interpret this as UTC time and convert it
-      // into the time zone, we need to invert that change.
-      final adjustedDateTime = datetime.subtract(
-        offsetForTimeZone(datetime, timeZone),
-      );
+      // The fields of `datetime` are the wall-clock time in `timeZone`. ECMA
+      // converts an instant into `timeZone`, so we pass the instant at which
+      // the wall clock in `timeZone` shows these fields.
+      final offset = offsetForTimeZone(datetime, timeZone);
       return _dateTimeFormatterJS(
         _formatter,
         datetime,
         timeZoneType,
         timeZone,
-      ).format(adjustedDateTime.jsUtc);
+      ).format(Date.fromTimeStamp(datetime._utcMillis - offset.inMilliseconds));
     } catch (e) {
       // Unknown timezone. Format with UTC and append '+?'
       // to construct a localized 'UTC+?'
@@ -265,14 +360,14 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
   FormatterImpl d({DateTimeAlignment? alignment, DateTimeLength? length}) =>
       _FormatterECMA._(
         this,
-        (_) => _DateTimeJSOptions.from(day: _dayStyleD(alignment)),
+        (_, _) => _DateTimeJSOptions.from(day: _dayStyleD(alignment)),
         locale,
       );
 
   @override
   FormatterImpl e({DateTimeLength? length}) => _FormatterECMA._(
     this,
-    (_) => _DateTimeJSOptions.from(weekday: _weekday(length)),
+    (_, _) => _DateTimeJSOptions.from(weekday: _weekday(length)),
     locale,
   );
 
@@ -283,7 +378,7 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     bool standalone = true,
   }) => _FormatterStandaloneECMA._(
     this,
-    _DateTimeJSOptions.from(month: _monthStyle(alignment, length)),
+    (_) => _DateTimeJSOptions.from(month: _monthStyle(alignment, length)),
     locale,
   );
 
@@ -291,7 +386,7 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
   FormatterImpl md({DateTimeAlignment? alignment, DateTimeLength? length}) =>
       _FormatterECMA._(
         this,
-        (_) => _DateTimeJSOptions.from(
+        (_, _) => _DateTimeJSOptions.from(
           month: _monthStyle(alignment, length),
           day: _dayStyle(alignment, length),
         ),
@@ -302,7 +397,7 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
   FormatterImpl mde({DateTimeAlignment? alignment, DateTimeLength? length}) =>
       _FormatterECMA._(
         this,
-        (_) => _DateTimeJSOptions.from(
+        (_, _) => _DateTimeJSOptions.from(
           month: _monthStyle(alignment, length),
           day: _dayStyle(alignment, length),
           weekday: _weekday(length),
@@ -317,7 +412,7 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     TimePrecision? timePrecision,
   }) => _FormatterECMA._(
     this,
-    (omitMinute) => _DateTimeJSOptions.from(
+    (omitMinute, _) => _DateTimeJSOptions.from(
       hour: _dayStyleD(alignment),
       minute: _style(
         timePrecision,
@@ -338,11 +433,15 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     YearStyle? yearStyle,
   }) => _FormatterStandaloneECMA._(
     this,
-    _DateTimeJSOptions.from(
+    (yearVariant) => _DateTimeJSOptions.from(
       year: _yearStyle(length, alignment, yearStyle),
       yearStyle: yearStyle,
+      yearVariant: yearVariant,
     ),
     locale,
+    hasYear: true,
+    yearStyle: yearStyle,
+    twoDigitYear: _twoDigitYear(length, alignment, yearStyle),
   );
 
   @override
@@ -352,12 +451,16 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     YearStyle? yearStyle,
   }) => _FormatterECMA._(
     this,
-    (_) => _DateTimeJSOptions.from(
+    (_, yearVariant) => _DateTimeJSOptions.from(
       year: _yearStyle(length, alignment, yearStyle),
       yearStyle: yearStyle,
+      yearVariant: yearVariant,
       month: _monthStyle(alignment, length),
     ),
     locale,
+    hasYear: true,
+    yearStyle: yearStyle,
+    twoDigitYear: _twoDigitYear(length, alignment, yearStyle),
   );
 
   @override
@@ -367,13 +470,17 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     YearStyle? yearStyle,
   }) => _FormatterECMA._(
     this,
-    (_) => _DateTimeJSOptions.from(
+    (_, yearVariant) => _DateTimeJSOptions.from(
       year: _yearStyle(length, alignment, yearStyle),
       yearStyle: yearStyle,
+      yearVariant: yearVariant,
       month: _monthStyle(alignment, length),
       day: _dayStyle(alignment, length),
     ),
     locale,
+    hasYear: true,
+    yearStyle: yearStyle,
+    twoDigitYear: _twoDigitYear(length, alignment, yearStyle),
   );
 
   @override
@@ -383,14 +490,18 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     YearStyle? yearStyle,
   }) => _FormatterECMA._(
     this,
-    (_) => _DateTimeJSOptions.from(
+    (_, yearVariant) => _DateTimeJSOptions.from(
       year: _yearStyle(length, alignment, yearStyle),
       yearStyle: yearStyle,
+      yearVariant: yearVariant,
       month: _monthStyle(alignment, length),
       day: _dayStyle(alignment, length),
       weekday: _weekday(length),
     ),
     locale,
+    hasYear: true,
+    yearStyle: yearStyle,
+    twoDigitYear: _twoDigitYear(length, alignment, yearStyle),
   );
 
   @override
@@ -400,7 +511,7 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     TimePrecision? timePrecision,
   }) => _FormatterECMA._(
     this,
-    (omitMinute) => _DateTimeJSOptions.from(
+    (omitMinute, _) => _DateTimeJSOptions.from(
       hour: _dayStyleD(alignment),
       minute: _style(
         timePrecision,
@@ -424,7 +535,7 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     YearStyle? yearStyle,
   }) => _FormatterECMA._(
     this,
-    (omitMinute) => _DateTimeJSOptions.from(
+    (omitMinute, yearVariant) => _DateTimeJSOptions.from(
       hour: _dayStyleD(alignment),
       minute: _style(
         timePrecision,
@@ -435,11 +546,15 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
       year: _yearStyle(length, alignment, yearStyle),
       fractionalSecondDigits: _fractionalSeconds(timePrecision),
       yearStyle: yearStyle,
+      yearVariant: yearVariant,
       month: _monthStyle(alignment, length),
       day: _dayStyle(alignment, length),
     ),
     locale,
     minuteOptional: timePrecision == TimePrecision.minuteOptional,
+    hasYear: true,
+    yearStyle: yearStyle,
+    twoDigitYear: _twoDigitYear(length, alignment, yearStyle),
   );
 
   @override
@@ -450,7 +565,7 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     YearStyle? yearStyle,
   }) => _FormatterECMA._(
     this,
-    (omitMinute) => _DateTimeJSOptions.from(
+    (omitMinute, yearVariant) => _DateTimeJSOptions.from(
       hour: _dayStyleD(alignment),
       minute: _style(
         timePrecision,
@@ -461,12 +576,16 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
       year: _yearStyle(length, alignment, yearStyle),
       fractionalSecondDigits: _fractionalSeconds(timePrecision),
       yearStyle: yearStyle,
+      yearVariant: yearVariant,
       month: _monthStyle(alignment, length),
       day: _dayStyle(alignment, length),
       weekday: _weekday(length),
     ),
     locale,
     minuteOptional: timePrecision == TimePrecision.minuteOptional,
+    hasYear: true,
+    yearStyle: yearStyle,
+    twoDigitYear: _twoDigitYear(length, alignment, yearStyle),
   );
 
   _TimeStyle _dayStyleD(DateTimeAlignment? alignment) => switch (alignment) {
@@ -513,6 +632,12 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
     (_, _, _) => _TimeStyle.twodigit,
   };
 
+  bool _twoDigitYear(
+    DateTimeLength? length,
+    DateTimeAlignment? alignment,
+    YearStyle? yearStyle,
+  ) => _yearStyle(length, alignment, yearStyle) == _TimeStyle.twodigit;
+
   _TimeStyle? _style(
     TimePrecision? timePrecision,
     TimePrecision standard, {
@@ -527,9 +652,10 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
   };
 
   static List<Locale> supportedLocalesOf(Locale locale) =>
-      _DateTimeFormat.supportedLocalesOf(
-        [locale.toLanguageTag().toJS].toJS,
-      ).toDart.map((e) => Locale.parse(e.toDart)).toList();
+      _DateTimeFormat.supportedLocalesOf([locale.toLanguageTag().toJS].toJS)
+          .toDart
+          .map((e) => Locale.parse(e.toDart))
+          .toList();
 
   static DateTimeFormatImpl tryToBuild(Locale locale) {
     final supportedLocales = supportedLocalesOf(locale);
@@ -547,40 +673,44 @@ class _DateTimeFormatECMA extends DateTimeFormatImpl {
 }
 
 extension type Date._(JSObject _) implements JSObject {
-  external factory Date(
-    int year,
-    int monthIndex,
-    int day,
-    int hours,
-    int minutes,
-    int seconds,
-    int milliseconds,
-  );
-
   external factory Date.fromTimeStamp(int timeStamp);
-
-  // UTC is the JS name for this method.
-  // ignore: non_constant_identifier_names
-  external static int UTC(
-    int year,
-    int monthIndex,
-    int day,
-    int hours,
-    int minutes,
-    int seconds,
-    int milliseconds,
-  );
 }
 
+final _offsetFormatters = <String, _DateTimeFormat>{};
+
+/// The UTC offset of the time zone [iana] when its wall clock shows the fields
+/// of [datetime].
+///
+/// The fields are first read as UTC to get an approximate instant. The offset
+/// at that instant can be on the wrong side of a transition in [iana], so the
+/// offset is looked up a second time at the corrected instant.
 Duration offsetForTimeZone(DateTime datetime, String iana) {
-  final timeZoneName = _DateTimeFormat(
-    ['en'.toJS].toJS,
-    _DateTimeJSOptions(
-      {'timeZoneName': TimeZoneType.longOffset.name, 'timeZone': iana}.jsify()!
-          as JSObject,
+  final formatter = _offsetFormatters.putIfAbsent(
+    iana,
+    () => _DateTimeFormat(
+      ['en'.toJS].toJS,
+      _DateTimeJSOptions(
+        {
+              'timeZoneName': TimeZoneType.longOffset.name,
+              'timeZone': iana,
+            }.jsify()!
+            as JSObject,
+      ),
     ),
-  ).timeZoneName(datetime.js);
-  return parseTimeZoneOffset(timeZoneName);
+  );
+  Duration offsetAt(int millis) =>
+      parseTimeZoneOffset(formatter.timeZoneName(Date.fromTimeStamp(millis)));
+
+  final wallClockMillis = datetime._utcMillis;
+  final firstGuess = offsetAt(wallClockMillis);
+  final secondGuess = offsetAt(wallClockMillis - firstGuess.inMilliseconds);
+  if (secondGuess != firstGuess &&
+      offsetAt(wallClockMillis - secondGuess.inMilliseconds) != secondGuess) {
+    // Wall-clock time falls in a spring-forward DST gap; use the smaller
+    // (pre-transition) offset so all time zones consistently shift forward.
+    return firstGuess < secondGuess ? firstGuess : secondGuess;
+  }
+  return secondGuess;
 }
 
 @JS('Intl.DateTimeFormat')
@@ -599,9 +729,9 @@ extension type _DateTimeFormat._(JSObject _) implements JSObject {
   external JSArray<JSObject> formatToParts(JSAny num);
 
   String? timeZoneName(Date date) {
-    final timezoneNameObject = formatToParts(
-      date,
-    ).toDart.map(Part._).firstWhereOrNull((part) => part.isTimezoneName);
+    final timezoneNameObject = formatToParts(date).toDart
+        .map(Part._)
+        .firstWhereOrNull((part) => part.isTimezoneName);
     return timezoneNameObject?.value;
   }
 }
@@ -642,9 +772,24 @@ Duration parseTimeZoneOffset(String? offsetString) {
 }
 
 extension on DateTime {
-  Date get js => Date(year, month - 1, day, hour, minute, second, millisecond);
+  /// The wall-clock fields of this `DateTime`, read as a UTC instant.
+  ///
+  /// This avoids the browser-local `Date` constructor, which shifts wall-clock
+  /// times that fall into a local DST gap, and the JS mapping of the years
+  /// 0 to 99 to 1900 to 1999, which `Date.UTC` has as well.
+  int get _utcMillis => isUtc
+      ? millisecondsSinceEpoch
+      : DateTime.utc(
+          year,
+          month,
+          day,
+          hour,
+          minute,
+          second,
+          millisecond,
+        ).millisecondsSinceEpoch;
 
-  Date get jsUtc => Date.fromTimeStamp(
-    Date.UTC(year, month - 1, day, hour, minute, second, millisecond),
-  );
+  /// A JS `Date` to be formatted with `timeZone: 'UTC'`, showing exactly the
+  /// wall-clock fields of this `DateTime`.
+  Date get jsUtc => Date.fromTimeStamp(_utcMillis);
 }

@@ -44,6 +44,15 @@ jobs:
 
       - run: dart test -p chrome
 
+      # The CI machines run in UTC, which has no DST transitions. Run the
+      # datetime tests again in a time zone with DST, to catch bugs which
+      # depend on the browser's time zone.
+      - name: Run datetime tests in a time zone with DST
+        if: matrix.os == 'ubuntu-latest'
+        run: dart test -p chrome test/datetime_format_test.dart
+        env:
+          TZ: America/Los_Angeles
+
       - run: dart test --platform chrome --compiler dart2wasm
 
       - run: dart build cli --target example.dart

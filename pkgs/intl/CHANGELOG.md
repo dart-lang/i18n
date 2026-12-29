@@ -3,6 +3,7 @@
  * Fix `DateFormat` parsing of Arabic dates typed without the right-to-left
    marks that the `ar` patterns contain, e.g. `16/11/2023` for `yMd`. The marks
    are now ignored when matching a literal that contains them.
+ * Add a note in `README.md` encouraging users to try out `package:intl4x`.
 
 ## 0.20.3
  * Updated the Turkish Lira (TRY) currency symbol in `simpleCurrencySymbols`

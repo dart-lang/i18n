@@ -39,9 +39,9 @@ class _NumberFormatECMA extends NumberFormatImpl {
   }
 
   static List<Locale> supportedLocalesOf(Locale locale) =>
-      NumberFormat.supportedLocalesOf(
-        [locale.toLanguageTag().toJS].toJS,
-      ).toDart.map((e) => Locale.parse(e.toDart)).toList();
+      NumberFormat.supportedLocalesOf([locale.toLanguageTag().toJS].toJS).toDart
+          .map((e) => Locale.parse(e.toDart))
+          .toList();
 
   @override
   String formatImpl(Object number) {

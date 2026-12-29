@@ -13,49 +13,68 @@ import '../locale/locale_4x.dart';
 import 'display_names_impl.dart';
 import 'display_names_options.dart';
 
-DisplayNamesImpl getDisplayNames4X(
+DisplayNamesImpl<Locale> getLocaleDisplayNames4X(
   Locale locale,
-  DisplayNamesOptions options,
-) => DisplayNames4X(locale as Locale4x, options);
+  LocaleDisplayNamesOptions options,
+) => _LocaleDisplayNames4X(locale as Locale4x, options);
+
+DisplayNamesImpl<String> getRegionDisplayNames4X(
+  Locale locale,
+  RegionDisplayNamesOptions options,
+) => _RegionDisplayNames4X(locale as Locale4x, options);
 
 //TODO(mosum): get more display names from icu4x, some are not exported yet.
-class DisplayNames4X extends DisplayNamesImpl {
+class _LocaleDisplayNames4X extends DisplayNamesImpl<Locale> {
   final icu.LocaleDisplayNamesFormatter _formatter;
-  final icu.RegionDisplayNames _regionFormatter;
 
-  DisplayNames4X(Locale4x super.locale, super.options)
-    : _formatter = icu.LocaleDisplayNamesFormatter(locale.get4X, options.toX),
-      _regionFormatter = icu.RegionDisplayNames(locale.get4X, options.toX);
-
-  @override
-  String ofLocale(Locale locale) => _formatter.of((locale as Locale4x).get4X);
+  _LocaleDisplayNames4X(
+    Locale4x super.locale,
+    LocaleDisplayNamesOptions options,
+  ) : _formatter = icu.LocaleDisplayNamesFormatter(locale.get4X, options.toX);
 
   @override
-  String ofRegion(String regionCode) => _regionFormatter.of(regionCode);
+  String of(Locale value) => _formatter.of((value as Locale4x).get4X);
 }
 
-extension on DisplayNamesOptions {
-  icu.DisplayNamesOptions get toX {
-    final icuStyle = switch (style) {
-      Style.narrow => icu.DisplayNamesStyle.narrow,
-      Style.short => icu.DisplayNamesStyle.short,
-      Style.long => icu.DisplayNamesStyle.long,
-    };
+class _RegionDisplayNames4X extends DisplayNamesImpl<String> {
+  final icu.RegionDisplayNames _formatter;
 
-    final icuFallback = switch (fallback) {
-      Fallback.code => icu.DisplayNamesFallback.code,
-      Fallback.none => icu.DisplayNamesFallback.none,
-    };
+  _RegionDisplayNames4X(
+    Locale4x super.locale,
+    RegionDisplayNamesOptions options,
+  ) : _formatter = icu.RegionDisplayNames(locale.get4X, options.toX);
 
-    final icuLanguageDisplay = switch (languageDisplay) {
+  @override
+  String of(String value) {
+    final result = _formatter.of(value);
+    // ICU4X's RegionDisplayNames.of currently ignores Fallback.code and returns
+    // an empty string when a valid region code has no CLDR display name.
+    return result.isEmpty ? value : result;
+  }
+}
+
+extension on Style {
+  icu.DisplayNamesStyle get toX => switch (this) {
+    Style.narrow => icu.DisplayNamesStyle.narrow,
+    Style.short => icu.DisplayNamesStyle.short,
+    Style.long => icu.DisplayNamesStyle.long,
+  };
+}
+
+extension on LocaleDisplayNamesOptions {
+  icu.DisplayNamesOptions get toX => icu.DisplayNamesOptions(
+    style: style.toX,
+    fallback: icu.DisplayNamesFallback.code,
+    languageDisplay: switch (languageDisplay) {
       LanguageDisplay.dialect => icu.LanguageDisplay.dialect,
       LanguageDisplay.standard => icu.LanguageDisplay.standard,
-    };
+    },
+  );
+}
 
-    return icu.DisplayNamesOptions(
-      style: icuStyle,
-      fallback: icuFallback,
-      languageDisplay: icuLanguageDisplay,
-    );
-  }
+extension on RegionDisplayNamesOptions {
+  icu.DisplayNamesOptions get toX => icu.DisplayNamesOptions(
+    style: style.toX,
+    fallback: icu.DisplayNamesFallback.code,
+  );
 }

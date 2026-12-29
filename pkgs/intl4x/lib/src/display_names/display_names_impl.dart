@@ -10,18 +10,32 @@ import 'display_names_stub.dart'
 import 'display_names_stub_4x.dart'
     if (dart.library.ffi) 'display_names_4x.dart';
 
-/// This is an intermediate to defer to the actual implementations of
-/// Display naming.
-abstract class DisplayNamesImpl {
+/// Intermediate abstraction delegating display name formatting to either
+/// ECMA-402 on web or ICU4X on native platforms.
+abstract class DisplayNamesImpl<T> {
   final Locale locale;
-  final DisplayNamesOptions options;
 
-  DisplayNamesImpl(this.locale, this.options);
+  DisplayNamesImpl(this.locale);
 
-  String ofLocale(Locale locale);
+  String of(T value);
 
-  String ofRegion(String regionCode);
+  static DisplayNamesImpl<Locale> buildLocale(
+    Locale locale,
+    LocaleDisplayNamesOptions options,
+  ) => buildFormatter(
+    locale,
+    options,
+    getLocaleDisplayNamesECMA,
+    getLocaleDisplayNames4X,
+  );
 
-  static DisplayNamesImpl build(Locale locale, DisplayNamesOptions options) =>
-      buildFormatter(locale, options, getDisplayNamesECMA, getDisplayNames4X);
+  static DisplayNamesImpl<String> buildRegion(
+    Locale locale,
+    RegionDisplayNamesOptions options,
+  ) => buildFormatter(
+    locale,
+    options,
+    getRegionDisplayNamesECMA,
+    getRegionDisplayNames4X,
+  );
 }

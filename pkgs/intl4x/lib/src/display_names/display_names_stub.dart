@@ -6,7 +6,12 @@ import '../locale/locale.dart';
 import 'display_names_impl.dart';
 import 'display_names_options.dart';
 
-DisplayNamesImpl getDisplayNamesECMA(
-  Locale locales,
-  DisplayNamesOptions options,
+DisplayNamesImpl<Locale> getLocaleDisplayNamesECMA(
+  Locale locale,
+  LocaleDisplayNamesOptions options,
+) => throw UnimplementedError('Cannot use ECMA outside of web environments.');
+
+DisplayNamesImpl<String> getRegionDisplayNamesECMA(
+  Locale locale,
+  RegionDisplayNamesOptions options,
 ) => throw UnimplementedError('Cannot use ECMA outside of web environments.');

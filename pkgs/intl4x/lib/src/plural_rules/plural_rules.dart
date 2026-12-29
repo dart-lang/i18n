@@ -44,9 +44,15 @@ final class PluralRules {
 
   /// Returns the appropriate plural form for [count] among the options.
   ///
-  /// Evaluates the locale's plural category for [count] and returns the
-  /// corresponding value ([zero], [one], [two], [few], [many]), falling back to
-  /// [other] if that category value is not specified.
+  /// If [exact] contains [count], its corresponding value is returned directly
+  /// before evaluating the locale's CLDR plural rules. This mirrors ICU
+  /// MessageFormat's explicit numeric matches (such as `=0` or `=1`), keeping
+  /// [zero], [one], [two], [few], and [many] strictly for CLDR plural
+  /// categories.
+  ///
+  /// Otherwise, evaluates the locale's plural category for [count] and returns
+  /// the corresponding value ([zero], [one], [two], [few], [many]), falling
+  /// back to [other] if that category value is not specified.
   ///
   /// Example for English (`en-US`):
   /// {@example ../../../example/docs/plural_rules.dart#plural_rules}
@@ -58,14 +64,21 @@ final class PluralRules {
     T? few,
     T? many,
     required T other,
-  }) => isInTest
-      ? other
-      : switch (_pluralRulesImpl.selectImpl(count)) {
-          PluralCategory.zero => zero ?? other,
-          PluralCategory.one => one ?? other,
-          PluralCategory.two => two ?? other,
-          PluralCategory.few => few ?? other,
-          PluralCategory.many => many ?? other,
-          PluralCategory.other => other,
-        };
+    Map<num, T>? exact,
+  }) {
+    if (isInTest) {
+      return other;
+    }
+    if (exact != null && exact.containsKey(count)) {
+      return exact[count] as T;
+    }
+    return switch (_pluralRulesImpl.selectImpl(count)) {
+      PluralCategory.zero => zero ?? other,
+      PluralCategory.one => one ?? other,
+      PluralCategory.two => two ?? other,
+      PluralCategory.few => few ?? other,
+      PluralCategory.many => many ?? other,
+      PluralCategory.other => other,
+    };
+  }
 }

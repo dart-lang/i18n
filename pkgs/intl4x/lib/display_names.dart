@@ -5,8 +5,9 @@
 /// Formatting names in different locales.
 ///
 /// For a given [Locale], show the name of some information in that locale.
-/// Provides several options as part of the [DisplayNames] constructor, such as
-/// [Style], [LanguageDisplay], or [Fallback].
+/// Construct a typed formatter via [DisplayNames.locale] or
+/// [DisplayNames.region], configuring options such as [Style] or
+/// [LanguageDisplay].
 ///
 /// Languages:
 /// {@example ../example/docs/display_names.dart#display_names_languages}
@@ -26,5 +27,5 @@ import 'src/locale/locale.dart';
 
 export 'src/display_names/display_names.dart' show DisplayNames;
 export 'src/display_names/display_names_options.dart'
-    show DisplayType, Fallback, LanguageDisplay, Style;
+    show LanguageDisplay, Style;
 export 'src/locale/locale.dart' show Locale;

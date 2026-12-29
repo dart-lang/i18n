@@ -34,9 +34,9 @@ class _ListFormatECMA extends ListFormatImpl {
   }
 
   static List<Locale> supportedLocalesOf(Locale locale) =>
-      ListFormat.supportedLocalesOf(
-        [locale.toLanguageTag().toJS].toJS,
-      ).toDart.map((e) => Locale.parse(e.toDart)).toList();
+      ListFormat.supportedLocalesOf([locale.toLanguageTag().toJS].toJS).toDart
+          .map((e) => Locale.parse(e.toDart))
+          .toList();
 
   @override
   String formatImpl(List<String> list) => ListFormat(

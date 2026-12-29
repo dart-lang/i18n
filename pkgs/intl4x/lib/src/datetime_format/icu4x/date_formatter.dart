@@ -307,8 +307,8 @@ class DateFormatterZonedX extends FormatterZonedImpl {
 
   @override
   String formatInternal(DateTime datetime, String timeZone) {
-    final timeZoneX = timeZoneToX(timeZone, datetime);
     final (isoDate, time) = datetime.toX;
+    final timeZoneX = timeZoneToX(timeZone, datetime, isoDate, time);
 
     return formatter.formatIso(isoDate, timeZoneX);
   }

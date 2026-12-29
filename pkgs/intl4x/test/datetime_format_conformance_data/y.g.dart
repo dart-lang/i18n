@@ -104,7 +104,7 @@ final yOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.auto,
-    ): '25',
+    ): '’25',
     (
       TimePrecision.hour,
       DateTimeLength.short,
@@ -118,13 +118,13 @@ final yOptions = {
       YearStyle.withEra,
     ): '2025 AD',
     (TimePrecision.hour, DateTimeLength.short, DateTimeAlignment.auto, null):
-        '25',
+        '’25',
     (
       TimePrecision.hour,
       DateTimeLength.short,
       DateTimeAlignment.column,
       YearStyle.auto,
-    ): '25',
+    ): '’25',
     (
       TimePrecision.hour,
       DateTimeLength.short,
@@ -138,27 +138,27 @@ final yOptions = {
       YearStyle.withEra,
     ): '2025 AD',
     (TimePrecision.hour, DateTimeLength.short, DateTimeAlignment.column, null):
-        '25',
-    (TimePrecision.hour, DateTimeLength.short, null, YearStyle.auto): '25',
+        '’25',
+    (TimePrecision.hour, DateTimeLength.short, null, YearStyle.auto): '’25',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.full): '2025',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.withEra):
         '2025 AD',
-    (TimePrecision.hour, DateTimeLength.short, null, null): '25',
-    (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.auto): '25',
+    (TimePrecision.hour, DateTimeLength.short, null, null): '’25',
+    (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.auto): '’25',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.full): '2025',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.withEra):
         '2025 AD',
-    (TimePrecision.hour, null, DateTimeAlignment.auto, null): '25',
-    (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.auto): '25',
+    (TimePrecision.hour, null, DateTimeAlignment.auto, null): '’25',
+    (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.auto): '’25',
     (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.full):
         '2025',
     (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.withEra):
         '2025 AD',
-    (TimePrecision.hour, null, DateTimeAlignment.column, null): '25',
-    (TimePrecision.hour, null, null, YearStyle.auto): '25',
+    (TimePrecision.hour, null, DateTimeAlignment.column, null): '’25',
+    (TimePrecision.hour, null, null, YearStyle.auto): '’25',
     (TimePrecision.hour, null, null, YearStyle.full): '2025',
     (TimePrecision.hour, null, null, YearStyle.withEra): '2025 AD',
-    (TimePrecision.hour, null, null, null): '25',
+    (TimePrecision.hour, null, null, null): '’25',
     (
       TimePrecision.minute,
       DateTimeLength.long,
@@ -258,7 +258,7 @@ final yOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.auto,
-    ): '25',
+    ): '’25',
     (
       TimePrecision.minute,
       DateTimeLength.short,
@@ -272,13 +272,13 @@ final yOptions = {
       YearStyle.withEra,
     ): '2025 AD',
     (TimePrecision.minute, DateTimeLength.short, DateTimeAlignment.auto, null):
-        '25',
+        '’25',
     (
       TimePrecision.minute,
       DateTimeLength.short,
       DateTimeAlignment.column,
       YearStyle.auto,
-    ): '25',
+    ): '’25',
     (
       TimePrecision.minute,
       DateTimeLength.short,
@@ -296,29 +296,29 @@ final yOptions = {
       DateTimeLength.short,
       DateTimeAlignment.column,
       null,
-    ): '25',
-    (TimePrecision.minute, DateTimeLength.short, null, YearStyle.auto): '25',
+    ): '’25',
+    (TimePrecision.minute, DateTimeLength.short, null, YearStyle.auto): '’25',
     (TimePrecision.minute, DateTimeLength.short, null, YearStyle.full): '2025',
     (TimePrecision.minute, DateTimeLength.short, null, YearStyle.withEra):
         '2025 AD',
-    (TimePrecision.minute, DateTimeLength.short, null, null): '25',
-    (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.auto): '25',
+    (TimePrecision.minute, DateTimeLength.short, null, null): '’25',
+    (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.auto): '’25',
     (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.full):
         '2025',
     (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.withEra):
         '2025 AD',
-    (TimePrecision.minute, null, DateTimeAlignment.auto, null): '25',
+    (TimePrecision.minute, null, DateTimeAlignment.auto, null): '’25',
     (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.auto):
-        '25',
+        '’25',
     (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.full):
         '2025',
     (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.withEra):
         '2025 AD',
-    (TimePrecision.minute, null, DateTimeAlignment.column, null): '25',
-    (TimePrecision.minute, null, null, YearStyle.auto): '25',
+    (TimePrecision.minute, null, DateTimeAlignment.column, null): '’25',
+    (TimePrecision.minute, null, null, YearStyle.auto): '’25',
     (TimePrecision.minute, null, null, YearStyle.full): '2025',
     (TimePrecision.minute, null, null, YearStyle.withEra): '2025 AD',
-    (TimePrecision.minute, null, null, null): '25',
+    (TimePrecision.minute, null, null, null): '’25',
     (
       TimePrecision.minuteOptional,
       DateTimeLength.long,
@@ -442,7 +442,7 @@ final yOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.auto,
-    ): '25',
+    ): '’25',
     (
       TimePrecision.minuteOptional,
       DateTimeLength.short,
@@ -460,13 +460,13 @@ final yOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       null,
-    ): '25',
+    ): '’25',
     (
       TimePrecision.minuteOptional,
       DateTimeLength.short,
       DateTimeAlignment.column,
       YearStyle.auto,
-    ): '25',
+    ): '’25',
     (
       TimePrecision.minuteOptional,
       DateTimeLength.short,
@@ -484,9 +484,9 @@ final yOptions = {
       DateTimeLength.short,
       DateTimeAlignment.column,
       null,
-    ): '25',
+    ): '’25',
     (TimePrecision.minuteOptional, DateTimeLength.short, null, YearStyle.auto):
-        '25',
+        '’25',
     (TimePrecision.minuteOptional, DateTimeLength.short, null, YearStyle.full):
         '2025',
     (
@@ -495,13 +495,13 @@ final yOptions = {
       null,
       YearStyle.withEra,
     ): '2025 AD',
-    (TimePrecision.minuteOptional, DateTimeLength.short, null, null): '25',
+    (TimePrecision.minuteOptional, DateTimeLength.short, null, null): '’25',
     (
       TimePrecision.minuteOptional,
       null,
       DateTimeAlignment.auto,
       YearStyle.auto,
-    ): '25',
+    ): '’25',
     (
       TimePrecision.minuteOptional,
       null,
@@ -514,13 +514,13 @@ final yOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '2025 AD',
-    (TimePrecision.minuteOptional, null, DateTimeAlignment.auto, null): '25',
+    (TimePrecision.minuteOptional, null, DateTimeAlignment.auto, null): '’25',
     (
       TimePrecision.minuteOptional,
       null,
       DateTimeAlignment.column,
       YearStyle.auto,
-    ): '25',
+    ): '’25',
     (
       TimePrecision.minuteOptional,
       null,
@@ -533,11 +533,11 @@ final yOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '2025 AD',
-    (TimePrecision.minuteOptional, null, DateTimeAlignment.column, null): '25',
-    (TimePrecision.minuteOptional, null, null, YearStyle.auto): '25',
+    (TimePrecision.minuteOptional, null, DateTimeAlignment.column, null): '’25',
+    (TimePrecision.minuteOptional, null, null, YearStyle.auto): '’25',
     (TimePrecision.minuteOptional, null, null, YearStyle.full): '2025',
     (TimePrecision.minuteOptional, null, null, YearStyle.withEra): '2025 AD',
-    (TimePrecision.minuteOptional, null, null, null): '25',
+    (TimePrecision.minuteOptional, null, null, null): '’25',
     (
       TimePrecision.second,
       DateTimeLength.long,
@@ -637,7 +637,7 @@ final yOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.auto,
-    ): '25',
+    ): '’25',
     (
       TimePrecision.second,
       DateTimeLength.short,
@@ -651,13 +651,13 @@ final yOptions = {
       YearStyle.withEra,
     ): '2025 AD',
     (TimePrecision.second, DateTimeLength.short, DateTimeAlignment.auto, null):
-        '25',
+        '’25',
     (
       TimePrecision.second,
       DateTimeLength.short,
       DateTimeAlignment.column,
       YearStyle.auto,
-    ): '25',
+    ): '’25',
     (
       TimePrecision.second,
       DateTimeLength.short,
@@ -675,29 +675,29 @@ final yOptions = {
       DateTimeLength.short,
       DateTimeAlignment.column,
       null,
-    ): '25',
-    (TimePrecision.second, DateTimeLength.short, null, YearStyle.auto): '25',
+    ): '’25',
+    (TimePrecision.second, DateTimeLength.short, null, YearStyle.auto): '’25',
     (TimePrecision.second, DateTimeLength.short, null, YearStyle.full): '2025',
     (TimePrecision.second, DateTimeLength.short, null, YearStyle.withEra):
         '2025 AD',
-    (TimePrecision.second, DateTimeLength.short, null, null): '25',
-    (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.auto): '25',
+    (TimePrecision.second, DateTimeLength.short, null, null): '’25',
+    (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.auto): '’25',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.full):
         '2025',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.withEra):
         '2025 AD',
-    (TimePrecision.second, null, DateTimeAlignment.auto, null): '25',
+    (TimePrecision.second, null, DateTimeAlignment.auto, null): '’25',
     (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.auto):
-        '25',
+        '’25',
     (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.full):
         '2025',
     (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.withEra):
         '2025 AD',
-    (TimePrecision.second, null, DateTimeAlignment.column, null): '25',
-    (TimePrecision.second, null, null, YearStyle.auto): '25',
+    (TimePrecision.second, null, DateTimeAlignment.column, null): '’25',
+    (TimePrecision.second, null, null, YearStyle.auto): '’25',
     (TimePrecision.second, null, null, YearStyle.full): '2025',
     (TimePrecision.second, null, null, YearStyle.withEra): '2025 AD',
-    (TimePrecision.second, null, null, null): '25',
+    (TimePrecision.second, null, null, null): '’25',
     (
       TimePrecision.subsecond1,
       DateTimeLength.long,
@@ -813,7 +813,7 @@ final yOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.auto,
-    ): '25',
+    ): '’25',
     (
       TimePrecision.subsecond1,
       DateTimeLength.short,
@@ -831,13 +831,13 @@ final yOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       null,
-    ): '25',
+    ): '’25',
     (
       TimePrecision.subsecond1,
       DateTimeLength.short,
       DateTimeAlignment.column,
       YearStyle.auto,
-    ): '25',
+    ): '’25',
     (
       TimePrecision.subsecond1,
       DateTimeLength.short,
@@ -855,23 +855,23 @@ final yOptions = {
       DateTimeLength.short,
       DateTimeAlignment.column,
       null,
-    ): '25',
+    ): '’25',
     (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.auto):
-        '25',
+        '’25',
     (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.full):
         '2025',
     (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.withEra):
         '2025 AD',
-    (TimePrecision.subsecond1, DateTimeLength.short, null, null): '25',
+    (TimePrecision.subsecond1, DateTimeLength.short, null, null): '’25',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.auto):
-        '25',
+        '’25',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.full):
         '2025',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.withEra):
         '2025 AD',
-    (TimePrecision.subsecond1, null, DateTimeAlignment.auto, null): '25',
+    (TimePrecision.subsecond1, null, DateTimeAlignment.auto, null): '’25',
     (TimePrecision.subsecond1, null, DateTimeAlignment.column, YearStyle.auto):
-        '25',
+        '’25',
     (TimePrecision.subsecond1, null, DateTimeAlignment.column, YearStyle.full):
         '2025',
     (
@@ -880,11 +880,11 @@ final yOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '2025 AD',
-    (TimePrecision.subsecond1, null, DateTimeAlignment.column, null): '25',
-    (TimePrecision.subsecond1, null, null, YearStyle.auto): '25',
+    (TimePrecision.subsecond1, null, DateTimeAlignment.column, null): '’25',
+    (TimePrecision.subsecond1, null, null, YearStyle.auto): '’25',
     (TimePrecision.subsecond1, null, null, YearStyle.full): '2025',
     (TimePrecision.subsecond1, null, null, YearStyle.withEra): '2025 AD',
-    (TimePrecision.subsecond1, null, null, null): '25',
+    (TimePrecision.subsecond1, null, null, null): '’25',
     (
       TimePrecision.subsecond2,
       DateTimeLength.long,
@@ -1000,7 +1000,7 @@ final yOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.auto,
-    ): '25',
+    ): '’25',
     (
       TimePrecision.subsecond2,
       DateTimeLength.short,
@@ -1018,13 +1018,13 @@ final yOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       null,
-    ): '25',
+    ): '’25',
     (
       TimePrecision.subsecond2,
       DateTimeLength.short,
       DateTimeAlignment.column,
       YearStyle.auto,
-    ): '25',
+    ): '’25',
     (
       TimePrecision.subsecond2,
       DateTimeLength.short,
@@ -1042,23 +1042,23 @@ final yOptions = {
       DateTimeLength.short,
       DateTimeAlignment.column,
       null,
-    ): '25',
+    ): '’25',
     (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.auto):
-        '25',
+        '’25',
     (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.full):
         '2025',
     (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.withEra):
         '2025 AD',
-    (TimePrecision.subsecond2, DateTimeLength.short, null, null): '25',
+    (TimePrecision.subsecond2, DateTimeLength.short, null, null): '’25',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.auto):
-        '25',
+        '’25',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.full):
         '2025',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.withEra):
         '2025 AD',
-    (TimePrecision.subsecond2, null, DateTimeAlignment.auto, null): '25',
+    (TimePrecision.subsecond2, null, DateTimeAlignment.auto, null): '’25',
     (TimePrecision.subsecond2, null, DateTimeAlignment.column, YearStyle.auto):
-        '25',
+        '’25',
     (TimePrecision.subsecond2, null, DateTimeAlignment.column, YearStyle.full):
         '2025',
     (
@@ -1067,11 +1067,11 @@ final yOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '2025 AD',
-    (TimePrecision.subsecond2, null, DateTimeAlignment.column, null): '25',
-    (TimePrecision.subsecond2, null, null, YearStyle.auto): '25',
+    (TimePrecision.subsecond2, null, DateTimeAlignment.column, null): '’25',
+    (TimePrecision.subsecond2, null, null, YearStyle.auto): '’25',
     (TimePrecision.subsecond2, null, null, YearStyle.full): '2025',
     (TimePrecision.subsecond2, null, null, YearStyle.withEra): '2025 AD',
-    (TimePrecision.subsecond2, null, null, null): '25',
+    (TimePrecision.subsecond2, null, null, null): '’25',
     (
       TimePrecision.subsecond3,
       DateTimeLength.long,
@@ -1187,7 +1187,7 @@ final yOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.auto,
-    ): '25',
+    ): '’25',
     (
       TimePrecision.subsecond3,
       DateTimeLength.short,
@@ -1205,13 +1205,13 @@ final yOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       null,
-    ): '25',
+    ): '’25',
     (
       TimePrecision.subsecond3,
       DateTimeLength.short,
       DateTimeAlignment.column,
       YearStyle.auto,
-    ): '25',
+    ): '’25',
     (
       TimePrecision.subsecond3,
       DateTimeLength.short,
@@ -1229,23 +1229,23 @@ final yOptions = {
       DateTimeLength.short,
       DateTimeAlignment.column,
       null,
-    ): '25',
+    ): '’25',
     (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.auto):
-        '25',
+        '’25',
     (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.full):
         '2025',
     (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.withEra):
         '2025 AD',
-    (TimePrecision.subsecond3, DateTimeLength.short, null, null): '25',
+    (TimePrecision.subsecond3, DateTimeLength.short, null, null): '’25',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.auto):
-        '25',
+        '’25',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.full):
         '2025',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.withEra):
         '2025 AD',
-    (TimePrecision.subsecond3, null, DateTimeAlignment.auto, null): '25',
+    (TimePrecision.subsecond3, null, DateTimeAlignment.auto, null): '’25',
     (TimePrecision.subsecond3, null, DateTimeAlignment.column, YearStyle.auto):
-        '25',
+        '’25',
     (TimePrecision.subsecond3, null, DateTimeAlignment.column, YearStyle.full):
         '2025',
     (
@@ -1254,11 +1254,11 @@ final yOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '2025 AD',
-    (TimePrecision.subsecond3, null, DateTimeAlignment.column, null): '25',
-    (TimePrecision.subsecond3, null, null, YearStyle.auto): '25',
+    (TimePrecision.subsecond3, null, DateTimeAlignment.column, null): '’25',
+    (TimePrecision.subsecond3, null, null, YearStyle.auto): '’25',
     (TimePrecision.subsecond3, null, null, YearStyle.full): '2025',
     (TimePrecision.subsecond3, null, null, YearStyle.withEra): '2025 AD',
-    (TimePrecision.subsecond3, null, null, null): '25',
+    (TimePrecision.subsecond3, null, null, null): '’25',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.auto): '2025',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.full): '2025',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.withEra):
@@ -1293,35 +1293,35 @@ final yOptions = {
     (null, DateTimeLength.medium, null, YearStyle.full): '2025',
     (null, DateTimeLength.medium, null, YearStyle.withEra): '2025 AD',
     (null, DateTimeLength.medium, null, null): '2025',
-    (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.auto): '25',
+    (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.auto): '’25',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.full):
         '2025',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.withEra):
         '2025 AD',
-    (null, DateTimeLength.short, DateTimeAlignment.auto, null): '25',
+    (null, DateTimeLength.short, DateTimeAlignment.auto, null): '’25',
     (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.auto):
-        '25',
+        '’25',
     (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.full):
         '2025',
     (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.withEra):
         '2025 AD',
-    (null, DateTimeLength.short, DateTimeAlignment.column, null): '25',
-    (null, DateTimeLength.short, null, YearStyle.auto): '25',
+    (null, DateTimeLength.short, DateTimeAlignment.column, null): '’25',
+    (null, DateTimeLength.short, null, YearStyle.auto): '’25',
     (null, DateTimeLength.short, null, YearStyle.full): '2025',
     (null, DateTimeLength.short, null, YearStyle.withEra): '2025 AD',
-    (null, DateTimeLength.short, null, null): '25',
-    (null, null, DateTimeAlignment.auto, YearStyle.auto): '25',
+    (null, DateTimeLength.short, null, null): '’25',
+    (null, null, DateTimeAlignment.auto, YearStyle.auto): '’25',
     (null, null, DateTimeAlignment.auto, YearStyle.full): '2025',
     (null, null, DateTimeAlignment.auto, YearStyle.withEra): '2025 AD',
-    (null, null, DateTimeAlignment.auto, null): '25',
-    (null, null, DateTimeAlignment.column, YearStyle.auto): '25',
+    (null, null, DateTimeAlignment.auto, null): '’25',
+    (null, null, DateTimeAlignment.column, YearStyle.auto): '’25',
     (null, null, DateTimeAlignment.column, YearStyle.full): '2025',
     (null, null, DateTimeAlignment.column, YearStyle.withEra): '2025 AD',
-    (null, null, DateTimeAlignment.column, null): '25',
-    (null, null, null, YearStyle.auto): '25',
+    (null, null, DateTimeAlignment.column, null): '’25',
+    (null, null, null, YearStyle.auto): '’25',
     (null, null, null, YearStyle.full): '2025',
     (null, null, null, YearStyle.withEra): '2025 AD',
-    (null, null, null, null): '25',
+    (null, null, null, null): '’25',
   },
   'de-DE': {
     (

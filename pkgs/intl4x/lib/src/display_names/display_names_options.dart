@@ -5,23 +5,23 @@
 import 'package:meta/meta.dart';
 
 import '../options.dart' show Style;
-export '../options.dart' show Calendar, Style;
+export '../options.dart' show Style;
 
-class DisplayNamesOptions {
+class LocaleDisplayNamesOptions {
   final Style style;
   final LanguageDisplay languageDisplay;
-  final Fallback fallback;
 
-  const DisplayNamesOptions({
+  const LocaleDisplayNamesOptions({
     required this.style,
     required this.languageDisplay,
-    required this.fallback,
   });
 }
 
-/// The types of display names that can be requested.
-@experimental
-enum DisplayType { calendar, currency, dateTimeField, language, region, script }
+class RegionDisplayNamesOptions {
+  final Style style;
+
+  const RegionDisplayNamesOptions({required this.style});
+}
 
 /// How to display language names.
 @experimental
@@ -32,14 +32,4 @@ enum LanguageDisplay {
   /// Display language names in a more standardized form, e.g.,
   /// "American English".
   standard,
-}
-
-/// What to do if a display name is not found.
-@experimental
-enum Fallback {
-  /// If a display name is not found, return the code itself.
-  code,
-
-  /// If a display name is not found, return null.
-  none,
 }

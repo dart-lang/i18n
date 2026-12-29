@@ -206,7 +206,12 @@ extension on DateTimeAlignment {
   };
 }
 
-icu.TimeZoneInfo timeZoneToX(String timeZone, DateTime datetime) {
+icu.TimeZoneInfo timeZoneToX(
+  String timeZone,
+  DateTime datetime,
+  icu.IsoDate isoDate,
+  icu.Time time,
+) {
   if (!timeZoneDatabase.isInitialized) {
     initializeTimeZones();
   }
@@ -229,6 +234,7 @@ icu.TimeZoneInfo timeZoneToX(String timeZone, DateTime datetime) {
                 ).timeZoneOffset.inSeconds,
               ),
             )
+            .atDateTimeIso(isoDate, time)
       : icu.TimeZone.unknown().withoutOffset();
   return timeZoneX;
 }
