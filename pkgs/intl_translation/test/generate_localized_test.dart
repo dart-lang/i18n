@@ -33,4 +33,35 @@ void main() {
     expect(generated, isNot(contains('messages_flutter.dart')));
     expect(generated, isNot(contains('dart.library.js')));
   });
+
+  test('JsonMessageGeneration delegates evaluateJsonTemplate to intl', () {
+    final generation = JsonMessageGeneration()..intlImportPath = 'custom_intl';
+    final generated = generation.generateMainImportFile();
+
+    expect(generated, isNot(contains('implementation_imports')));
+    expect(
+      generated,
+      contains("import 'package:custom_intl/message_lookup_by_library.dart';"),
+    );
+    expect(
+      generated,
+      contains('MessageLookupByLibrary.evaluateJsonTemplate(input, args);'),
+    );
+    expect(generated, isNot(contains('Intl.pluralLogic')));
+  });
+
+  test('CodeMapMessageGeneration delegates evaluateJsonTemplate to intl', () {
+    final generated = CodeMapMessageGeneration().generateMainImportFile();
+
+    expect(generated, isNot(contains('implementation_imports')));
+    expect(
+      generated,
+      contains("import 'package:intl/message_lookup_by_library.dart';"),
+    );
+    expect(
+      generated,
+      contains('MessageLookupByLibrary.evaluateJsonTemplate(input, args);'),
+    );
+    expect(generated, isNot(contains('Intl.pluralLogic')));
+  });
 }
