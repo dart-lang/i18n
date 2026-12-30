@@ -2,4 +2,8 @@
 README.md                       @mosuem
 pkgs/                           @mosuem
 tools/                          @mosuem
-pkgs/intl4x                     @mosuem @robertbastian
+pkgs/intl4x                     @mosuem @robertbastian @dart-lang/dart-ecosystem-team
+pkgs/messages                   @mosuem @dart-lang/dart-ecosystem-team
+pkgs/messages_builder           @mosuem @dart-lang/dart-ecosystem-team
+pkgs/messages_serializer        @mosuem @dart-lang/dart-ecosystem-team
+pkgs/messages_shrinker          @mosuem @dart-lang/dart-ecosystem-team
