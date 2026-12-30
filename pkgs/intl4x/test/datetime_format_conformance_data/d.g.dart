@@ -27,6 +27,12 @@ final dOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '8',
+    (
+      TimePrecision.hour,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
     (TimePrecision.hour, DateTimeLength.long, DateTimeAlignment.auto, null):
         '8',
     (
@@ -47,11 +53,18 @@ final dOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08',
+    (
+      TimePrecision.hour,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
     (TimePrecision.hour, DateTimeLength.long, DateTimeAlignment.column, null):
         '08',
     (TimePrecision.hour, DateTimeLength.long, null, YearStyle.auto): '8',
     (TimePrecision.hour, DateTimeLength.long, null, YearStyle.full): '8',
     (TimePrecision.hour, DateTimeLength.long, null, YearStyle.withEra): '8',
+    (TimePrecision.hour, DateTimeLength.long, null, YearStyle.noEra): '8',
     (TimePrecision.hour, DateTimeLength.long, null, null): '8',
     (
       TimePrecision.hour,
@@ -70,6 +83,12 @@ final dOptions = {
       DateTimeLength.medium,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '8',
+    (
+      TimePrecision.hour,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '8',
     (TimePrecision.hour, DateTimeLength.medium, DateTimeAlignment.auto, null):
         '8',
@@ -91,11 +110,18 @@ final dOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08',
+    (
+      TimePrecision.hour,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
     (TimePrecision.hour, DateTimeLength.medium, DateTimeAlignment.column, null):
         '08',
     (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.auto): '8',
     (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.full): '8',
     (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.withEra): '8',
+    (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.noEra): '8',
     (TimePrecision.hour, DateTimeLength.medium, null, null): '8',
     (
       TimePrecision.hour,
@@ -114,6 +140,12 @@ final dOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '8',
+    (
+      TimePrecision.hour,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '8',
     (TimePrecision.hour, DateTimeLength.short, DateTimeAlignment.auto, null):
         '8',
@@ -135,24 +167,34 @@ final dOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08',
+    (
+      TimePrecision.hour,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
     (TimePrecision.hour, DateTimeLength.short, DateTimeAlignment.column, null):
         '08',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.auto): '8',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.full): '8',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.withEra): '8',
+    (TimePrecision.hour, DateTimeLength.short, null, YearStyle.noEra): '8',
     (TimePrecision.hour, DateTimeLength.short, null, null): '8',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.auto): '8',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.full): '8',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.withEra): '8',
+    (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.noEra): '8',
     (TimePrecision.hour, null, DateTimeAlignment.auto, null): '8',
     (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.auto): '08',
     (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.full): '08',
     (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.withEra):
         '08',
+    (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.noEra): '08',
     (TimePrecision.hour, null, DateTimeAlignment.column, null): '08',
     (TimePrecision.hour, null, null, YearStyle.auto): '8',
     (TimePrecision.hour, null, null, YearStyle.full): '8',
     (TimePrecision.hour, null, null, YearStyle.withEra): '8',
+    (TimePrecision.hour, null, null, YearStyle.noEra): '8',
     (TimePrecision.hour, null, null, null): '8',
     (
       TimePrecision.minute,
@@ -171,6 +213,12 @@ final dOptions = {
       DateTimeLength.long,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '8',
+    (
+      TimePrecision.minute,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '8',
     (TimePrecision.minute, DateTimeLength.long, DateTimeAlignment.auto, null):
         '8',
@@ -192,11 +240,18 @@ final dOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08',
+    (
+      TimePrecision.minute,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
     (TimePrecision.minute, DateTimeLength.long, DateTimeAlignment.column, null):
         '08',
     (TimePrecision.minute, DateTimeLength.long, null, YearStyle.auto): '8',
     (TimePrecision.minute, DateTimeLength.long, null, YearStyle.full): '8',
     (TimePrecision.minute, DateTimeLength.long, null, YearStyle.withEra): '8',
+    (TimePrecision.minute, DateTimeLength.long, null, YearStyle.noEra): '8',
     (TimePrecision.minute, DateTimeLength.long, null, null): '8',
     (
       TimePrecision.minute,
@@ -215,6 +270,12 @@ final dOptions = {
       DateTimeLength.medium,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '8',
+    (
+      TimePrecision.minute,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '8',
     (TimePrecision.minute, DateTimeLength.medium, DateTimeAlignment.auto, null):
         '8',
@@ -240,11 +301,18 @@ final dOptions = {
       TimePrecision.minute,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.minute,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.auto): '8',
     (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.full): '8',
     (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.withEra): '8',
+    (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.noEra): '8',
     (TimePrecision.minute, DateTimeLength.medium, null, null): '8',
     (
       TimePrecision.minute,
@@ -263,6 +331,12 @@ final dOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '8',
+    (
+      TimePrecision.minute,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '8',
     (TimePrecision.minute, DateTimeLength.short, DateTimeAlignment.auto, null):
         '8',
@@ -288,16 +362,24 @@ final dOptions = {
       TimePrecision.minute,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.minute,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.minute, DateTimeLength.short, null, YearStyle.auto): '8',
     (TimePrecision.minute, DateTimeLength.short, null, YearStyle.full): '8',
     (TimePrecision.minute, DateTimeLength.short, null, YearStyle.withEra): '8',
+    (TimePrecision.minute, DateTimeLength.short, null, YearStyle.noEra): '8',
     (TimePrecision.minute, DateTimeLength.short, null, null): '8',
     (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.auto): '8',
     (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.full): '8',
     (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.withEra):
         '8',
+    (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.noEra): '8',
     (TimePrecision.minute, null, DateTimeAlignment.auto, null): '8',
     (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.auto):
         '08',
@@ -305,10 +387,13 @@ final dOptions = {
         '08',
     (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.withEra):
         '08',
+    (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.noEra):
+        '08',
     (TimePrecision.minute, null, DateTimeAlignment.column, null): '08',
     (TimePrecision.minute, null, null, YearStyle.auto): '8',
     (TimePrecision.minute, null, null, YearStyle.full): '8',
     (TimePrecision.minute, null, null, YearStyle.withEra): '8',
+    (TimePrecision.minute, null, null, YearStyle.noEra): '8',
     (TimePrecision.minute, null, null, null): '8',
     (
       TimePrecision.minuteOptional,
@@ -332,6 +417,12 @@ final dOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -356,6 +447,12 @@ final dOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.minuteOptional, DateTimeLength.long, null, YearStyle.auto):
@@ -368,6 +465,8 @@ final dOptions = {
       null,
       YearStyle.withEra,
     ): '8',
+    (TimePrecision.minuteOptional, DateTimeLength.long, null, YearStyle.noEra):
+        '8',
     (TimePrecision.minuteOptional, DateTimeLength.long, null, null): '8',
     (
       TimePrecision.minuteOptional,
@@ -391,6 +490,12 @@ final dOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -415,6 +520,12 @@ final dOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.minuteOptional, DateTimeLength.medium, null, YearStyle.auto):
@@ -426,6 +537,12 @@ final dOptions = {
       DateTimeLength.medium,
       null,
       YearStyle.withEra,
+    ): '8',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      null,
+      YearStyle.noEra,
     ): '8',
     (TimePrecision.minuteOptional, DateTimeLength.medium, null, null): '8',
     (
@@ -450,6 +567,12 @@ final dOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -474,6 +597,12 @@ final dOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.minuteOptional, DateTimeLength.short, null, YearStyle.auto):
@@ -486,6 +615,8 @@ final dOptions = {
       null,
       YearStyle.withEra,
     ): '8',
+    (TimePrecision.minuteOptional, DateTimeLength.short, null, YearStyle.noEra):
+        '8',
     (TimePrecision.minuteOptional, DateTimeLength.short, null, null): '8',
     (
       TimePrecision.minuteOptional,
@@ -504,6 +635,12 @@ final dOptions = {
       null,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '8',
+    (
+      TimePrecision.minuteOptional,
+      null,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '8',
     (TimePrecision.minuteOptional, null, DateTimeAlignment.auto, null): '8',
     (
@@ -524,10 +661,17 @@ final dOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08',
+    (
+      TimePrecision.minuteOptional,
+      null,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
     (TimePrecision.minuteOptional, null, DateTimeAlignment.column, null): '08',
     (TimePrecision.minuteOptional, null, null, YearStyle.auto): '8',
     (TimePrecision.minuteOptional, null, null, YearStyle.full): '8',
     (TimePrecision.minuteOptional, null, null, YearStyle.withEra): '8',
+    (TimePrecision.minuteOptional, null, null, YearStyle.noEra): '8',
     (TimePrecision.minuteOptional, null, null, null): '8',
     (
       TimePrecision.second,
@@ -546,6 +690,12 @@ final dOptions = {
       DateTimeLength.long,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '8',
+    (
+      TimePrecision.second,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '8',
     (TimePrecision.second, DateTimeLength.long, DateTimeAlignment.auto, null):
         '8',
@@ -567,11 +717,18 @@ final dOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08',
+    (
+      TimePrecision.second,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
     (TimePrecision.second, DateTimeLength.long, DateTimeAlignment.column, null):
         '08',
     (TimePrecision.second, DateTimeLength.long, null, YearStyle.auto): '8',
     (TimePrecision.second, DateTimeLength.long, null, YearStyle.full): '8',
     (TimePrecision.second, DateTimeLength.long, null, YearStyle.withEra): '8',
+    (TimePrecision.second, DateTimeLength.long, null, YearStyle.noEra): '8',
     (TimePrecision.second, DateTimeLength.long, null, null): '8',
     (
       TimePrecision.second,
@@ -590,6 +747,12 @@ final dOptions = {
       DateTimeLength.medium,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '8',
+    (
+      TimePrecision.second,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '8',
     (TimePrecision.second, DateTimeLength.medium, DateTimeAlignment.auto, null):
         '8',
@@ -615,11 +778,18 @@ final dOptions = {
       TimePrecision.second,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.second,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.second, DateTimeLength.medium, null, YearStyle.auto): '8',
     (TimePrecision.second, DateTimeLength.medium, null, YearStyle.full): '8',
     (TimePrecision.second, DateTimeLength.medium, null, YearStyle.withEra): '8',
+    (TimePrecision.second, DateTimeLength.medium, null, YearStyle.noEra): '8',
     (TimePrecision.second, DateTimeLength.medium, null, null): '8',
     (
       TimePrecision.second,
@@ -638,6 +808,12 @@ final dOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '8',
+    (
+      TimePrecision.second,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '8',
     (TimePrecision.second, DateTimeLength.short, DateTimeAlignment.auto, null):
         '8',
@@ -663,16 +839,24 @@ final dOptions = {
       TimePrecision.second,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.second,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.second, DateTimeLength.short, null, YearStyle.auto): '8',
     (TimePrecision.second, DateTimeLength.short, null, YearStyle.full): '8',
     (TimePrecision.second, DateTimeLength.short, null, YearStyle.withEra): '8',
+    (TimePrecision.second, DateTimeLength.short, null, YearStyle.noEra): '8',
     (TimePrecision.second, DateTimeLength.short, null, null): '8',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.auto): '8',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.full): '8',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.withEra):
         '8',
+    (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.noEra): '8',
     (TimePrecision.second, null, DateTimeAlignment.auto, null): '8',
     (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.auto):
         '08',
@@ -680,10 +864,13 @@ final dOptions = {
         '08',
     (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.withEra):
         '08',
+    (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.noEra):
+        '08',
     (TimePrecision.second, null, DateTimeAlignment.column, null): '08',
     (TimePrecision.second, null, null, YearStyle.auto): '8',
     (TimePrecision.second, null, null, YearStyle.full): '8',
     (TimePrecision.second, null, null, YearStyle.withEra): '8',
+    (TimePrecision.second, null, null, YearStyle.noEra): '8',
     (TimePrecision.second, null, null, null): '8',
     (
       TimePrecision.subsecond1,
@@ -707,6 +894,12 @@ final dOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -731,12 +924,19 @@ final dOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.auto): '8',
     (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.full): '8',
     (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.withEra):
         '8',
+    (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.noEra): '8',
     (TimePrecision.subsecond1, DateTimeLength.long, null, null): '8',
     (
       TimePrecision.subsecond1,
@@ -760,6 +960,12 @@ final dOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -784,6 +990,12 @@ final dOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.auto):
@@ -791,6 +1003,8 @@ final dOptions = {
     (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.full):
         '8',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.withEra):
+        '8',
+    (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.noEra):
         '8',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, null): '8',
     (
@@ -815,6 +1029,12 @@ final dOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -839,11 +1059,19 @@ final dOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.auto): '8',
     (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.full): '8',
     (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.withEra):
+        '8',
+    (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.noEra):
         '8',
     (TimePrecision.subsecond1, DateTimeLength.short, null, null): '8',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.auto):
@@ -851,6 +1079,8 @@ final dOptions = {
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.full):
         '8',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '8',
+    (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.noEra):
         '8',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, null): '8',
     (TimePrecision.subsecond1, null, DateTimeAlignment.column, YearStyle.auto):
@@ -863,10 +1093,13 @@ final dOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08',
+    (TimePrecision.subsecond1, null, DateTimeAlignment.column, YearStyle.noEra):
+        '08',
     (TimePrecision.subsecond1, null, DateTimeAlignment.column, null): '08',
     (TimePrecision.subsecond1, null, null, YearStyle.auto): '8',
     (TimePrecision.subsecond1, null, null, YearStyle.full): '8',
     (TimePrecision.subsecond1, null, null, YearStyle.withEra): '8',
+    (TimePrecision.subsecond1, null, null, YearStyle.noEra): '8',
     (TimePrecision.subsecond1, null, null, null): '8',
     (
       TimePrecision.subsecond2,
@@ -890,6 +1123,12 @@ final dOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -914,12 +1153,19 @@ final dOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.auto): '8',
     (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.full): '8',
     (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.withEra):
         '8',
+    (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.noEra): '8',
     (TimePrecision.subsecond2, DateTimeLength.long, null, null): '8',
     (
       TimePrecision.subsecond2,
@@ -943,6 +1189,12 @@ final dOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -967,6 +1219,12 @@ final dOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.auto):
@@ -974,6 +1232,8 @@ final dOptions = {
     (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.full):
         '8',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.withEra):
+        '8',
+    (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.noEra):
         '8',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, null): '8',
     (
@@ -998,6 +1258,12 @@ final dOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -1022,11 +1288,19 @@ final dOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.auto): '8',
     (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.full): '8',
     (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.withEra):
+        '8',
+    (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.noEra):
         '8',
     (TimePrecision.subsecond2, DateTimeLength.short, null, null): '8',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.auto):
@@ -1034,6 +1308,8 @@ final dOptions = {
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.full):
         '8',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '8',
+    (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.noEra):
         '8',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, null): '8',
     (TimePrecision.subsecond2, null, DateTimeAlignment.column, YearStyle.auto):
@@ -1046,10 +1322,13 @@ final dOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08',
+    (TimePrecision.subsecond2, null, DateTimeAlignment.column, YearStyle.noEra):
+        '08',
     (TimePrecision.subsecond2, null, DateTimeAlignment.column, null): '08',
     (TimePrecision.subsecond2, null, null, YearStyle.auto): '8',
     (TimePrecision.subsecond2, null, null, YearStyle.full): '8',
     (TimePrecision.subsecond2, null, null, YearStyle.withEra): '8',
+    (TimePrecision.subsecond2, null, null, YearStyle.noEra): '8',
     (TimePrecision.subsecond2, null, null, null): '8',
     (
       TimePrecision.subsecond3,
@@ -1073,6 +1352,12 @@ final dOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -1097,12 +1382,19 @@ final dOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.auto): '8',
     (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.full): '8',
     (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.withEra):
         '8',
+    (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.noEra): '8',
     (TimePrecision.subsecond3, DateTimeLength.long, null, null): '8',
     (
       TimePrecision.subsecond3,
@@ -1126,6 +1418,12 @@ final dOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -1150,6 +1448,12 @@ final dOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.auto):
@@ -1157,6 +1461,8 @@ final dOptions = {
     (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.full):
         '8',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.withEra):
+        '8',
+    (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.noEra):
         '8',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, null): '8',
     (
@@ -1181,6 +1487,12 @@ final dOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -1205,11 +1517,19 @@ final dOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.auto): '8',
     (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.full): '8',
     (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.withEra):
+        '8',
+    (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.noEra):
         '8',
     (TimePrecision.subsecond3, DateTimeLength.short, null, null): '8',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.auto):
@@ -1217,6 +1537,8 @@ final dOptions = {
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.full):
         '8',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '8',
+    (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.noEra):
         '8',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, null): '8',
     (TimePrecision.subsecond3, null, DateTimeAlignment.column, YearStyle.auto):
@@ -1229,28 +1551,36 @@ final dOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08',
+    (TimePrecision.subsecond3, null, DateTimeAlignment.column, YearStyle.noEra):
+        '08',
     (TimePrecision.subsecond3, null, DateTimeAlignment.column, null): '08',
     (TimePrecision.subsecond3, null, null, YearStyle.auto): '8',
     (TimePrecision.subsecond3, null, null, YearStyle.full): '8',
     (TimePrecision.subsecond3, null, null, YearStyle.withEra): '8',
+    (TimePrecision.subsecond3, null, null, YearStyle.noEra): '8',
     (TimePrecision.subsecond3, null, null, null): '8',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.auto): '8',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.full): '8',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.withEra): '8',
+    (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.noEra): '8',
     (null, DateTimeLength.long, DateTimeAlignment.auto, null): '8',
     (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.auto): '08',
     (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.full): '08',
     (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.withEra):
         '08',
+    (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.noEra):
+        '08',
     (null, DateTimeLength.long, DateTimeAlignment.column, null): '08',
     (null, DateTimeLength.long, null, YearStyle.auto): '8',
     (null, DateTimeLength.long, null, YearStyle.full): '8',
     (null, DateTimeLength.long, null, YearStyle.withEra): '8',
+    (null, DateTimeLength.long, null, YearStyle.noEra): '8',
     (null, DateTimeLength.long, null, null): '8',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.auto): '8',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.full): '8',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.withEra):
         '8',
+    (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.noEra): '8',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, null): '8',
     (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.auto):
         '08',
@@ -1258,15 +1588,19 @@ final dOptions = {
         '08',
     (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.withEra):
         '08',
+    (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.noEra):
+        '08',
     (null, DateTimeLength.medium, DateTimeAlignment.column, null): '08',
     (null, DateTimeLength.medium, null, YearStyle.auto): '8',
     (null, DateTimeLength.medium, null, YearStyle.full): '8',
     (null, DateTimeLength.medium, null, YearStyle.withEra): '8',
+    (null, DateTimeLength.medium, null, YearStyle.noEra): '8',
     (null, DateTimeLength.medium, null, null): '8',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.auto): '8',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.full): '8',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.withEra):
         '8',
+    (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.noEra): '8',
     (null, DateTimeLength.short, DateTimeAlignment.auto, null): '8',
     (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.auto):
         '08',
@@ -1274,22 +1608,28 @@ final dOptions = {
         '08',
     (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.withEra):
         '08',
+    (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.noEra):
+        '08',
     (null, DateTimeLength.short, DateTimeAlignment.column, null): '08',
     (null, DateTimeLength.short, null, YearStyle.auto): '8',
     (null, DateTimeLength.short, null, YearStyle.full): '8',
     (null, DateTimeLength.short, null, YearStyle.withEra): '8',
+    (null, DateTimeLength.short, null, YearStyle.noEra): '8',
     (null, DateTimeLength.short, null, null): '8',
     (null, null, DateTimeAlignment.auto, YearStyle.auto): '8',
     (null, null, DateTimeAlignment.auto, YearStyle.full): '8',
     (null, null, DateTimeAlignment.auto, YearStyle.withEra): '8',
+    (null, null, DateTimeAlignment.auto, YearStyle.noEra): '8',
     (null, null, DateTimeAlignment.auto, null): '8',
     (null, null, DateTimeAlignment.column, YearStyle.auto): '08',
     (null, null, DateTimeAlignment.column, YearStyle.full): '08',
     (null, null, DateTimeAlignment.column, YearStyle.withEra): '08',
+    (null, null, DateTimeAlignment.column, YearStyle.noEra): '08',
     (null, null, DateTimeAlignment.column, null): '08',
     (null, null, null, YearStyle.auto): '8',
     (null, null, null, YearStyle.full): '8',
     (null, null, null, YearStyle.withEra): '8',
+    (null, null, null, YearStyle.noEra): '8',
     (null, null, null, null): '8',
   },
   'de-DE': {
@@ -1311,6 +1651,12 @@ final dOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '8',
+    (
+      TimePrecision.hour,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
     (TimePrecision.hour, DateTimeLength.long, DateTimeAlignment.auto, null):
         '8',
     (
@@ -1331,11 +1677,18 @@ final dOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08',
+    (
+      TimePrecision.hour,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
     (TimePrecision.hour, DateTimeLength.long, DateTimeAlignment.column, null):
         '08',
     (TimePrecision.hour, DateTimeLength.long, null, YearStyle.auto): '8',
     (TimePrecision.hour, DateTimeLength.long, null, YearStyle.full): '8',
     (TimePrecision.hour, DateTimeLength.long, null, YearStyle.withEra): '8',
+    (TimePrecision.hour, DateTimeLength.long, null, YearStyle.noEra): '8',
     (TimePrecision.hour, DateTimeLength.long, null, null): '8',
     (
       TimePrecision.hour,
@@ -1354,6 +1707,12 @@ final dOptions = {
       DateTimeLength.medium,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '8',
+    (
+      TimePrecision.hour,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '8',
     (TimePrecision.hour, DateTimeLength.medium, DateTimeAlignment.auto, null):
         '8',
@@ -1375,11 +1734,18 @@ final dOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08',
+    (
+      TimePrecision.hour,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
     (TimePrecision.hour, DateTimeLength.medium, DateTimeAlignment.column, null):
         '08',
     (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.auto): '8',
     (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.full): '8',
     (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.withEra): '8',
+    (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.noEra): '8',
     (TimePrecision.hour, DateTimeLength.medium, null, null): '8',
     (
       TimePrecision.hour,
@@ -1398,6 +1764,12 @@ final dOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '8',
+    (
+      TimePrecision.hour,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '8',
     (TimePrecision.hour, DateTimeLength.short, DateTimeAlignment.auto, null):
         '8',
@@ -1419,24 +1791,34 @@ final dOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08',
+    (
+      TimePrecision.hour,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
     (TimePrecision.hour, DateTimeLength.short, DateTimeAlignment.column, null):
         '08',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.auto): '8',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.full): '8',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.withEra): '8',
+    (TimePrecision.hour, DateTimeLength.short, null, YearStyle.noEra): '8',
     (TimePrecision.hour, DateTimeLength.short, null, null): '8',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.auto): '8',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.full): '8',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.withEra): '8',
+    (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.noEra): '8',
     (TimePrecision.hour, null, DateTimeAlignment.auto, null): '8',
     (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.auto): '08',
     (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.full): '08',
     (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.withEra):
         '08',
+    (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.noEra): '08',
     (TimePrecision.hour, null, DateTimeAlignment.column, null): '08',
     (TimePrecision.hour, null, null, YearStyle.auto): '8',
     (TimePrecision.hour, null, null, YearStyle.full): '8',
     (TimePrecision.hour, null, null, YearStyle.withEra): '8',
+    (TimePrecision.hour, null, null, YearStyle.noEra): '8',
     (TimePrecision.hour, null, null, null): '8',
     (
       TimePrecision.minute,
@@ -1455,6 +1837,12 @@ final dOptions = {
       DateTimeLength.long,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '8',
+    (
+      TimePrecision.minute,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '8',
     (TimePrecision.minute, DateTimeLength.long, DateTimeAlignment.auto, null):
         '8',
@@ -1476,11 +1864,18 @@ final dOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08',
+    (
+      TimePrecision.minute,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
     (TimePrecision.minute, DateTimeLength.long, DateTimeAlignment.column, null):
         '08',
     (TimePrecision.minute, DateTimeLength.long, null, YearStyle.auto): '8',
     (TimePrecision.minute, DateTimeLength.long, null, YearStyle.full): '8',
     (TimePrecision.minute, DateTimeLength.long, null, YearStyle.withEra): '8',
+    (TimePrecision.minute, DateTimeLength.long, null, YearStyle.noEra): '8',
     (TimePrecision.minute, DateTimeLength.long, null, null): '8',
     (
       TimePrecision.minute,
@@ -1499,6 +1894,12 @@ final dOptions = {
       DateTimeLength.medium,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '8',
+    (
+      TimePrecision.minute,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '8',
     (TimePrecision.minute, DateTimeLength.medium, DateTimeAlignment.auto, null):
         '8',
@@ -1524,11 +1925,18 @@ final dOptions = {
       TimePrecision.minute,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.minute,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.auto): '8',
     (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.full): '8',
     (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.withEra): '8',
+    (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.noEra): '8',
     (TimePrecision.minute, DateTimeLength.medium, null, null): '8',
     (
       TimePrecision.minute,
@@ -1547,6 +1955,12 @@ final dOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '8',
+    (
+      TimePrecision.minute,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '8',
     (TimePrecision.minute, DateTimeLength.short, DateTimeAlignment.auto, null):
         '8',
@@ -1572,16 +1986,24 @@ final dOptions = {
       TimePrecision.minute,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.minute,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.minute, DateTimeLength.short, null, YearStyle.auto): '8',
     (TimePrecision.minute, DateTimeLength.short, null, YearStyle.full): '8',
     (TimePrecision.minute, DateTimeLength.short, null, YearStyle.withEra): '8',
+    (TimePrecision.minute, DateTimeLength.short, null, YearStyle.noEra): '8',
     (TimePrecision.minute, DateTimeLength.short, null, null): '8',
     (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.auto): '8',
     (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.full): '8',
     (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.withEra):
         '8',
+    (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.noEra): '8',
     (TimePrecision.minute, null, DateTimeAlignment.auto, null): '8',
     (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.auto):
         '08',
@@ -1589,10 +2011,13 @@ final dOptions = {
         '08',
     (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.withEra):
         '08',
+    (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.noEra):
+        '08',
     (TimePrecision.minute, null, DateTimeAlignment.column, null): '08',
     (TimePrecision.minute, null, null, YearStyle.auto): '8',
     (TimePrecision.minute, null, null, YearStyle.full): '8',
     (TimePrecision.minute, null, null, YearStyle.withEra): '8',
+    (TimePrecision.minute, null, null, YearStyle.noEra): '8',
     (TimePrecision.minute, null, null, null): '8',
     (
       TimePrecision.minuteOptional,
@@ -1616,6 +2041,12 @@ final dOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -1640,6 +2071,12 @@ final dOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.minuteOptional, DateTimeLength.long, null, YearStyle.auto):
@@ -1652,6 +2089,8 @@ final dOptions = {
       null,
       YearStyle.withEra,
     ): '8',
+    (TimePrecision.minuteOptional, DateTimeLength.long, null, YearStyle.noEra):
+        '8',
     (TimePrecision.minuteOptional, DateTimeLength.long, null, null): '8',
     (
       TimePrecision.minuteOptional,
@@ -1675,6 +2114,12 @@ final dOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -1699,6 +2144,12 @@ final dOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.minuteOptional, DateTimeLength.medium, null, YearStyle.auto):
@@ -1710,6 +2161,12 @@ final dOptions = {
       DateTimeLength.medium,
       null,
       YearStyle.withEra,
+    ): '8',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      null,
+      YearStyle.noEra,
     ): '8',
     (TimePrecision.minuteOptional, DateTimeLength.medium, null, null): '8',
     (
@@ -1734,6 +2191,12 @@ final dOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -1758,6 +2221,12 @@ final dOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.minuteOptional, DateTimeLength.short, null, YearStyle.auto):
@@ -1770,6 +2239,8 @@ final dOptions = {
       null,
       YearStyle.withEra,
     ): '8',
+    (TimePrecision.minuteOptional, DateTimeLength.short, null, YearStyle.noEra):
+        '8',
     (TimePrecision.minuteOptional, DateTimeLength.short, null, null): '8',
     (
       TimePrecision.minuteOptional,
@@ -1788,6 +2259,12 @@ final dOptions = {
       null,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '8',
+    (
+      TimePrecision.minuteOptional,
+      null,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '8',
     (TimePrecision.minuteOptional, null, DateTimeAlignment.auto, null): '8',
     (
@@ -1808,10 +2285,17 @@ final dOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08',
+    (
+      TimePrecision.minuteOptional,
+      null,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
     (TimePrecision.minuteOptional, null, DateTimeAlignment.column, null): '08',
     (TimePrecision.minuteOptional, null, null, YearStyle.auto): '8',
     (TimePrecision.minuteOptional, null, null, YearStyle.full): '8',
     (TimePrecision.minuteOptional, null, null, YearStyle.withEra): '8',
+    (TimePrecision.minuteOptional, null, null, YearStyle.noEra): '8',
     (TimePrecision.minuteOptional, null, null, null): '8',
     (
       TimePrecision.second,
@@ -1830,6 +2314,12 @@ final dOptions = {
       DateTimeLength.long,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '8',
+    (
+      TimePrecision.second,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '8',
     (TimePrecision.second, DateTimeLength.long, DateTimeAlignment.auto, null):
         '8',
@@ -1851,11 +2341,18 @@ final dOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08',
+    (
+      TimePrecision.second,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
     (TimePrecision.second, DateTimeLength.long, DateTimeAlignment.column, null):
         '08',
     (TimePrecision.second, DateTimeLength.long, null, YearStyle.auto): '8',
     (TimePrecision.second, DateTimeLength.long, null, YearStyle.full): '8',
     (TimePrecision.second, DateTimeLength.long, null, YearStyle.withEra): '8',
+    (TimePrecision.second, DateTimeLength.long, null, YearStyle.noEra): '8',
     (TimePrecision.second, DateTimeLength.long, null, null): '8',
     (
       TimePrecision.second,
@@ -1874,6 +2371,12 @@ final dOptions = {
       DateTimeLength.medium,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '8',
+    (
+      TimePrecision.second,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '8',
     (TimePrecision.second, DateTimeLength.medium, DateTimeAlignment.auto, null):
         '8',
@@ -1899,11 +2402,18 @@ final dOptions = {
       TimePrecision.second,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.second,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.second, DateTimeLength.medium, null, YearStyle.auto): '8',
     (TimePrecision.second, DateTimeLength.medium, null, YearStyle.full): '8',
     (TimePrecision.second, DateTimeLength.medium, null, YearStyle.withEra): '8',
+    (TimePrecision.second, DateTimeLength.medium, null, YearStyle.noEra): '8',
     (TimePrecision.second, DateTimeLength.medium, null, null): '8',
     (
       TimePrecision.second,
@@ -1922,6 +2432,12 @@ final dOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '8',
+    (
+      TimePrecision.second,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '8',
     (TimePrecision.second, DateTimeLength.short, DateTimeAlignment.auto, null):
         '8',
@@ -1947,16 +2463,24 @@ final dOptions = {
       TimePrecision.second,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.second,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.second, DateTimeLength.short, null, YearStyle.auto): '8',
     (TimePrecision.second, DateTimeLength.short, null, YearStyle.full): '8',
     (TimePrecision.second, DateTimeLength.short, null, YearStyle.withEra): '8',
+    (TimePrecision.second, DateTimeLength.short, null, YearStyle.noEra): '8',
     (TimePrecision.second, DateTimeLength.short, null, null): '8',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.auto): '8',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.full): '8',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.withEra):
         '8',
+    (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.noEra): '8',
     (TimePrecision.second, null, DateTimeAlignment.auto, null): '8',
     (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.auto):
         '08',
@@ -1964,10 +2488,13 @@ final dOptions = {
         '08',
     (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.withEra):
         '08',
+    (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.noEra):
+        '08',
     (TimePrecision.second, null, DateTimeAlignment.column, null): '08',
     (TimePrecision.second, null, null, YearStyle.auto): '8',
     (TimePrecision.second, null, null, YearStyle.full): '8',
     (TimePrecision.second, null, null, YearStyle.withEra): '8',
+    (TimePrecision.second, null, null, YearStyle.noEra): '8',
     (TimePrecision.second, null, null, null): '8',
     (
       TimePrecision.subsecond1,
@@ -1991,6 +2518,12 @@ final dOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -2015,12 +2548,19 @@ final dOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.auto): '8',
     (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.full): '8',
     (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.withEra):
         '8',
+    (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.noEra): '8',
     (TimePrecision.subsecond1, DateTimeLength.long, null, null): '8',
     (
       TimePrecision.subsecond1,
@@ -2044,6 +2584,12 @@ final dOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -2068,6 +2614,12 @@ final dOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.auto):
@@ -2075,6 +2627,8 @@ final dOptions = {
     (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.full):
         '8',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.withEra):
+        '8',
+    (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.noEra):
         '8',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, null): '8',
     (
@@ -2099,6 +2653,12 @@ final dOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -2123,11 +2683,19 @@ final dOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.auto): '8',
     (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.full): '8',
     (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.withEra):
+        '8',
+    (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.noEra):
         '8',
     (TimePrecision.subsecond1, DateTimeLength.short, null, null): '8',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.auto):
@@ -2135,6 +2703,8 @@ final dOptions = {
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.full):
         '8',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '8',
+    (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.noEra):
         '8',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, null): '8',
     (TimePrecision.subsecond1, null, DateTimeAlignment.column, YearStyle.auto):
@@ -2147,10 +2717,13 @@ final dOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08',
+    (TimePrecision.subsecond1, null, DateTimeAlignment.column, YearStyle.noEra):
+        '08',
     (TimePrecision.subsecond1, null, DateTimeAlignment.column, null): '08',
     (TimePrecision.subsecond1, null, null, YearStyle.auto): '8',
     (TimePrecision.subsecond1, null, null, YearStyle.full): '8',
     (TimePrecision.subsecond1, null, null, YearStyle.withEra): '8',
+    (TimePrecision.subsecond1, null, null, YearStyle.noEra): '8',
     (TimePrecision.subsecond1, null, null, null): '8',
     (
       TimePrecision.subsecond2,
@@ -2174,6 +2747,12 @@ final dOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -2198,12 +2777,19 @@ final dOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.auto): '8',
     (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.full): '8',
     (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.withEra):
         '8',
+    (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.noEra): '8',
     (TimePrecision.subsecond2, DateTimeLength.long, null, null): '8',
     (
       TimePrecision.subsecond2,
@@ -2227,6 +2813,12 @@ final dOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -2251,6 +2843,12 @@ final dOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.auto):
@@ -2258,6 +2856,8 @@ final dOptions = {
     (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.full):
         '8',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.withEra):
+        '8',
+    (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.noEra):
         '8',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, null): '8',
     (
@@ -2282,6 +2882,12 @@ final dOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -2306,11 +2912,19 @@ final dOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.auto): '8',
     (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.full): '8',
     (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.withEra):
+        '8',
+    (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.noEra):
         '8',
     (TimePrecision.subsecond2, DateTimeLength.short, null, null): '8',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.auto):
@@ -2318,6 +2932,8 @@ final dOptions = {
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.full):
         '8',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '8',
+    (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.noEra):
         '8',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, null): '8',
     (TimePrecision.subsecond2, null, DateTimeAlignment.column, YearStyle.auto):
@@ -2330,10 +2946,13 @@ final dOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08',
+    (TimePrecision.subsecond2, null, DateTimeAlignment.column, YearStyle.noEra):
+        '08',
     (TimePrecision.subsecond2, null, DateTimeAlignment.column, null): '08',
     (TimePrecision.subsecond2, null, null, YearStyle.auto): '8',
     (TimePrecision.subsecond2, null, null, YearStyle.full): '8',
     (TimePrecision.subsecond2, null, null, YearStyle.withEra): '8',
+    (TimePrecision.subsecond2, null, null, YearStyle.noEra): '8',
     (TimePrecision.subsecond2, null, null, null): '8',
     (
       TimePrecision.subsecond3,
@@ -2357,6 +2976,12 @@ final dOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -2381,12 +3006,19 @@ final dOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.auto): '8',
     (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.full): '8',
     (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.withEra):
         '8',
+    (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.noEra): '8',
     (TimePrecision.subsecond3, DateTimeLength.long, null, null): '8',
     (
       TimePrecision.subsecond3,
@@ -2410,6 +3042,12 @@ final dOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -2434,6 +3072,12 @@ final dOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.auto):
@@ -2441,6 +3085,8 @@ final dOptions = {
     (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.full):
         '8',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.withEra):
+        '8',
+    (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.noEra):
         '8',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, null): '8',
     (
@@ -2465,6 +3111,12 @@ final dOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '8',
     (
@@ -2489,11 +3141,19 @@ final dOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08',
     (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.auto): '8',
     (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.full): '8',
     (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.withEra):
+        '8',
+    (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.noEra):
         '8',
     (TimePrecision.subsecond3, DateTimeLength.short, null, null): '8',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.auto):
@@ -2501,6 +3161,8 @@ final dOptions = {
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.full):
         '8',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '8',
+    (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.noEra):
         '8',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, null): '8',
     (TimePrecision.subsecond3, null, DateTimeAlignment.column, YearStyle.auto):
@@ -2513,28 +3175,36 @@ final dOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08',
+    (TimePrecision.subsecond3, null, DateTimeAlignment.column, YearStyle.noEra):
+        '08',
     (TimePrecision.subsecond3, null, DateTimeAlignment.column, null): '08',
     (TimePrecision.subsecond3, null, null, YearStyle.auto): '8',
     (TimePrecision.subsecond3, null, null, YearStyle.full): '8',
     (TimePrecision.subsecond3, null, null, YearStyle.withEra): '8',
+    (TimePrecision.subsecond3, null, null, YearStyle.noEra): '8',
     (TimePrecision.subsecond3, null, null, null): '8',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.auto): '8',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.full): '8',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.withEra): '8',
+    (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.noEra): '8',
     (null, DateTimeLength.long, DateTimeAlignment.auto, null): '8',
     (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.auto): '08',
     (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.full): '08',
     (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.withEra):
         '08',
+    (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.noEra):
+        '08',
     (null, DateTimeLength.long, DateTimeAlignment.column, null): '08',
     (null, DateTimeLength.long, null, YearStyle.auto): '8',
     (null, DateTimeLength.long, null, YearStyle.full): '8',
     (null, DateTimeLength.long, null, YearStyle.withEra): '8',
+    (null, DateTimeLength.long, null, YearStyle.noEra): '8',
     (null, DateTimeLength.long, null, null): '8',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.auto): '8',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.full): '8',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.withEra):
         '8',
+    (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.noEra): '8',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, null): '8',
     (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.auto):
         '08',
@@ -2542,15 +3212,19 @@ final dOptions = {
         '08',
     (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.withEra):
         '08',
+    (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.noEra):
+        '08',
     (null, DateTimeLength.medium, DateTimeAlignment.column, null): '08',
     (null, DateTimeLength.medium, null, YearStyle.auto): '8',
     (null, DateTimeLength.medium, null, YearStyle.full): '8',
     (null, DateTimeLength.medium, null, YearStyle.withEra): '8',
+    (null, DateTimeLength.medium, null, YearStyle.noEra): '8',
     (null, DateTimeLength.medium, null, null): '8',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.auto): '8',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.full): '8',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.withEra):
         '8',
+    (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.noEra): '8',
     (null, DateTimeLength.short, DateTimeAlignment.auto, null): '8',
     (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.auto):
         '08',
@@ -2558,22 +3232,28 @@ final dOptions = {
         '08',
     (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.withEra):
         '08',
+    (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.noEra):
+        '08',
     (null, DateTimeLength.short, DateTimeAlignment.column, null): '08',
     (null, DateTimeLength.short, null, YearStyle.auto): '8',
     (null, DateTimeLength.short, null, YearStyle.full): '8',
     (null, DateTimeLength.short, null, YearStyle.withEra): '8',
+    (null, DateTimeLength.short, null, YearStyle.noEra): '8',
     (null, DateTimeLength.short, null, null): '8',
     (null, null, DateTimeAlignment.auto, YearStyle.auto): '8',
     (null, null, DateTimeAlignment.auto, YearStyle.full): '8',
     (null, null, DateTimeAlignment.auto, YearStyle.withEra): '8',
+    (null, null, DateTimeAlignment.auto, YearStyle.noEra): '8',
     (null, null, DateTimeAlignment.auto, null): '8',
     (null, null, DateTimeAlignment.column, YearStyle.auto): '08',
     (null, null, DateTimeAlignment.column, YearStyle.full): '08',
     (null, null, DateTimeAlignment.column, YearStyle.withEra): '08',
+    (null, null, DateTimeAlignment.column, YearStyle.noEra): '08',
     (null, null, DateTimeAlignment.column, null): '08',
     (null, null, null, YearStyle.auto): '8',
     (null, null, null, YearStyle.full): '8',
     (null, null, null, YearStyle.withEra): '8',
+    (null, null, null, YearStyle.noEra): '8',
     (null, null, null, null): '8',
   },
 };
