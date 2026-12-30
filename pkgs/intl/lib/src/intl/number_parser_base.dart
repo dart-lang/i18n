@@ -164,9 +164,8 @@ abstract class NumberParserBase<R> {
   /// part of the number and rejected.
   void _skipSuffix() {
     var suffix = gotNegative ? _negativeSuffix : _positiveSuffix;
-    if (suffix.isNotEmpty && input.peekAll() == suffix) {
-      input.pop(suffix.length);
-    }
+    var gotSuffix = gotNegative ? gotNegativeSuffix : gotPositiveSuffix;
+    if (gotSuffix) input.pop(suffix.length);
   }
 
   /// We've encountered a character that's not a digit. Go through our
