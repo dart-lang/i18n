@@ -14,6 +14,12 @@ enum YearStyle {
 
   /// The year is formatted with the era (e.g., "AD").
   withEra,
+
+  /// The year is formatted without the era, even for years where the era
+  /// would otherwise be shown to disambiguate the year (e.g., years below
+  /// 1000 or BC years). Like [auto], two-digit years are only used where
+  /// they are unambiguous.
+  noEra,
 }
 
 /// Precision of time formatting.
