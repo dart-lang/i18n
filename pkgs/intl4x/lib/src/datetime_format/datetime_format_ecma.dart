@@ -148,13 +148,11 @@ _YearVariant _yearVariantFor(
     // No year to disambiguate, or the era is always shown already.
     return _YearVariant.standard;
   }
-  if (year < 1000 || (endYear != null && endYear < 1000)) {
-    // `YearStyle.noEra` never shows the era; a full (numeric) year without
-    // the era matches ICU4X, as ECMA numbers BC years without an era the
-    // same way (e.g. year 0 formats as "1").
-    return yearStyle == YearStyle.noEra
-        ? _YearVariant.fullYear
-        : _YearVariant.fullYearWithEra;
+  // `YearStyle.noEra` omits the era and falls through below, as ECMA numbers
+  // BC years without an era the same way ICU4X does - year 0 formats as "1".
+  if (yearStyle != YearStyle.noEra &&
+      (year < 1000 || (endYear != null && endYear < 1000))) {
+    return _YearVariant.fullYearWithEra;
   }
   bool outsideTwoDigitRange(int year) => year < 1950 || year > 2049;
   if (twoDigitYear &&

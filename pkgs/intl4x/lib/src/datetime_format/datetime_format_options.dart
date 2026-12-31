@@ -19,6 +19,10 @@ enum YearStyle {
   /// would otherwise be shown to disambiguate the year (e.g., years below
   /// 1000 or BC years). Like [auto], two-digit years are only used where
   /// they are unambiguous.
+  ///
+  /// This only suppresses conditional era disambiguation. Calendars whose
+  /// standard patterns always include an era, such as the Japanese, Islamic,
+  /// or ROC calendars, still include it.
   noEra,
 }
 
