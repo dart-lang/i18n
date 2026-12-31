@@ -489,6 +489,7 @@ void main() {
       );
     }
     for (final (year, expected) in [
+      (0, '7/4/1'),
       (77, '7/4/77'),
       (1900, '7/4/1900'),
       (2025, '7/4/25'),
@@ -521,6 +522,17 @@ void main() {
           yearStyle: YearStyle.noEra,
         ).formatRange(DateTime.utc(999, 7, 4), DateTime.utc(1000, 7, 4)),
         allOf(contains('999'), contains('1000'), isNot(contains('AD'))),
+      ),
+    );
+    testWithFormatting(
+      'range short noEra 999 to 1000',
+      () => expect(
+        DateTimeFormat.yearMonthDay(
+          locale: Locale.parse('en-US'),
+          length: DateTimeLength.short,
+          yearStyle: YearStyle.noEra,
+        ).formatRange(DateTime.utc(999, 7, 4), DateTime.utc(1000, 7, 4)),
+        allOf(contains('7/4/999'), contains('7/4/1000'), isNot(contains('AD'))),
       ),
     );
 
