@@ -1,8 +1,8 @@
 ## 2.0.0-wip
 
-- Add `YearStyle.noEra`, formatting the year without the era even for years
-  below 1000 and BC years, matching ICU4X on native platforms and ECMA on
-  web.
+- **Breaking**: Add `YearStyle.noEra`, formatting the year without the era
+  even for years below 1000 and BC years, matching ICU4X on native platforms
+  and ECMA on web.
 - Fix `YearStyle.auto` and `YearStyle.full` on web (ECMA) not disambiguating
   years like ICU4X: two-digit years are now only used for 1950 to 2049, and
   the era is shown for years below 1000, including BC years.
