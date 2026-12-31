@@ -472,6 +472,70 @@ void main() {
       ),
     );
 
+    // YearStyle.noEra never shows the era, but still disambiguates the
+    // century like YearStyle.auto.
+    for (final (dateTime, expected) in [
+      (DateTime.utc(1, 3, 1), 'Mar 1, 1'),
+      (DateTime.utc(0, 2, 29), 'Feb 29, 1'),
+      (DateTime.utc(-1, 12, 31), 'Dec 31, 2'),
+      (DateTime.utc(999, 7, 4), 'Jul 4, 999'),
+    ]) {
+      testWithFormatting(
+        'medium noEra year ${dateTime.year}',
+        () => expect(
+          ymd(dateTime, DateTimeLength.medium, YearStyle.noEra),
+          expected,
+        ),
+      );
+    }
+    for (final (year, expected) in [
+      (0, '7/4/1'),
+      (77, '7/4/77'),
+      (1900, '7/4/1900'),
+      (2025, '7/4/25'),
+    ]) {
+      testWithFormatting(
+        'short noEra $year',
+        () => expect(
+          ymd(DateTime.utc(year, 7, 4), DateTimeLength.short, YearStyle.noEra),
+          expected,
+        ),
+      );
+    }
+    testWithFormatting(
+      'standalone year medium noEra year 1',
+      () => expect(
+        DateTimeFormat.year(
+          locale: Locale.parse('en-US'),
+          length: DateTimeLength.medium,
+          yearStyle: YearStyle.noEra,
+        ).format(DateTime.utc(1, 3, 1)),
+        '1',
+      ),
+    );
+    testWithFormatting(
+      'range medium noEra 999 to 1000',
+      () => expect(
+        DateTimeFormat.yearMonthDay(
+          locale: Locale.parse('en-US'),
+          length: DateTimeLength.medium,
+          yearStyle: YearStyle.noEra,
+        ).formatRange(DateTime.utc(999, 7, 4), DateTime.utc(1000, 7, 4)),
+        allOf(contains('999'), contains('1000'), isNot(contains('AD'))),
+      ),
+    );
+    testWithFormatting(
+      'range short noEra 999 to 1000',
+      () => expect(
+        DateTimeFormat.yearMonthDay(
+          locale: Locale.parse('en-US'),
+          length: DateTimeLength.short,
+          yearStyle: YearStyle.noEra,
+        ).formatRange(DateTime.utc(999, 7, 4), DateTime.utc(1000, 7, 4)),
+        allOf(contains('7/4/999'), contains('7/4/1000'), isNot(contains('AD'))),
+      ),
+    );
+
     testWithFormatting(
       'standalone year short auto 1900',
       () => expect(

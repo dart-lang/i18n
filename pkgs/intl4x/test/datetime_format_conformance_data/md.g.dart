@@ -27,6 +27,12 @@ final mdOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): 'June 8',
+    (
+      TimePrecision.hour,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): 'June 8',
     (TimePrecision.hour, DateTimeLength.long, DateTimeAlignment.auto, null):
         'June 8',
     (
@@ -47,12 +53,19 @@ final mdOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): 'June 08',
+    (
+      TimePrecision.hour,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'June 08',
     (TimePrecision.hour, DateTimeLength.long, DateTimeAlignment.column, null):
         'June 08',
     (TimePrecision.hour, DateTimeLength.long, null, YearStyle.auto): 'June 8',
     (TimePrecision.hour, DateTimeLength.long, null, YearStyle.full): 'June 8',
     (TimePrecision.hour, DateTimeLength.long, null, YearStyle.withEra):
         'June 8',
+    (TimePrecision.hour, DateTimeLength.long, null, YearStyle.noEra): 'June 8',
     (TimePrecision.hour, DateTimeLength.long, null, null): 'June 8',
     (
       TimePrecision.hour,
@@ -71,6 +84,12 @@ final mdOptions = {
       DateTimeLength.medium,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): 'Jun 8',
+    (
+      TimePrecision.hour,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): 'Jun 8',
     (TimePrecision.hour, DateTimeLength.medium, DateTimeAlignment.auto, null):
         'Jun 8',
@@ -92,12 +111,19 @@ final mdOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): 'Jun 08',
+    (
+      TimePrecision.hour,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'Jun 08',
     (TimePrecision.hour, DateTimeLength.medium, DateTimeAlignment.column, null):
         'Jun 08',
     (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.auto): 'Jun 8',
     (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.full): 'Jun 8',
     (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.withEra):
         'Jun 8',
+    (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.noEra): 'Jun 8',
     (TimePrecision.hour, DateTimeLength.medium, null, null): 'Jun 8',
     (
       TimePrecision.hour,
@@ -116,6 +142,12 @@ final mdOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '6/8',
+    (
+      TimePrecision.hour,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '6/8',
     (TimePrecision.hour, DateTimeLength.short, DateTimeAlignment.auto, null):
         '6/8',
@@ -137,16 +169,24 @@ final mdOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '06/08',
+    (
+      TimePrecision.hour,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '06/08',
     (TimePrecision.hour, DateTimeLength.short, DateTimeAlignment.column, null):
         '06/08',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.auto): '6/8',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.full): '6/8',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.withEra): '6/8',
+    (TimePrecision.hour, DateTimeLength.short, null, YearStyle.noEra): '6/8',
     (TimePrecision.hour, DateTimeLength.short, null, null): '6/8',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.auto): '6/8',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.full): '6/8',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.withEra):
         '6/8',
+    (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.noEra): '6/8',
     (TimePrecision.hour, null, DateTimeAlignment.auto, null): '6/8',
     (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.auto):
         '06/08',
@@ -154,10 +194,13 @@ final mdOptions = {
         '06/08',
     (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.withEra):
         '06/08',
+    (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.noEra):
+        '06/08',
     (TimePrecision.hour, null, DateTimeAlignment.column, null): '06/08',
     (TimePrecision.hour, null, null, YearStyle.auto): '6/8',
     (TimePrecision.hour, null, null, YearStyle.full): '6/8',
     (TimePrecision.hour, null, null, YearStyle.withEra): '6/8',
+    (TimePrecision.hour, null, null, YearStyle.noEra): '6/8',
     (TimePrecision.hour, null, null, null): '6/8',
     (
       TimePrecision.minute,
@@ -176,6 +219,12 @@ final mdOptions = {
       DateTimeLength.long,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): 'June 8',
+    (
+      TimePrecision.minute,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): 'June 8',
     (TimePrecision.minute, DateTimeLength.long, DateTimeAlignment.auto, null):
         'June 8',
@@ -197,11 +246,19 @@ final mdOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): 'June 08',
+    (
+      TimePrecision.minute,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'June 08',
     (TimePrecision.minute, DateTimeLength.long, DateTimeAlignment.column, null):
         'June 08',
     (TimePrecision.minute, DateTimeLength.long, null, YearStyle.auto): 'June 8',
     (TimePrecision.minute, DateTimeLength.long, null, YearStyle.full): 'June 8',
     (TimePrecision.minute, DateTimeLength.long, null, YearStyle.withEra):
+        'June 8',
+    (TimePrecision.minute, DateTimeLength.long, null, YearStyle.noEra):
         'June 8',
     (TimePrecision.minute, DateTimeLength.long, null, null): 'June 8',
     (
@@ -221,6 +278,12 @@ final mdOptions = {
       DateTimeLength.medium,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): 'Jun 8',
+    (
+      TimePrecision.minute,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): 'Jun 8',
     (TimePrecision.minute, DateTimeLength.medium, DateTimeAlignment.auto, null):
         'Jun 8',
@@ -246,6 +309,12 @@ final mdOptions = {
       TimePrecision.minute,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'Jun 08',
+    (
+      TimePrecision.minute,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): 'Jun 08',
     (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.auto):
@@ -253,6 +322,8 @@ final mdOptions = {
     (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.full):
         'Jun 8',
     (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.withEra):
+        'Jun 8',
+    (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.noEra):
         'Jun 8',
     (TimePrecision.minute, DateTimeLength.medium, null, null): 'Jun 8',
     (
@@ -272,6 +343,12 @@ final mdOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '6/8',
+    (
+      TimePrecision.minute,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '6/8',
     (TimePrecision.minute, DateTimeLength.short, DateTimeAlignment.auto, null):
         '6/8',
@@ -297,16 +374,25 @@ final mdOptions = {
       TimePrecision.minute,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '06/08',
+    (
+      TimePrecision.minute,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '06/08',
     (TimePrecision.minute, DateTimeLength.short, null, YearStyle.auto): '6/8',
     (TimePrecision.minute, DateTimeLength.short, null, YearStyle.full): '6/8',
     (TimePrecision.minute, DateTimeLength.short, null, YearStyle.withEra):
         '6/8',
+    (TimePrecision.minute, DateTimeLength.short, null, YearStyle.noEra): '6/8',
     (TimePrecision.minute, DateTimeLength.short, null, null): '6/8',
     (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.auto): '6/8',
     (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.full): '6/8',
     (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '6/8',
+    (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.noEra):
         '6/8',
     (TimePrecision.minute, null, DateTimeAlignment.auto, null): '6/8',
     (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.auto):
@@ -315,10 +401,13 @@ final mdOptions = {
         '06/08',
     (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.withEra):
         '06/08',
+    (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.noEra):
+        '06/08',
     (TimePrecision.minute, null, DateTimeAlignment.column, null): '06/08',
     (TimePrecision.minute, null, null, YearStyle.auto): '6/8',
     (TimePrecision.minute, null, null, YearStyle.full): '6/8',
     (TimePrecision.minute, null, null, YearStyle.withEra): '6/8',
+    (TimePrecision.minute, null, null, YearStyle.noEra): '6/8',
     (TimePrecision.minute, null, null, null): '6/8',
     (
       TimePrecision.minuteOptional,
@@ -342,6 +431,12 @@ final mdOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): 'June 8',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): 'June 8',
     (
@@ -366,6 +461,12 @@ final mdOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'June 08',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): 'June 08',
     (TimePrecision.minuteOptional, DateTimeLength.long, null, YearStyle.auto):
@@ -378,6 +479,8 @@ final mdOptions = {
       null,
       YearStyle.withEra,
     ): 'June 8',
+    (TimePrecision.minuteOptional, DateTimeLength.long, null, YearStyle.noEra):
+        'June 8',
     (TimePrecision.minuteOptional, DateTimeLength.long, null, null): 'June 8',
     (
       TimePrecision.minuteOptional,
@@ -401,6 +504,12 @@ final mdOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): 'Jun 8',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): 'Jun 8',
     (
@@ -425,6 +534,12 @@ final mdOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'Jun 08',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): 'Jun 08',
     (TimePrecision.minuteOptional, DateTimeLength.medium, null, YearStyle.auto):
@@ -436,6 +551,12 @@ final mdOptions = {
       DateTimeLength.medium,
       null,
       YearStyle.withEra,
+    ): 'Jun 8',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      null,
+      YearStyle.noEra,
     ): 'Jun 8',
     (TimePrecision.minuteOptional, DateTimeLength.medium, null, null): 'Jun 8',
     (
@@ -460,6 +581,12 @@ final mdOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '6/8',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '6/8',
     (
@@ -484,6 +611,12 @@ final mdOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '06/08',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '06/08',
     (TimePrecision.minuteOptional, DateTimeLength.short, null, YearStyle.auto):
@@ -496,6 +629,8 @@ final mdOptions = {
       null,
       YearStyle.withEra,
     ): '6/8',
+    (TimePrecision.minuteOptional, DateTimeLength.short, null, YearStyle.noEra):
+        '6/8',
     (TimePrecision.minuteOptional, DateTimeLength.short, null, null): '6/8',
     (
       TimePrecision.minuteOptional,
@@ -514,6 +649,12 @@ final mdOptions = {
       null,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '6/8',
+    (
+      TimePrecision.minuteOptional,
+      null,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '6/8',
     (TimePrecision.minuteOptional, null, DateTimeAlignment.auto, null): '6/8',
     (
@@ -534,11 +675,18 @@ final mdOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '06/08',
+    (
+      TimePrecision.minuteOptional,
+      null,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '06/08',
     (TimePrecision.minuteOptional, null, DateTimeAlignment.column, null):
         '06/08',
     (TimePrecision.minuteOptional, null, null, YearStyle.auto): '6/8',
     (TimePrecision.minuteOptional, null, null, YearStyle.full): '6/8',
     (TimePrecision.minuteOptional, null, null, YearStyle.withEra): '6/8',
+    (TimePrecision.minuteOptional, null, null, YearStyle.noEra): '6/8',
     (TimePrecision.minuteOptional, null, null, null): '6/8',
     (
       TimePrecision.second,
@@ -557,6 +705,12 @@ final mdOptions = {
       DateTimeLength.long,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): 'June 8',
+    (
+      TimePrecision.second,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): 'June 8',
     (TimePrecision.second, DateTimeLength.long, DateTimeAlignment.auto, null):
         'June 8',
@@ -578,11 +732,19 @@ final mdOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): 'June 08',
+    (
+      TimePrecision.second,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'June 08',
     (TimePrecision.second, DateTimeLength.long, DateTimeAlignment.column, null):
         'June 08',
     (TimePrecision.second, DateTimeLength.long, null, YearStyle.auto): 'June 8',
     (TimePrecision.second, DateTimeLength.long, null, YearStyle.full): 'June 8',
     (TimePrecision.second, DateTimeLength.long, null, YearStyle.withEra):
+        'June 8',
+    (TimePrecision.second, DateTimeLength.long, null, YearStyle.noEra):
         'June 8',
     (TimePrecision.second, DateTimeLength.long, null, null): 'June 8',
     (
@@ -602,6 +764,12 @@ final mdOptions = {
       DateTimeLength.medium,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): 'Jun 8',
+    (
+      TimePrecision.second,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): 'Jun 8',
     (TimePrecision.second, DateTimeLength.medium, DateTimeAlignment.auto, null):
         'Jun 8',
@@ -627,6 +795,12 @@ final mdOptions = {
       TimePrecision.second,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'Jun 08',
+    (
+      TimePrecision.second,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): 'Jun 08',
     (TimePrecision.second, DateTimeLength.medium, null, YearStyle.auto):
@@ -634,6 +808,8 @@ final mdOptions = {
     (TimePrecision.second, DateTimeLength.medium, null, YearStyle.full):
         'Jun 8',
     (TimePrecision.second, DateTimeLength.medium, null, YearStyle.withEra):
+        'Jun 8',
+    (TimePrecision.second, DateTimeLength.medium, null, YearStyle.noEra):
         'Jun 8',
     (TimePrecision.second, DateTimeLength.medium, null, null): 'Jun 8',
     (
@@ -653,6 +829,12 @@ final mdOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '6/8',
+    (
+      TimePrecision.second,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '6/8',
     (TimePrecision.second, DateTimeLength.short, DateTimeAlignment.auto, null):
         '6/8',
@@ -678,16 +860,25 @@ final mdOptions = {
       TimePrecision.second,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '06/08',
+    (
+      TimePrecision.second,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '06/08',
     (TimePrecision.second, DateTimeLength.short, null, YearStyle.auto): '6/8',
     (TimePrecision.second, DateTimeLength.short, null, YearStyle.full): '6/8',
     (TimePrecision.second, DateTimeLength.short, null, YearStyle.withEra):
         '6/8',
+    (TimePrecision.second, DateTimeLength.short, null, YearStyle.noEra): '6/8',
     (TimePrecision.second, DateTimeLength.short, null, null): '6/8',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.auto): '6/8',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.full): '6/8',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '6/8',
+    (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.noEra):
         '6/8',
     (TimePrecision.second, null, DateTimeAlignment.auto, null): '6/8',
     (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.auto):
@@ -696,10 +887,13 @@ final mdOptions = {
         '06/08',
     (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.withEra):
         '06/08',
+    (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.noEra):
+        '06/08',
     (TimePrecision.second, null, DateTimeAlignment.column, null): '06/08',
     (TimePrecision.second, null, null, YearStyle.auto): '6/8',
     (TimePrecision.second, null, null, YearStyle.full): '6/8',
     (TimePrecision.second, null, null, YearStyle.withEra): '6/8',
+    (TimePrecision.second, null, null, YearStyle.noEra): '6/8',
     (TimePrecision.second, null, null, null): '6/8',
     (
       TimePrecision.subsecond1,
@@ -723,6 +917,12 @@ final mdOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): 'June 8',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): 'June 8',
     (
@@ -747,6 +947,12 @@ final mdOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'June 08',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): 'June 08',
     (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.auto):
@@ -754,6 +960,8 @@ final mdOptions = {
     (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.full):
         'June 8',
     (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.withEra):
+        'June 8',
+    (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.noEra):
         'June 8',
     (TimePrecision.subsecond1, DateTimeLength.long, null, null): 'June 8',
     (
@@ -778,6 +986,12 @@ final mdOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): 'Jun 8',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): 'Jun 8',
     (
@@ -802,6 +1016,12 @@ final mdOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'Jun 08',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): 'Jun 08',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.auto):
@@ -809,6 +1029,8 @@ final mdOptions = {
     (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.full):
         'Jun 8',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.withEra):
+        'Jun 8',
+    (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.noEra):
         'Jun 8',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, null): 'Jun 8',
     (
@@ -833,6 +1055,12 @@ final mdOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '6/8',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '6/8',
     (
@@ -857,6 +1085,12 @@ final mdOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '06/08',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '06/08',
     (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.auto):
@@ -865,12 +1099,16 @@ final mdOptions = {
         '6/8',
     (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.withEra):
         '6/8',
+    (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.noEra):
+        '6/8',
     (TimePrecision.subsecond1, DateTimeLength.short, null, null): '6/8',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.auto):
         '6/8',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.full):
         '6/8',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '6/8',
+    (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.noEra):
         '6/8',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, null): '6/8',
     (TimePrecision.subsecond1, null, DateTimeAlignment.column, YearStyle.auto):
@@ -883,10 +1121,13 @@ final mdOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '06/08',
+    (TimePrecision.subsecond1, null, DateTimeAlignment.column, YearStyle.noEra):
+        '06/08',
     (TimePrecision.subsecond1, null, DateTimeAlignment.column, null): '06/08',
     (TimePrecision.subsecond1, null, null, YearStyle.auto): '6/8',
     (TimePrecision.subsecond1, null, null, YearStyle.full): '6/8',
     (TimePrecision.subsecond1, null, null, YearStyle.withEra): '6/8',
+    (TimePrecision.subsecond1, null, null, YearStyle.noEra): '6/8',
     (TimePrecision.subsecond1, null, null, null): '6/8',
     (
       TimePrecision.subsecond2,
@@ -910,6 +1151,12 @@ final mdOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): 'June 8',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): 'June 8',
     (
@@ -934,6 +1181,12 @@ final mdOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'June 08',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): 'June 08',
     (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.auto):
@@ -941,6 +1194,8 @@ final mdOptions = {
     (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.full):
         'June 8',
     (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.withEra):
+        'June 8',
+    (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.noEra):
         'June 8',
     (TimePrecision.subsecond2, DateTimeLength.long, null, null): 'June 8',
     (
@@ -965,6 +1220,12 @@ final mdOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): 'Jun 8',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): 'Jun 8',
     (
@@ -989,6 +1250,12 @@ final mdOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'Jun 08',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): 'Jun 08',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.auto):
@@ -996,6 +1263,8 @@ final mdOptions = {
     (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.full):
         'Jun 8',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.withEra):
+        'Jun 8',
+    (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.noEra):
         'Jun 8',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, null): 'Jun 8',
     (
@@ -1020,6 +1289,12 @@ final mdOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '6/8',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '6/8',
     (
@@ -1044,6 +1319,12 @@ final mdOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '06/08',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '06/08',
     (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.auto):
@@ -1052,12 +1333,16 @@ final mdOptions = {
         '6/8',
     (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.withEra):
         '6/8',
+    (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.noEra):
+        '6/8',
     (TimePrecision.subsecond2, DateTimeLength.short, null, null): '6/8',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.auto):
         '6/8',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.full):
         '6/8',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '6/8',
+    (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.noEra):
         '6/8',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, null): '6/8',
     (TimePrecision.subsecond2, null, DateTimeAlignment.column, YearStyle.auto):
@@ -1070,10 +1355,13 @@ final mdOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '06/08',
+    (TimePrecision.subsecond2, null, DateTimeAlignment.column, YearStyle.noEra):
+        '06/08',
     (TimePrecision.subsecond2, null, DateTimeAlignment.column, null): '06/08',
     (TimePrecision.subsecond2, null, null, YearStyle.auto): '6/8',
     (TimePrecision.subsecond2, null, null, YearStyle.full): '6/8',
     (TimePrecision.subsecond2, null, null, YearStyle.withEra): '6/8',
+    (TimePrecision.subsecond2, null, null, YearStyle.noEra): '6/8',
     (TimePrecision.subsecond2, null, null, null): '6/8',
     (
       TimePrecision.subsecond3,
@@ -1097,6 +1385,12 @@ final mdOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): 'June 8',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): 'June 8',
     (
@@ -1121,6 +1415,12 @@ final mdOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'June 08',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): 'June 08',
     (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.auto):
@@ -1128,6 +1428,8 @@ final mdOptions = {
     (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.full):
         'June 8',
     (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.withEra):
+        'June 8',
+    (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.noEra):
         'June 8',
     (TimePrecision.subsecond3, DateTimeLength.long, null, null): 'June 8',
     (
@@ -1152,6 +1454,12 @@ final mdOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): 'Jun 8',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): 'Jun 8',
     (
@@ -1176,6 +1484,12 @@ final mdOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'Jun 08',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): 'Jun 08',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.auto):
@@ -1183,6 +1497,8 @@ final mdOptions = {
     (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.full):
         'Jun 8',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.withEra):
+        'Jun 8',
+    (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.noEra):
         'Jun 8',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, null): 'Jun 8',
     (
@@ -1207,6 +1523,12 @@ final mdOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '6/8',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '6/8',
     (
@@ -1231,6 +1553,12 @@ final mdOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '06/08',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '06/08',
     (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.auto):
@@ -1239,12 +1567,16 @@ final mdOptions = {
         '6/8',
     (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.withEra):
         '6/8',
+    (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.noEra):
+        '6/8',
     (TimePrecision.subsecond3, DateTimeLength.short, null, null): '6/8',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.auto):
         '6/8',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.full):
         '6/8',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '6/8',
+    (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.noEra):
         '6/8',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, null): '6/8',
     (TimePrecision.subsecond3, null, DateTimeAlignment.column, YearStyle.auto):
@@ -1257,16 +1589,21 @@ final mdOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '06/08',
+    (TimePrecision.subsecond3, null, DateTimeAlignment.column, YearStyle.noEra):
+        '06/08',
     (TimePrecision.subsecond3, null, DateTimeAlignment.column, null): '06/08',
     (TimePrecision.subsecond3, null, null, YearStyle.auto): '6/8',
     (TimePrecision.subsecond3, null, null, YearStyle.full): '6/8',
     (TimePrecision.subsecond3, null, null, YearStyle.withEra): '6/8',
+    (TimePrecision.subsecond3, null, null, YearStyle.noEra): '6/8',
     (TimePrecision.subsecond3, null, null, null): '6/8',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.auto):
         'June 8',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.full):
         'June 8',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.withEra):
+        'June 8',
+    (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.noEra):
         'June 8',
     (null, DateTimeLength.long, DateTimeAlignment.auto, null): 'June 8',
     (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.auto):
@@ -1275,16 +1612,21 @@ final mdOptions = {
         'June 08',
     (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.withEra):
         'June 08',
+    (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.noEra):
+        'June 08',
     (null, DateTimeLength.long, DateTimeAlignment.column, null): 'June 08',
     (null, DateTimeLength.long, null, YearStyle.auto): 'June 8',
     (null, DateTimeLength.long, null, YearStyle.full): 'June 8',
     (null, DateTimeLength.long, null, YearStyle.withEra): 'June 8',
+    (null, DateTimeLength.long, null, YearStyle.noEra): 'June 8',
     (null, DateTimeLength.long, null, null): 'June 8',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.auto):
         'Jun 8',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.full):
         'Jun 8',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.withEra):
+        'Jun 8',
+    (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.noEra):
         'Jun 8',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, null): 'Jun 8',
     (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.auto):
@@ -1293,14 +1635,19 @@ final mdOptions = {
         'Jun 08',
     (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.withEra):
         'Jun 08',
+    (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.noEra):
+        'Jun 08',
     (null, DateTimeLength.medium, DateTimeAlignment.column, null): 'Jun 08',
     (null, DateTimeLength.medium, null, YearStyle.auto): 'Jun 8',
     (null, DateTimeLength.medium, null, YearStyle.full): 'Jun 8',
     (null, DateTimeLength.medium, null, YearStyle.withEra): 'Jun 8',
+    (null, DateTimeLength.medium, null, YearStyle.noEra): 'Jun 8',
     (null, DateTimeLength.medium, null, null): 'Jun 8',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.auto): '6/8',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.full): '6/8',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.withEra):
+        '6/8',
+    (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.noEra):
         '6/8',
     (null, DateTimeLength.short, DateTimeAlignment.auto, null): '6/8',
     (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.auto):
@@ -1309,22 +1656,28 @@ final mdOptions = {
         '06/08',
     (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.withEra):
         '06/08',
+    (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.noEra):
+        '06/08',
     (null, DateTimeLength.short, DateTimeAlignment.column, null): '06/08',
     (null, DateTimeLength.short, null, YearStyle.auto): '6/8',
     (null, DateTimeLength.short, null, YearStyle.full): '6/8',
     (null, DateTimeLength.short, null, YearStyle.withEra): '6/8',
+    (null, DateTimeLength.short, null, YearStyle.noEra): '6/8',
     (null, DateTimeLength.short, null, null): '6/8',
     (null, null, DateTimeAlignment.auto, YearStyle.auto): '6/8',
     (null, null, DateTimeAlignment.auto, YearStyle.full): '6/8',
     (null, null, DateTimeAlignment.auto, YearStyle.withEra): '6/8',
+    (null, null, DateTimeAlignment.auto, YearStyle.noEra): '6/8',
     (null, null, DateTimeAlignment.auto, null): '6/8',
     (null, null, DateTimeAlignment.column, YearStyle.auto): '06/08',
     (null, null, DateTimeAlignment.column, YearStyle.full): '06/08',
     (null, null, DateTimeAlignment.column, YearStyle.withEra): '06/08',
+    (null, null, DateTimeAlignment.column, YearStyle.noEra): '06/08',
     (null, null, DateTimeAlignment.column, null): '06/08',
     (null, null, null, YearStyle.auto): '6/8',
     (null, null, null, YearStyle.full): '6/8',
     (null, null, null, YearStyle.withEra): '6/8',
+    (null, null, null, YearStyle.noEra): '6/8',
     (null, null, null, null): '6/8',
   },
   'de-DE': {
@@ -1346,6 +1699,12 @@ final mdOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '8. Juni',
+    (
+      TimePrecision.hour,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8. Juni',
     (TimePrecision.hour, DateTimeLength.long, DateTimeAlignment.auto, null):
         '8. Juni',
     (
@@ -1366,12 +1725,19 @@ final mdOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08. Juni',
+    (
+      TimePrecision.hour,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08. Juni',
     (TimePrecision.hour, DateTimeLength.long, DateTimeAlignment.column, null):
         '08. Juni',
     (TimePrecision.hour, DateTimeLength.long, null, YearStyle.auto): '8. Juni',
     (TimePrecision.hour, DateTimeLength.long, null, YearStyle.full): '8. Juni',
     (TimePrecision.hour, DateTimeLength.long, null, YearStyle.withEra):
         '8. Juni',
+    (TimePrecision.hour, DateTimeLength.long, null, YearStyle.noEra): '8. Juni',
     (TimePrecision.hour, DateTimeLength.long, null, null): '8. Juni',
     (
       TimePrecision.hour,
@@ -1390,6 +1756,12 @@ final mdOptions = {
       DateTimeLength.medium,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '8. Juni',
+    (
+      TimePrecision.hour,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '8. Juni',
     (TimePrecision.hour, DateTimeLength.medium, DateTimeAlignment.auto, null):
         '8. Juni',
@@ -1411,6 +1783,12 @@ final mdOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08. Juni',
+    (
+      TimePrecision.hour,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08. Juni',
     (TimePrecision.hour, DateTimeLength.medium, DateTimeAlignment.column, null):
         '08. Juni',
     (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.auto):
@@ -1418,6 +1796,8 @@ final mdOptions = {
     (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.full):
         '8. Juni',
     (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.withEra):
+        '8. Juni',
+    (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.noEra):
         '8. Juni',
     (TimePrecision.hour, DateTimeLength.medium, null, null): '8. Juni',
     (
@@ -1437,6 +1817,12 @@ final mdOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '08.06.',
+    (
+      TimePrecision.hour,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '08.06.',
     (TimePrecision.hour, DateTimeLength.short, DateTimeAlignment.auto, null):
         '08.06.',
@@ -1458,18 +1844,27 @@ final mdOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08.06.',
+    (
+      TimePrecision.hour,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08.06.',
     (TimePrecision.hour, DateTimeLength.short, DateTimeAlignment.column, null):
         '08.06.',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.auto): '08.06.',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.full): '08.06.',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.withEra):
         '08.06.',
+    (TimePrecision.hour, DateTimeLength.short, null, YearStyle.noEra): '08.06.',
     (TimePrecision.hour, DateTimeLength.short, null, null): '08.06.',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.auto):
         '08.06.',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.full):
         '08.06.',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '08.06.',
+    (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.noEra):
         '08.06.',
     (TimePrecision.hour, null, DateTimeAlignment.auto, null): '08.06.',
     (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.auto):
@@ -1478,10 +1873,13 @@ final mdOptions = {
         '08.06.',
     (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.withEra):
         '08.06.',
+    (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.noEra):
+        '08.06.',
     (TimePrecision.hour, null, DateTimeAlignment.column, null): '08.06.',
     (TimePrecision.hour, null, null, YearStyle.auto): '08.06.',
     (TimePrecision.hour, null, null, YearStyle.full): '08.06.',
     (TimePrecision.hour, null, null, YearStyle.withEra): '08.06.',
+    (TimePrecision.hour, null, null, YearStyle.noEra): '08.06.',
     (TimePrecision.hour, null, null, null): '08.06.',
     (
       TimePrecision.minute,
@@ -1500,6 +1898,12 @@ final mdOptions = {
       DateTimeLength.long,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '8. Juni',
+    (
+      TimePrecision.minute,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '8. Juni',
     (TimePrecision.minute, DateTimeLength.long, DateTimeAlignment.auto, null):
         '8. Juni',
@@ -1521,6 +1925,12 @@ final mdOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08. Juni',
+    (
+      TimePrecision.minute,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08. Juni',
     (TimePrecision.minute, DateTimeLength.long, DateTimeAlignment.column, null):
         '08. Juni',
     (TimePrecision.minute, DateTimeLength.long, null, YearStyle.auto):
@@ -1528,6 +1938,8 @@ final mdOptions = {
     (TimePrecision.minute, DateTimeLength.long, null, YearStyle.full):
         '8. Juni',
     (TimePrecision.minute, DateTimeLength.long, null, YearStyle.withEra):
+        '8. Juni',
+    (TimePrecision.minute, DateTimeLength.long, null, YearStyle.noEra):
         '8. Juni',
     (TimePrecision.minute, DateTimeLength.long, null, null): '8. Juni',
     (
@@ -1547,6 +1959,12 @@ final mdOptions = {
       DateTimeLength.medium,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '8. Juni',
+    (
+      TimePrecision.minute,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '8. Juni',
     (TimePrecision.minute, DateTimeLength.medium, DateTimeAlignment.auto, null):
         '8. Juni',
@@ -1572,6 +1990,12 @@ final mdOptions = {
       TimePrecision.minute,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08. Juni',
+    (
+      TimePrecision.minute,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08. Juni',
     (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.auto):
@@ -1579,6 +2003,8 @@ final mdOptions = {
     (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.full):
         '8. Juni',
     (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.withEra):
+        '8. Juni',
+    (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.noEra):
         '8. Juni',
     (TimePrecision.minute, DateTimeLength.medium, null, null): '8. Juni',
     (
@@ -1598,6 +2024,12 @@ final mdOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '08.06.',
+    (
+      TimePrecision.minute,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '08.06.',
     (TimePrecision.minute, DateTimeLength.short, DateTimeAlignment.auto, null):
         '08.06.',
@@ -1623,6 +2055,12 @@ final mdOptions = {
       TimePrecision.minute,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08.06.',
+    (
+      TimePrecision.minute,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08.06.',
     (TimePrecision.minute, DateTimeLength.short, null, YearStyle.auto):
@@ -1631,12 +2069,16 @@ final mdOptions = {
         '08.06.',
     (TimePrecision.minute, DateTimeLength.short, null, YearStyle.withEra):
         '08.06.',
+    (TimePrecision.minute, DateTimeLength.short, null, YearStyle.noEra):
+        '08.06.',
     (TimePrecision.minute, DateTimeLength.short, null, null): '08.06.',
     (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.auto):
         '08.06.',
     (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.full):
         '08.06.',
     (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '08.06.',
+    (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.noEra):
         '08.06.',
     (TimePrecision.minute, null, DateTimeAlignment.auto, null): '08.06.',
     (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.auto):
@@ -1645,10 +2087,13 @@ final mdOptions = {
         '08.06.',
     (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.withEra):
         '08.06.',
+    (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.noEra):
+        '08.06.',
     (TimePrecision.minute, null, DateTimeAlignment.column, null): '08.06.',
     (TimePrecision.minute, null, null, YearStyle.auto): '08.06.',
     (TimePrecision.minute, null, null, YearStyle.full): '08.06.',
     (TimePrecision.minute, null, null, YearStyle.withEra): '08.06.',
+    (TimePrecision.minute, null, null, YearStyle.noEra): '08.06.',
     (TimePrecision.minute, null, null, null): '08.06.',
     (
       TimePrecision.minuteOptional,
@@ -1672,6 +2117,12 @@ final mdOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8. Juni',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): '8. Juni',
     (
@@ -1696,6 +2147,12 @@ final mdOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08. Juni',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '08. Juni',
     (TimePrecision.minuteOptional, DateTimeLength.long, null, YearStyle.auto):
@@ -1708,6 +2165,8 @@ final mdOptions = {
       null,
       YearStyle.withEra,
     ): '8. Juni',
+    (TimePrecision.minuteOptional, DateTimeLength.long, null, YearStyle.noEra):
+        '8. Juni',
     (TimePrecision.minuteOptional, DateTimeLength.long, null, null): '8. Juni',
     (
       TimePrecision.minuteOptional,
@@ -1731,6 +2190,12 @@ final mdOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8. Juni',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '8. Juni',
     (
@@ -1755,6 +2220,12 @@ final mdOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08. Juni',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08. Juni',
     (TimePrecision.minuteOptional, DateTimeLength.medium, null, YearStyle.auto):
@@ -1766,6 +2237,12 @@ final mdOptions = {
       DateTimeLength.medium,
       null,
       YearStyle.withEra,
+    ): '8. Juni',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      null,
+      YearStyle.noEra,
     ): '8. Juni',
     (TimePrecision.minuteOptional, DateTimeLength.medium, null, null):
         '8. Juni',
@@ -1791,6 +2268,12 @@ final mdOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '08.06.',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '08.06.',
     (
@@ -1815,6 +2298,12 @@ final mdOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08.06.',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08.06.',
     (TimePrecision.minuteOptional, DateTimeLength.short, null, YearStyle.auto):
@@ -1827,6 +2316,8 @@ final mdOptions = {
       null,
       YearStyle.withEra,
     ): '08.06.',
+    (TimePrecision.minuteOptional, DateTimeLength.short, null, YearStyle.noEra):
+        '08.06.',
     (TimePrecision.minuteOptional, DateTimeLength.short, null, null): '08.06.',
     (
       TimePrecision.minuteOptional,
@@ -1845,6 +2336,12 @@ final mdOptions = {
       null,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '08.06.',
+    (
+      TimePrecision.minuteOptional,
+      null,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '08.06.',
     (TimePrecision.minuteOptional, null, DateTimeAlignment.auto, null):
         '08.06.',
@@ -1866,11 +2363,18 @@ final mdOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08.06.',
+    (
+      TimePrecision.minuteOptional,
+      null,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08.06.',
     (TimePrecision.minuteOptional, null, DateTimeAlignment.column, null):
         '08.06.',
     (TimePrecision.minuteOptional, null, null, YearStyle.auto): '08.06.',
     (TimePrecision.minuteOptional, null, null, YearStyle.full): '08.06.',
     (TimePrecision.minuteOptional, null, null, YearStyle.withEra): '08.06.',
+    (TimePrecision.minuteOptional, null, null, YearStyle.noEra): '08.06.',
     (TimePrecision.minuteOptional, null, null, null): '08.06.',
     (
       TimePrecision.second,
@@ -1889,6 +2393,12 @@ final mdOptions = {
       DateTimeLength.long,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '8. Juni',
+    (
+      TimePrecision.second,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '8. Juni',
     (TimePrecision.second, DateTimeLength.long, DateTimeAlignment.auto, null):
         '8. Juni',
@@ -1910,6 +2420,12 @@ final mdOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08. Juni',
+    (
+      TimePrecision.second,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08. Juni',
     (TimePrecision.second, DateTimeLength.long, DateTimeAlignment.column, null):
         '08. Juni',
     (TimePrecision.second, DateTimeLength.long, null, YearStyle.auto):
@@ -1917,6 +2433,8 @@ final mdOptions = {
     (TimePrecision.second, DateTimeLength.long, null, YearStyle.full):
         '8. Juni',
     (TimePrecision.second, DateTimeLength.long, null, YearStyle.withEra):
+        '8. Juni',
+    (TimePrecision.second, DateTimeLength.long, null, YearStyle.noEra):
         '8. Juni',
     (TimePrecision.second, DateTimeLength.long, null, null): '8. Juni',
     (
@@ -1936,6 +2454,12 @@ final mdOptions = {
       DateTimeLength.medium,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '8. Juni',
+    (
+      TimePrecision.second,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '8. Juni',
     (TimePrecision.second, DateTimeLength.medium, DateTimeAlignment.auto, null):
         '8. Juni',
@@ -1961,6 +2485,12 @@ final mdOptions = {
       TimePrecision.second,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08. Juni',
+    (
+      TimePrecision.second,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08. Juni',
     (TimePrecision.second, DateTimeLength.medium, null, YearStyle.auto):
@@ -1968,6 +2498,8 @@ final mdOptions = {
     (TimePrecision.second, DateTimeLength.medium, null, YearStyle.full):
         '8. Juni',
     (TimePrecision.second, DateTimeLength.medium, null, YearStyle.withEra):
+        '8. Juni',
+    (TimePrecision.second, DateTimeLength.medium, null, YearStyle.noEra):
         '8. Juni',
     (TimePrecision.second, DateTimeLength.medium, null, null): '8. Juni',
     (
@@ -1987,6 +2519,12 @@ final mdOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '08.06.',
+    (
+      TimePrecision.second,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '08.06.',
     (TimePrecision.second, DateTimeLength.short, DateTimeAlignment.auto, null):
         '08.06.',
@@ -2012,6 +2550,12 @@ final mdOptions = {
       TimePrecision.second,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08.06.',
+    (
+      TimePrecision.second,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08.06.',
     (TimePrecision.second, DateTimeLength.short, null, YearStyle.auto):
@@ -2020,12 +2564,16 @@ final mdOptions = {
         '08.06.',
     (TimePrecision.second, DateTimeLength.short, null, YearStyle.withEra):
         '08.06.',
+    (TimePrecision.second, DateTimeLength.short, null, YearStyle.noEra):
+        '08.06.',
     (TimePrecision.second, DateTimeLength.short, null, null): '08.06.',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.auto):
         '08.06.',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.full):
         '08.06.',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '08.06.',
+    (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.noEra):
         '08.06.',
     (TimePrecision.second, null, DateTimeAlignment.auto, null): '08.06.',
     (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.auto):
@@ -2034,10 +2582,13 @@ final mdOptions = {
         '08.06.',
     (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.withEra):
         '08.06.',
+    (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.noEra):
+        '08.06.',
     (TimePrecision.second, null, DateTimeAlignment.column, null): '08.06.',
     (TimePrecision.second, null, null, YearStyle.auto): '08.06.',
     (TimePrecision.second, null, null, YearStyle.full): '08.06.',
     (TimePrecision.second, null, null, YearStyle.withEra): '08.06.',
+    (TimePrecision.second, null, null, YearStyle.noEra): '08.06.',
     (TimePrecision.second, null, null, null): '08.06.',
     (
       TimePrecision.subsecond1,
@@ -2061,6 +2612,12 @@ final mdOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8. Juni',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): '8. Juni',
     (
@@ -2085,6 +2642,12 @@ final mdOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08. Juni',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '08. Juni',
     (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.auto):
@@ -2092,6 +2655,8 @@ final mdOptions = {
     (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.full):
         '8. Juni',
     (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.withEra):
+        '8. Juni',
+    (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.noEra):
         '8. Juni',
     (TimePrecision.subsecond1, DateTimeLength.long, null, null): '8. Juni',
     (
@@ -2116,6 +2681,12 @@ final mdOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8. Juni',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '8. Juni',
     (
@@ -2140,6 +2711,12 @@ final mdOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08. Juni',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08. Juni',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.auto):
@@ -2147,6 +2724,8 @@ final mdOptions = {
     (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.full):
         '8. Juni',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.withEra):
+        '8. Juni',
+    (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.noEra):
         '8. Juni',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, null): '8. Juni',
     (
@@ -2171,6 +2750,12 @@ final mdOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '08.06.',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '08.06.',
     (
@@ -2195,6 +2780,12 @@ final mdOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08.06.',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08.06.',
     (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.auto):
@@ -2203,12 +2794,16 @@ final mdOptions = {
         '08.06.',
     (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.withEra):
         '08.06.',
+    (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.noEra):
+        '08.06.',
     (TimePrecision.subsecond1, DateTimeLength.short, null, null): '08.06.',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.auto):
         '08.06.',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.full):
         '08.06.',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '08.06.',
+    (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.noEra):
         '08.06.',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, null): '08.06.',
     (TimePrecision.subsecond1, null, DateTimeAlignment.column, YearStyle.auto):
@@ -2221,10 +2816,13 @@ final mdOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08.06.',
+    (TimePrecision.subsecond1, null, DateTimeAlignment.column, YearStyle.noEra):
+        '08.06.',
     (TimePrecision.subsecond1, null, DateTimeAlignment.column, null): '08.06.',
     (TimePrecision.subsecond1, null, null, YearStyle.auto): '08.06.',
     (TimePrecision.subsecond1, null, null, YearStyle.full): '08.06.',
     (TimePrecision.subsecond1, null, null, YearStyle.withEra): '08.06.',
+    (TimePrecision.subsecond1, null, null, YearStyle.noEra): '08.06.',
     (TimePrecision.subsecond1, null, null, null): '08.06.',
     (
       TimePrecision.subsecond2,
@@ -2248,6 +2846,12 @@ final mdOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8. Juni',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): '8. Juni',
     (
@@ -2272,6 +2876,12 @@ final mdOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08. Juni',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '08. Juni',
     (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.auto):
@@ -2279,6 +2889,8 @@ final mdOptions = {
     (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.full):
         '8. Juni',
     (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.withEra):
+        '8. Juni',
+    (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.noEra):
         '8. Juni',
     (TimePrecision.subsecond2, DateTimeLength.long, null, null): '8. Juni',
     (
@@ -2303,6 +2915,12 @@ final mdOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8. Juni',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '8. Juni',
     (
@@ -2327,6 +2945,12 @@ final mdOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08. Juni',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08. Juni',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.auto):
@@ -2334,6 +2958,8 @@ final mdOptions = {
     (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.full):
         '8. Juni',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.withEra):
+        '8. Juni',
+    (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.noEra):
         '8. Juni',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, null): '8. Juni',
     (
@@ -2358,6 +2984,12 @@ final mdOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '08.06.',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '08.06.',
     (
@@ -2382,6 +3014,12 @@ final mdOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08.06.',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08.06.',
     (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.auto):
@@ -2390,12 +3028,16 @@ final mdOptions = {
         '08.06.',
     (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.withEra):
         '08.06.',
+    (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.noEra):
+        '08.06.',
     (TimePrecision.subsecond2, DateTimeLength.short, null, null): '08.06.',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.auto):
         '08.06.',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.full):
         '08.06.',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '08.06.',
+    (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.noEra):
         '08.06.',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, null): '08.06.',
     (TimePrecision.subsecond2, null, DateTimeAlignment.column, YearStyle.auto):
@@ -2408,10 +3050,13 @@ final mdOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08.06.',
+    (TimePrecision.subsecond2, null, DateTimeAlignment.column, YearStyle.noEra):
+        '08.06.',
     (TimePrecision.subsecond2, null, DateTimeAlignment.column, null): '08.06.',
     (TimePrecision.subsecond2, null, null, YearStyle.auto): '08.06.',
     (TimePrecision.subsecond2, null, null, YearStyle.full): '08.06.',
     (TimePrecision.subsecond2, null, null, YearStyle.withEra): '08.06.',
+    (TimePrecision.subsecond2, null, null, YearStyle.noEra): '08.06.',
     (TimePrecision.subsecond2, null, null, null): '08.06.',
     (
       TimePrecision.subsecond3,
@@ -2435,6 +3080,12 @@ final mdOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8. Juni',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): '8. Juni',
     (
@@ -2459,6 +3110,12 @@ final mdOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08. Juni',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '08. Juni',
     (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.auto):
@@ -2466,6 +3123,8 @@ final mdOptions = {
     (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.full):
         '8. Juni',
     (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.withEra):
+        '8. Juni',
+    (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.noEra):
         '8. Juni',
     (TimePrecision.subsecond3, DateTimeLength.long, null, null): '8. Juni',
     (
@@ -2490,6 +3149,12 @@ final mdOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8. Juni',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '8. Juni',
     (
@@ -2514,6 +3179,12 @@ final mdOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08. Juni',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08. Juni',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.auto):
@@ -2521,6 +3192,8 @@ final mdOptions = {
     (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.full):
         '8. Juni',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.withEra):
+        '8. Juni',
+    (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.noEra):
         '8. Juni',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, null): '8. Juni',
     (
@@ -2545,6 +3218,12 @@ final mdOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '08.06.',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '08.06.',
     (
@@ -2569,6 +3248,12 @@ final mdOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08.06.',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08.06.',
     (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.auto):
@@ -2577,12 +3262,16 @@ final mdOptions = {
         '08.06.',
     (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.withEra):
         '08.06.',
+    (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.noEra):
+        '08.06.',
     (TimePrecision.subsecond3, DateTimeLength.short, null, null): '08.06.',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.auto):
         '08.06.',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.full):
         '08.06.',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '08.06.',
+    (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.noEra):
         '08.06.',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, null): '08.06.',
     (TimePrecision.subsecond3, null, DateTimeAlignment.column, YearStyle.auto):
@@ -2595,16 +3284,21 @@ final mdOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08.06.',
+    (TimePrecision.subsecond3, null, DateTimeAlignment.column, YearStyle.noEra):
+        '08.06.',
     (TimePrecision.subsecond3, null, DateTimeAlignment.column, null): '08.06.',
     (TimePrecision.subsecond3, null, null, YearStyle.auto): '08.06.',
     (TimePrecision.subsecond3, null, null, YearStyle.full): '08.06.',
     (TimePrecision.subsecond3, null, null, YearStyle.withEra): '08.06.',
+    (TimePrecision.subsecond3, null, null, YearStyle.noEra): '08.06.',
     (TimePrecision.subsecond3, null, null, null): '08.06.',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.auto):
         '8. Juni',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.full):
         '8. Juni',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.withEra):
+        '8. Juni',
+    (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.noEra):
         '8. Juni',
     (null, DateTimeLength.long, DateTimeAlignment.auto, null): '8. Juni',
     (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.auto):
@@ -2613,16 +3307,21 @@ final mdOptions = {
         '08. Juni',
     (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.withEra):
         '08. Juni',
+    (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.noEra):
+        '08. Juni',
     (null, DateTimeLength.long, DateTimeAlignment.column, null): '08. Juni',
     (null, DateTimeLength.long, null, YearStyle.auto): '8. Juni',
     (null, DateTimeLength.long, null, YearStyle.full): '8. Juni',
     (null, DateTimeLength.long, null, YearStyle.withEra): '8. Juni',
+    (null, DateTimeLength.long, null, YearStyle.noEra): '8. Juni',
     (null, DateTimeLength.long, null, null): '8. Juni',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.auto):
         '8. Juni',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.full):
         '8. Juni',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.withEra):
+        '8. Juni',
+    (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.noEra):
         '8. Juni',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, null): '8. Juni',
     (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.auto):
@@ -2631,16 +3330,21 @@ final mdOptions = {
         '08. Juni',
     (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.withEra):
         '08. Juni',
+    (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.noEra):
+        '08. Juni',
     (null, DateTimeLength.medium, DateTimeAlignment.column, null): '08. Juni',
     (null, DateTimeLength.medium, null, YearStyle.auto): '8. Juni',
     (null, DateTimeLength.medium, null, YearStyle.full): '8. Juni',
     (null, DateTimeLength.medium, null, YearStyle.withEra): '8. Juni',
+    (null, DateTimeLength.medium, null, YearStyle.noEra): '8. Juni',
     (null, DateTimeLength.medium, null, null): '8. Juni',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.auto):
         '08.06.',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.full):
         '08.06.',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.withEra):
+        '08.06.',
+    (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.noEra):
         '08.06.',
     (null, DateTimeLength.short, DateTimeAlignment.auto, null): '08.06.',
     (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.auto):
@@ -2649,22 +3353,28 @@ final mdOptions = {
         '08.06.',
     (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.withEra):
         '08.06.',
+    (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.noEra):
+        '08.06.',
     (null, DateTimeLength.short, DateTimeAlignment.column, null): '08.06.',
     (null, DateTimeLength.short, null, YearStyle.auto): '08.06.',
     (null, DateTimeLength.short, null, YearStyle.full): '08.06.',
     (null, DateTimeLength.short, null, YearStyle.withEra): '08.06.',
+    (null, DateTimeLength.short, null, YearStyle.noEra): '08.06.',
     (null, DateTimeLength.short, null, null): '08.06.',
     (null, null, DateTimeAlignment.auto, YearStyle.auto): '08.06.',
     (null, null, DateTimeAlignment.auto, YearStyle.full): '08.06.',
     (null, null, DateTimeAlignment.auto, YearStyle.withEra): '08.06.',
+    (null, null, DateTimeAlignment.auto, YearStyle.noEra): '08.06.',
     (null, null, DateTimeAlignment.auto, null): '08.06.',
     (null, null, DateTimeAlignment.column, YearStyle.auto): '08.06.',
     (null, null, DateTimeAlignment.column, YearStyle.full): '08.06.',
     (null, null, DateTimeAlignment.column, YearStyle.withEra): '08.06.',
+    (null, null, DateTimeAlignment.column, YearStyle.noEra): '08.06.',
     (null, null, DateTimeAlignment.column, null): '08.06.',
     (null, null, null, YearStyle.auto): '08.06.',
     (null, null, null, YearStyle.full): '08.06.',
     (null, null, null, YearStyle.withEra): '08.06.',
+    (null, null, null, YearStyle.noEra): '08.06.',
     (null, null, null, null): '08.06.',
   },
 };

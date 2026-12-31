@@ -196,6 +196,7 @@ extension on YearStyle {
     YearStyle.auto => icu.YearStyle.auto,
     YearStyle.full => icu.YearStyle.full,
     YearStyle.withEra => icu.YearStyle.withEra,
+    YearStyle.noEra => icu.YearStyle.noEra,
   };
 }
 

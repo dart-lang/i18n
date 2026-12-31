@@ -27,6 +27,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): 'June 8, 2025 AD at 2 PM',
+    (
+      TimePrecision.hour,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): 'June 8, 2025 at 2 PM',
     (TimePrecision.hour, DateTimeLength.long, DateTimeAlignment.auto, null):
         'June 8, 2025 at 2 PM',
     (
@@ -47,6 +53,12 @@ final ymdtOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): 'June 08, 2025 AD at 02 PM',
+    (
+      TimePrecision.hour,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'June 08, 2025 at 02 PM',
     (TimePrecision.hour, DateTimeLength.long, DateTimeAlignment.column, null):
         'June 08, 2025 at 02 PM',
     (TimePrecision.hour, DateTimeLength.long, null, YearStyle.auto):
@@ -55,6 +67,8 @@ final ymdtOptions = {
         'June 8, 2025 at 2 PM',
     (TimePrecision.hour, DateTimeLength.long, null, YearStyle.withEra):
         'June 8, 2025 AD at 2 PM',
+    (TimePrecision.hour, DateTimeLength.long, null, YearStyle.noEra):
+        'June 8, 2025 at 2 PM',
     (TimePrecision.hour, DateTimeLength.long, null, null):
         'June 8, 2025 at 2 PM',
     (
@@ -75,6 +89,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): 'Jun 8, 2025 AD, 2 PM',
+    (
+      TimePrecision.hour,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): 'Jun 8, 2025, 2 PM',
     (TimePrecision.hour, DateTimeLength.medium, DateTimeAlignment.auto, null):
         'Jun 8, 2025, 2 PM',
     (
@@ -95,6 +115,12 @@ final ymdtOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): 'Jun 08, 2025 AD, 02 PM',
+    (
+      TimePrecision.hour,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'Jun 08, 2025, 02 PM',
     (TimePrecision.hour, DateTimeLength.medium, DateTimeAlignment.column, null):
         'Jun 08, 2025, 02 PM',
     (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.auto):
@@ -103,6 +129,8 @@ final ymdtOptions = {
         'Jun 8, 2025, 2 PM',
     (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.withEra):
         'Jun 8, 2025 AD, 2 PM',
+    (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.noEra):
+        'Jun 8, 2025, 2 PM',
     (TimePrecision.hour, DateTimeLength.medium, null, null):
         'Jun 8, 2025, 2 PM',
     (
@@ -123,6 +151,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '6/8/2025 AD, 2 PM',
+    (
+      TimePrecision.hour,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '6/8/25, 2 PM',
     (TimePrecision.hour, DateTimeLength.short, DateTimeAlignment.auto, null):
         '6/8/25, 2 PM',
     (
@@ -143,6 +177,12 @@ final ymdtOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '06/08/2025 AD, 02 PM',
+    (
+      TimePrecision.hour,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '06/08/25, 02 PM',
     (TimePrecision.hour, DateTimeLength.short, DateTimeAlignment.column, null):
         '06/08/25, 02 PM',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.auto):
@@ -151,6 +191,8 @@ final ymdtOptions = {
         '6/8/2025, 2 PM',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.withEra):
         '6/8/2025 AD, 2 PM',
+    (TimePrecision.hour, DateTimeLength.short, null, YearStyle.noEra):
+        '6/8/25, 2 PM',
     (TimePrecision.hour, DateTimeLength.short, null, null): '6/8/25, 2 PM',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.auto):
         '6/8/25, 2 PM',
@@ -158,6 +200,8 @@ final ymdtOptions = {
         '6/8/2025, 2 PM',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.withEra):
         '6/8/2025 AD, 2 PM',
+    (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.noEra):
+        '6/8/25, 2 PM',
     (TimePrecision.hour, null, DateTimeAlignment.auto, null): '6/8/25, 2 PM',
     (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.auto):
         '06/08/25, 02 PM',
@@ -165,11 +209,14 @@ final ymdtOptions = {
         '06/08/2025, 02 PM',
     (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.withEra):
         '06/08/2025 AD, 02 PM',
+    (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.noEra):
+        '06/08/25, 02 PM',
     (TimePrecision.hour, null, DateTimeAlignment.column, null):
         '06/08/25, 02 PM',
     (TimePrecision.hour, null, null, YearStyle.auto): '6/8/25, 2 PM',
     (TimePrecision.hour, null, null, YearStyle.full): '6/8/2025, 2 PM',
     (TimePrecision.hour, null, null, YearStyle.withEra): '6/8/2025 AD, 2 PM',
+    (TimePrecision.hour, null, null, YearStyle.noEra): '6/8/25, 2 PM',
     (TimePrecision.hour, null, null, null): '6/8/25, 2 PM',
     (
       TimePrecision.minute,
@@ -189,6 +236,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): 'June 8, 2025 AD at 2:30 PM',
+    (
+      TimePrecision.minute,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): 'June 8, 2025 at 2:30 PM',
     (TimePrecision.minute, DateTimeLength.long, DateTimeAlignment.auto, null):
         'June 8, 2025 at 2:30 PM',
     (
@@ -209,6 +262,12 @@ final ymdtOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): 'June 08, 2025 AD at 02:30 PM',
+    (
+      TimePrecision.minute,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'June 08, 2025 at 02:30 PM',
     (TimePrecision.minute, DateTimeLength.long, DateTimeAlignment.column, null):
         'June 08, 2025 at 02:30 PM',
     (TimePrecision.minute, DateTimeLength.long, null, YearStyle.auto):
@@ -217,6 +276,8 @@ final ymdtOptions = {
         'June 8, 2025 at 2:30 PM',
     (TimePrecision.minute, DateTimeLength.long, null, YearStyle.withEra):
         'June 8, 2025 AD at 2:30 PM',
+    (TimePrecision.minute, DateTimeLength.long, null, YearStyle.noEra):
+        'June 8, 2025 at 2:30 PM',
     (TimePrecision.minute, DateTimeLength.long, null, null):
         'June 8, 2025 at 2:30 PM',
     (
@@ -237,6 +298,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): 'Jun 8, 2025 AD, 2:30 PM',
+    (
+      TimePrecision.minute,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): 'Jun 8, 2025, 2:30 PM',
     (TimePrecision.minute, DateTimeLength.medium, DateTimeAlignment.auto, null):
         'Jun 8, 2025, 2:30 PM',
     (
@@ -261,6 +328,12 @@ final ymdtOptions = {
       TimePrecision.minute,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'Jun 08, 2025, 02:30 PM',
+    (
+      TimePrecision.minute,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): 'Jun 08, 2025, 02:30 PM',
     (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.auto):
@@ -269,6 +342,8 @@ final ymdtOptions = {
         'Jun 8, 2025, 2:30 PM',
     (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.withEra):
         'Jun 8, 2025 AD, 2:30 PM',
+    (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.noEra):
+        'Jun 8, 2025, 2:30 PM',
     (TimePrecision.minute, DateTimeLength.medium, null, null):
         'Jun 8, 2025, 2:30 PM',
     (
@@ -289,6 +364,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '6/8/2025 AD, 2:30 PM',
+    (
+      TimePrecision.minute,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '6/8/25, 2:30 PM',
     (TimePrecision.minute, DateTimeLength.short, DateTimeAlignment.auto, null):
         '6/8/25, 2:30 PM',
     (
@@ -313,6 +394,12 @@ final ymdtOptions = {
       TimePrecision.minute,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '06/08/25, 02:30 PM',
+    (
+      TimePrecision.minute,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '06/08/25, 02:30 PM',
     (TimePrecision.minute, DateTimeLength.short, null, YearStyle.auto):
@@ -321,6 +408,8 @@ final ymdtOptions = {
         '6/8/2025, 2:30 PM',
     (TimePrecision.minute, DateTimeLength.short, null, YearStyle.withEra):
         '6/8/2025 AD, 2:30 PM',
+    (TimePrecision.minute, DateTimeLength.short, null, YearStyle.noEra):
+        '6/8/25, 2:30 PM',
     (TimePrecision.minute, DateTimeLength.short, null, null): '6/8/25, 2:30 PM',
     (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.auto):
         '6/8/25, 2:30 PM',
@@ -328,6 +417,8 @@ final ymdtOptions = {
         '6/8/2025, 2:30 PM',
     (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.withEra):
         '6/8/2025 AD, 2:30 PM',
+    (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.noEra):
+        '6/8/25, 2:30 PM',
     (TimePrecision.minute, null, DateTimeAlignment.auto, null):
         '6/8/25, 2:30 PM',
     (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.auto):
@@ -336,12 +427,15 @@ final ymdtOptions = {
         '06/08/2025, 02:30 PM',
     (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.withEra):
         '06/08/2025 AD, 02:30 PM',
+    (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.noEra):
+        '06/08/25, 02:30 PM',
     (TimePrecision.minute, null, DateTimeAlignment.column, null):
         '06/08/25, 02:30 PM',
     (TimePrecision.minute, null, null, YearStyle.auto): '6/8/25, 2:30 PM',
     (TimePrecision.minute, null, null, YearStyle.full): '6/8/2025, 2:30 PM',
     (TimePrecision.minute, null, null, YearStyle.withEra):
         '6/8/2025 AD, 2:30 PM',
+    (TimePrecision.minute, null, null, YearStyle.noEra): '6/8/25, 2:30 PM',
     (TimePrecision.minute, null, null, null): '6/8/25, 2:30 PM',
     (
       TimePrecision.minuteOptional,
@@ -361,6 +455,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): 'June 8, 2025 AD at 2:30 PM',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): 'June 8, 2025 at 2:30 PM',
     (
       TimePrecision.minuteOptional,
       DateTimeLength.long,
@@ -389,6 +489,12 @@ final ymdtOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'June 08, 2025 at 02:30 PM',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): 'June 08, 2025 at 02:30 PM',
     (TimePrecision.minuteOptional, DateTimeLength.long, null, YearStyle.auto):
@@ -401,6 +507,8 @@ final ymdtOptions = {
       null,
       YearStyle.withEra,
     ): 'June 8, 2025 AD at 2:30 PM',
+    (TimePrecision.minuteOptional, DateTimeLength.long, null, YearStyle.noEra):
+        'June 8, 2025 at 2:30 PM',
     (TimePrecision.minuteOptional, DateTimeLength.long, null, null):
         'June 8, 2025 at 2:30 PM',
     (
@@ -421,6 +529,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): 'Jun 8, 2025 AD, 2:30 PM',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): 'Jun 8, 2025, 2:30 PM',
     (
       TimePrecision.minuteOptional,
       DateTimeLength.medium,
@@ -449,6 +563,12 @@ final ymdtOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'Jun 08, 2025, 02:30 PM',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): 'Jun 08, 2025, 02:30 PM',
     (TimePrecision.minuteOptional, DateTimeLength.medium, null, YearStyle.auto):
@@ -461,6 +581,12 @@ final ymdtOptions = {
       null,
       YearStyle.withEra,
     ): 'Jun 8, 2025 AD, 2:30 PM',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      null,
+      YearStyle.noEra,
+    ): 'Jun 8, 2025, 2:30 PM',
     (TimePrecision.minuteOptional, DateTimeLength.medium, null, null):
         'Jun 8, 2025, 2:30 PM',
     (
@@ -485,6 +611,12 @@ final ymdtOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '6/8/25, 2:30 PM',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '6/8/25, 2:30 PM',
     (
@@ -509,6 +641,12 @@ final ymdtOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '06/08/25, 02:30 PM',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '06/08/25, 02:30 PM',
     (TimePrecision.minuteOptional, DateTimeLength.short, null, YearStyle.auto):
@@ -521,6 +659,8 @@ final ymdtOptions = {
       null,
       YearStyle.withEra,
     ): '6/8/2025 AD, 2:30 PM',
+    (TimePrecision.minuteOptional, DateTimeLength.short, null, YearStyle.noEra):
+        '6/8/25, 2:30 PM',
     (TimePrecision.minuteOptional, DateTimeLength.short, null, null):
         '6/8/25, 2:30 PM',
     (
@@ -541,6 +681,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '6/8/2025 AD, 2:30 PM',
+    (
+      TimePrecision.minuteOptional,
+      null,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '6/8/25, 2:30 PM',
     (TimePrecision.minuteOptional, null, DateTimeAlignment.auto, null):
         '6/8/25, 2:30 PM',
     (
@@ -561,6 +707,12 @@ final ymdtOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '06/08/2025 AD, 02:30 PM',
+    (
+      TimePrecision.minuteOptional,
+      null,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '06/08/25, 02:30 PM',
     (TimePrecision.minuteOptional, null, DateTimeAlignment.column, null):
         '06/08/25, 02:30 PM',
     (TimePrecision.minuteOptional, null, null, YearStyle.auto):
@@ -569,6 +721,8 @@ final ymdtOptions = {
         '6/8/2025, 2:30 PM',
     (TimePrecision.minuteOptional, null, null, YearStyle.withEra):
         '6/8/2025 AD, 2:30 PM',
+    (TimePrecision.minuteOptional, null, null, YearStyle.noEra):
+        '6/8/25, 2:30 PM',
     (TimePrecision.minuteOptional, null, null, null): '6/8/25, 2:30 PM',
     (
       TimePrecision.second,
@@ -588,6 +742,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): 'June 8, 2025 AD at 2:30:45 PM',
+    (
+      TimePrecision.second,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): 'June 8, 2025 at 2:30:45 PM',
     (TimePrecision.second, DateTimeLength.long, DateTimeAlignment.auto, null):
         'June 8, 2025 at 2:30:45 PM',
     (
@@ -608,6 +768,12 @@ final ymdtOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): 'June 08, 2025 AD at 02:30:45 PM',
+    (
+      TimePrecision.second,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'June 08, 2025 at 02:30:45 PM',
     (TimePrecision.second, DateTimeLength.long, DateTimeAlignment.column, null):
         'June 08, 2025 at 02:30:45 PM',
     (TimePrecision.second, DateTimeLength.long, null, YearStyle.auto):
@@ -616,6 +782,8 @@ final ymdtOptions = {
         'June 8, 2025 at 2:30:45 PM',
     (TimePrecision.second, DateTimeLength.long, null, YearStyle.withEra):
         'June 8, 2025 AD at 2:30:45 PM',
+    (TimePrecision.second, DateTimeLength.long, null, YearStyle.noEra):
+        'June 8, 2025 at 2:30:45 PM',
     (TimePrecision.second, DateTimeLength.long, null, null):
         'June 8, 2025 at 2:30:45 PM',
     (
@@ -636,6 +804,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): 'Jun 8, 2025 AD, 2:30:45 PM',
+    (
+      TimePrecision.second,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): 'Jun 8, 2025, 2:30:45 PM',
     (TimePrecision.second, DateTimeLength.medium, DateTimeAlignment.auto, null):
         'Jun 8, 2025, 2:30:45 PM',
     (
@@ -660,6 +834,12 @@ final ymdtOptions = {
       TimePrecision.second,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'Jun 08, 2025, 02:30:45 PM',
+    (
+      TimePrecision.second,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): 'Jun 08, 2025, 02:30:45 PM',
     (TimePrecision.second, DateTimeLength.medium, null, YearStyle.auto):
@@ -668,6 +848,8 @@ final ymdtOptions = {
         'Jun 8, 2025, 2:30:45 PM',
     (TimePrecision.second, DateTimeLength.medium, null, YearStyle.withEra):
         'Jun 8, 2025 AD, 2:30:45 PM',
+    (TimePrecision.second, DateTimeLength.medium, null, YearStyle.noEra):
+        'Jun 8, 2025, 2:30:45 PM',
     (TimePrecision.second, DateTimeLength.medium, null, null):
         'Jun 8, 2025, 2:30:45 PM',
     (
@@ -688,6 +870,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '6/8/2025 AD, 2:30:45 PM',
+    (
+      TimePrecision.second,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '6/8/25, 2:30:45 PM',
     (TimePrecision.second, DateTimeLength.short, DateTimeAlignment.auto, null):
         '6/8/25, 2:30:45 PM',
     (
@@ -712,6 +900,12 @@ final ymdtOptions = {
       TimePrecision.second,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '06/08/25, 02:30:45 PM',
+    (
+      TimePrecision.second,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '06/08/25, 02:30:45 PM',
     (TimePrecision.second, DateTimeLength.short, null, YearStyle.auto):
@@ -720,6 +914,8 @@ final ymdtOptions = {
         '6/8/2025, 2:30:45 PM',
     (TimePrecision.second, DateTimeLength.short, null, YearStyle.withEra):
         '6/8/2025 AD, 2:30:45 PM',
+    (TimePrecision.second, DateTimeLength.short, null, YearStyle.noEra):
+        '6/8/25, 2:30:45 PM',
     (TimePrecision.second, DateTimeLength.short, null, null):
         '6/8/25, 2:30:45 PM',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.auto):
@@ -728,6 +924,8 @@ final ymdtOptions = {
         '6/8/2025, 2:30:45 PM',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.withEra):
         '6/8/2025 AD, 2:30:45 PM',
+    (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.noEra):
+        '6/8/25, 2:30:45 PM',
     (TimePrecision.second, null, DateTimeAlignment.auto, null):
         '6/8/25, 2:30:45 PM',
     (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.auto):
@@ -736,12 +934,15 @@ final ymdtOptions = {
         '06/08/2025, 02:30:45 PM',
     (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.withEra):
         '06/08/2025 AD, 02:30:45 PM',
+    (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.noEra):
+        '06/08/25, 02:30:45 PM',
     (TimePrecision.second, null, DateTimeAlignment.column, null):
         '06/08/25, 02:30:45 PM',
     (TimePrecision.second, null, null, YearStyle.auto): '6/8/25, 2:30:45 PM',
     (TimePrecision.second, null, null, YearStyle.full): '6/8/2025, 2:30:45 PM',
     (TimePrecision.second, null, null, YearStyle.withEra):
         '6/8/2025 AD, 2:30:45 PM',
+    (TimePrecision.second, null, null, YearStyle.noEra): '6/8/25, 2:30:45 PM',
     (TimePrecision.second, null, null, null): '6/8/25, 2:30:45 PM',
     (
       TimePrecision.subsecond1,
@@ -761,6 +962,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): 'June 8, 2025 AD at 2:30:45.1 PM',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): 'June 8, 2025 at 2:30:45.1 PM',
     (
       TimePrecision.subsecond1,
       DateTimeLength.long,
@@ -789,6 +996,12 @@ final ymdtOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'June 08, 2025 at 02:30:45.1 PM',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): 'June 08, 2025 at 02:30:45.1 PM',
     (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.auto):
@@ -797,6 +1010,8 @@ final ymdtOptions = {
         'June 8, 2025 at 2:30:45.1 PM',
     (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.withEra):
         'June 8, 2025 AD at 2:30:45.1 PM',
+    (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.noEra):
+        'June 8, 2025 at 2:30:45.1 PM',
     (TimePrecision.subsecond1, DateTimeLength.long, null, null):
         'June 8, 2025 at 2:30:45.1 PM',
     (
@@ -817,6 +1032,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): 'Jun 8, 2025 AD, 2:30:45.1 PM',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): 'Jun 8, 2025, 2:30:45.1 PM',
     (
       TimePrecision.subsecond1,
       DateTimeLength.medium,
@@ -845,6 +1066,12 @@ final ymdtOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'Jun 08, 2025, 02:30:45.1 PM',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): 'Jun 08, 2025, 02:30:45.1 PM',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.auto):
@@ -853,6 +1080,8 @@ final ymdtOptions = {
         'Jun 8, 2025, 2:30:45.1 PM',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.withEra):
         'Jun 8, 2025 AD, 2:30:45.1 PM',
+    (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.noEra):
+        'Jun 8, 2025, 2:30:45.1 PM',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, null):
         'Jun 8, 2025, 2:30:45.1 PM',
     (
@@ -873,6 +1102,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '6/8/2025 AD, 2:30:45.1 PM',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '6/8/25, 2:30:45.1 PM',
     (
       TimePrecision.subsecond1,
       DateTimeLength.short,
@@ -901,6 +1136,12 @@ final ymdtOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '06/08/25, 02:30:45.1 PM',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '06/08/25, 02:30:45.1 PM',
     (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.auto):
@@ -909,6 +1150,8 @@ final ymdtOptions = {
         '6/8/2025, 2:30:45.1 PM',
     (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.withEra):
         '6/8/2025 AD, 2:30:45.1 PM',
+    (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.noEra):
+        '6/8/25, 2:30:45.1 PM',
     (TimePrecision.subsecond1, DateTimeLength.short, null, null):
         '6/8/25, 2:30:45.1 PM',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.auto):
@@ -917,6 +1160,8 @@ final ymdtOptions = {
         '6/8/2025, 2:30:45.1 PM',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.withEra):
         '6/8/2025 AD, 2:30:45.1 PM',
+    (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.noEra):
+        '6/8/25, 2:30:45.1 PM',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, null):
         '6/8/25, 2:30:45.1 PM',
     (TimePrecision.subsecond1, null, DateTimeAlignment.column, YearStyle.auto):
@@ -929,6 +1174,8 @@ final ymdtOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '06/08/2025 AD, 02:30:45.1 PM',
+    (TimePrecision.subsecond1, null, DateTimeAlignment.column, YearStyle.noEra):
+        '06/08/25, 02:30:45.1 PM',
     (TimePrecision.subsecond1, null, DateTimeAlignment.column, null):
         '06/08/25, 02:30:45.1 PM',
     (TimePrecision.subsecond1, null, null, YearStyle.auto):
@@ -937,6 +1184,8 @@ final ymdtOptions = {
         '6/8/2025, 2:30:45.1 PM',
     (TimePrecision.subsecond1, null, null, YearStyle.withEra):
         '6/8/2025 AD, 2:30:45.1 PM',
+    (TimePrecision.subsecond1, null, null, YearStyle.noEra):
+        '6/8/25, 2:30:45.1 PM',
     (TimePrecision.subsecond1, null, null, null): '6/8/25, 2:30:45.1 PM',
     (
       TimePrecision.subsecond2,
@@ -956,6 +1205,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): 'June 8, 2025 AD at 2:30:45.12 PM',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): 'June 8, 2025 at 2:30:45.12 PM',
     (
       TimePrecision.subsecond2,
       DateTimeLength.long,
@@ -984,6 +1239,12 @@ final ymdtOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'June 08, 2025 at 02:30:45.12 PM',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): 'June 08, 2025 at 02:30:45.12 PM',
     (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.auto):
@@ -992,6 +1253,8 @@ final ymdtOptions = {
         'June 8, 2025 at 2:30:45.12 PM',
     (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.withEra):
         'June 8, 2025 AD at 2:30:45.12 PM',
+    (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.noEra):
+        'June 8, 2025 at 2:30:45.12 PM',
     (TimePrecision.subsecond2, DateTimeLength.long, null, null):
         'June 8, 2025 at 2:30:45.12 PM',
     (
@@ -1012,6 +1275,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): 'Jun 8, 2025 AD, 2:30:45.12 PM',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): 'Jun 8, 2025, 2:30:45.12 PM',
     (
       TimePrecision.subsecond2,
       DateTimeLength.medium,
@@ -1040,6 +1309,12 @@ final ymdtOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'Jun 08, 2025, 02:30:45.12 PM',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): 'Jun 08, 2025, 02:30:45.12 PM',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.auto):
@@ -1048,6 +1323,8 @@ final ymdtOptions = {
         'Jun 8, 2025, 2:30:45.12 PM',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.withEra):
         'Jun 8, 2025 AD, 2:30:45.12 PM',
+    (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.noEra):
+        'Jun 8, 2025, 2:30:45.12 PM',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, null):
         'Jun 8, 2025, 2:30:45.12 PM',
     (
@@ -1068,6 +1345,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '6/8/2025 AD, 2:30:45.12 PM',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '6/8/25, 2:30:45.12 PM',
     (
       TimePrecision.subsecond2,
       DateTimeLength.short,
@@ -1096,6 +1379,12 @@ final ymdtOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '06/08/25, 02:30:45.12 PM',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '06/08/25, 02:30:45.12 PM',
     (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.auto):
@@ -1104,6 +1393,8 @@ final ymdtOptions = {
         '6/8/2025, 2:30:45.12 PM',
     (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.withEra):
         '6/8/2025 AD, 2:30:45.12 PM',
+    (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.noEra):
+        '6/8/25, 2:30:45.12 PM',
     (TimePrecision.subsecond2, DateTimeLength.short, null, null):
         '6/8/25, 2:30:45.12 PM',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.auto):
@@ -1112,6 +1403,8 @@ final ymdtOptions = {
         '6/8/2025, 2:30:45.12 PM',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.withEra):
         '6/8/2025 AD, 2:30:45.12 PM',
+    (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.noEra):
+        '6/8/25, 2:30:45.12 PM',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, null):
         '6/8/25, 2:30:45.12 PM',
     (TimePrecision.subsecond2, null, DateTimeAlignment.column, YearStyle.auto):
@@ -1124,6 +1417,8 @@ final ymdtOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '06/08/2025 AD, 02:30:45.12 PM',
+    (TimePrecision.subsecond2, null, DateTimeAlignment.column, YearStyle.noEra):
+        '06/08/25, 02:30:45.12 PM',
     (TimePrecision.subsecond2, null, DateTimeAlignment.column, null):
         '06/08/25, 02:30:45.12 PM',
     (TimePrecision.subsecond2, null, null, YearStyle.auto):
@@ -1132,6 +1427,8 @@ final ymdtOptions = {
         '6/8/2025, 2:30:45.12 PM',
     (TimePrecision.subsecond2, null, null, YearStyle.withEra):
         '6/8/2025 AD, 2:30:45.12 PM',
+    (TimePrecision.subsecond2, null, null, YearStyle.noEra):
+        '6/8/25, 2:30:45.12 PM',
     (TimePrecision.subsecond2, null, null, null): '6/8/25, 2:30:45.12 PM',
     (
       TimePrecision.subsecond3,
@@ -1151,6 +1448,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): 'June 8, 2025 AD at 2:30:45.123 PM',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): 'June 8, 2025 at 2:30:45.123 PM',
     (
       TimePrecision.subsecond3,
       DateTimeLength.long,
@@ -1179,6 +1482,12 @@ final ymdtOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'June 08, 2025 at 02:30:45.123 PM',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): 'June 08, 2025 at 02:30:45.123 PM',
     (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.auto):
@@ -1187,6 +1496,8 @@ final ymdtOptions = {
         'June 8, 2025 at 2:30:45.123 PM',
     (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.withEra):
         'June 8, 2025 AD at 2:30:45.123 PM',
+    (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.noEra):
+        'June 8, 2025 at 2:30:45.123 PM',
     (TimePrecision.subsecond3, DateTimeLength.long, null, null):
         'June 8, 2025 at 2:30:45.123 PM',
     (
@@ -1207,6 +1518,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): 'Jun 8, 2025 AD, 2:30:45.123 PM',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): 'Jun 8, 2025, 2:30:45.123 PM',
     (
       TimePrecision.subsecond3,
       DateTimeLength.medium,
@@ -1235,6 +1552,12 @@ final ymdtOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): 'Jun 08, 2025, 02:30:45.123 PM',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): 'Jun 08, 2025, 02:30:45.123 PM',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.auto):
@@ -1243,6 +1566,8 @@ final ymdtOptions = {
         'Jun 8, 2025, 2:30:45.123 PM',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.withEra):
         'Jun 8, 2025 AD, 2:30:45.123 PM',
+    (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.noEra):
+        'Jun 8, 2025, 2:30:45.123 PM',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, null):
         'Jun 8, 2025, 2:30:45.123 PM',
     (
@@ -1263,6 +1588,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '6/8/2025 AD, 2:30:45.123 PM',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '6/8/25, 2:30:45.123 PM',
     (
       TimePrecision.subsecond3,
       DateTimeLength.short,
@@ -1291,6 +1622,12 @@ final ymdtOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '06/08/25, 02:30:45.123 PM',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '06/08/25, 02:30:45.123 PM',
     (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.auto):
@@ -1299,6 +1636,8 @@ final ymdtOptions = {
         '6/8/2025, 2:30:45.123 PM',
     (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.withEra):
         '6/8/2025 AD, 2:30:45.123 PM',
+    (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.noEra):
+        '6/8/25, 2:30:45.123 PM',
     (TimePrecision.subsecond3, DateTimeLength.short, null, null):
         '6/8/25, 2:30:45.123 PM',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.auto):
@@ -1307,6 +1646,8 @@ final ymdtOptions = {
         '6/8/2025, 2:30:45.123 PM',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.withEra):
         '6/8/2025 AD, 2:30:45.123 PM',
+    (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.noEra):
+        '6/8/25, 2:30:45.123 PM',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, null):
         '6/8/25, 2:30:45.123 PM',
     (TimePrecision.subsecond3, null, DateTimeAlignment.column, YearStyle.auto):
@@ -1319,6 +1660,8 @@ final ymdtOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '06/08/2025 AD, 02:30:45.123 PM',
+    (TimePrecision.subsecond3, null, DateTimeAlignment.column, YearStyle.noEra):
+        '06/08/25, 02:30:45.123 PM',
     (TimePrecision.subsecond3, null, DateTimeAlignment.column, null):
         '06/08/25, 02:30:45.123 PM',
     (TimePrecision.subsecond3, null, null, YearStyle.auto):
@@ -1327,6 +1670,8 @@ final ymdtOptions = {
         '6/8/2025, 2:30:45.123 PM',
     (TimePrecision.subsecond3, null, null, YearStyle.withEra):
         '6/8/2025 AD, 2:30:45.123 PM',
+    (TimePrecision.subsecond3, null, null, YearStyle.noEra):
+        '6/8/25, 2:30:45.123 PM',
     (TimePrecision.subsecond3, null, null, null): '6/8/25, 2:30:45.123 PM',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.auto):
         'June 8, 2025 at 2:30:45 PM',
@@ -1334,6 +1679,8 @@ final ymdtOptions = {
         'June 8, 2025 at 2:30:45 PM',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.withEra):
         'June 8, 2025 AD at 2:30:45 PM',
+    (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.noEra):
+        'June 8, 2025 at 2:30:45 PM',
     (null, DateTimeLength.long, DateTimeAlignment.auto, null):
         'June 8, 2025 at 2:30:45 PM',
     (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.auto):
@@ -1342,6 +1689,8 @@ final ymdtOptions = {
         'June 08, 2025 at 02:30:45 PM',
     (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.withEra):
         'June 08, 2025 AD at 02:30:45 PM',
+    (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.noEra):
+        'June 08, 2025 at 02:30:45 PM',
     (null, DateTimeLength.long, DateTimeAlignment.column, null):
         'June 08, 2025 at 02:30:45 PM',
     (null, DateTimeLength.long, null, YearStyle.auto):
@@ -1350,6 +1699,8 @@ final ymdtOptions = {
         'June 8, 2025 at 2:30:45 PM',
     (null, DateTimeLength.long, null, YearStyle.withEra):
         'June 8, 2025 AD at 2:30:45 PM',
+    (null, DateTimeLength.long, null, YearStyle.noEra):
+        'June 8, 2025 at 2:30:45 PM',
     (null, DateTimeLength.long, null, null): 'June 8, 2025 at 2:30:45 PM',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.auto):
         'Jun 8, 2025, 2:30:45 PM',
@@ -1357,6 +1708,8 @@ final ymdtOptions = {
         'Jun 8, 2025, 2:30:45 PM',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.withEra):
         'Jun 8, 2025 AD, 2:30:45 PM',
+    (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.noEra):
+        'Jun 8, 2025, 2:30:45 PM',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, null):
         'Jun 8, 2025, 2:30:45 PM',
     (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.auto):
@@ -1365,6 +1718,8 @@ final ymdtOptions = {
         'Jun 08, 2025, 02:30:45 PM',
     (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.withEra):
         'Jun 08, 2025 AD, 02:30:45 PM',
+    (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.noEra):
+        'Jun 08, 2025, 02:30:45 PM',
     (null, DateTimeLength.medium, DateTimeAlignment.column, null):
         'Jun 08, 2025, 02:30:45 PM',
     (null, DateTimeLength.medium, null, YearStyle.auto):
@@ -1373,6 +1728,8 @@ final ymdtOptions = {
         'Jun 8, 2025, 2:30:45 PM',
     (null, DateTimeLength.medium, null, YearStyle.withEra):
         'Jun 8, 2025 AD, 2:30:45 PM',
+    (null, DateTimeLength.medium, null, YearStyle.noEra):
+        'Jun 8, 2025, 2:30:45 PM',
     (null, DateTimeLength.medium, null, null): 'Jun 8, 2025, 2:30:45 PM',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.auto):
         '6/8/25, 2:30:45 PM',
@@ -1380,6 +1737,8 @@ final ymdtOptions = {
         '6/8/2025, 2:30:45 PM',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.withEra):
         '6/8/2025 AD, 2:30:45 PM',
+    (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.noEra):
+        '6/8/25, 2:30:45 PM',
     (null, DateTimeLength.short, DateTimeAlignment.auto, null):
         '6/8/25, 2:30:45 PM',
     (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.auto):
@@ -1388,18 +1747,22 @@ final ymdtOptions = {
         '06/08/2025, 02:30:45 PM',
     (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.withEra):
         '06/08/2025 AD, 02:30:45 PM',
+    (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.noEra):
+        '06/08/25, 02:30:45 PM',
     (null, DateTimeLength.short, DateTimeAlignment.column, null):
         '06/08/25, 02:30:45 PM',
     (null, DateTimeLength.short, null, YearStyle.auto): '6/8/25, 2:30:45 PM',
     (null, DateTimeLength.short, null, YearStyle.full): '6/8/2025, 2:30:45 PM',
     (null, DateTimeLength.short, null, YearStyle.withEra):
         '6/8/2025 AD, 2:30:45 PM',
+    (null, DateTimeLength.short, null, YearStyle.noEra): '6/8/25, 2:30:45 PM',
     (null, DateTimeLength.short, null, null): '6/8/25, 2:30:45 PM',
     (null, null, DateTimeAlignment.auto, YearStyle.auto): '6/8/25, 2:30:45 PM',
     (null, null, DateTimeAlignment.auto, YearStyle.full):
         '6/8/2025, 2:30:45 PM',
     (null, null, DateTimeAlignment.auto, YearStyle.withEra):
         '6/8/2025 AD, 2:30:45 PM',
+    (null, null, DateTimeAlignment.auto, YearStyle.noEra): '6/8/25, 2:30:45 PM',
     (null, null, DateTimeAlignment.auto, null): '6/8/25, 2:30:45 PM',
     (null, null, DateTimeAlignment.column, YearStyle.auto):
         '06/08/25, 02:30:45 PM',
@@ -1407,10 +1770,13 @@ final ymdtOptions = {
         '06/08/2025, 02:30:45 PM',
     (null, null, DateTimeAlignment.column, YearStyle.withEra):
         '06/08/2025 AD, 02:30:45 PM',
+    (null, null, DateTimeAlignment.column, YearStyle.noEra):
+        '06/08/25, 02:30:45 PM',
     (null, null, DateTimeAlignment.column, null): '06/08/25, 02:30:45 PM',
     (null, null, null, YearStyle.auto): '6/8/25, 2:30:45 PM',
     (null, null, null, YearStyle.full): '6/8/2025, 2:30:45 PM',
     (null, null, null, YearStyle.withEra): '6/8/2025 AD, 2:30:45 PM',
+    (null, null, null, YearStyle.noEra): '6/8/25, 2:30:45 PM',
     (null, null, null, null): '6/8/25, 2:30:45 PM',
   },
   'de-DE': {
@@ -1432,6 +1798,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '8. Juni 2025 n. Chr. um 14 Uhr',
+    (
+      TimePrecision.hour,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8. Juni 2025 um 14 Uhr',
     (TimePrecision.hour, DateTimeLength.long, DateTimeAlignment.auto, null):
         '8. Juni 2025 um 14 Uhr',
     (
@@ -1452,6 +1824,12 @@ final ymdtOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08. Juni 2025 n. Chr. um 14 Uhr',
+    (
+      TimePrecision.hour,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08. Juni 2025 um 14 Uhr',
     (TimePrecision.hour, DateTimeLength.long, DateTimeAlignment.column, null):
         '08. Juni 2025 um 14 Uhr',
     (TimePrecision.hour, DateTimeLength.long, null, YearStyle.auto):
@@ -1460,6 +1838,8 @@ final ymdtOptions = {
         '8. Juni 2025 um 14 Uhr',
     (TimePrecision.hour, DateTimeLength.long, null, YearStyle.withEra):
         '8. Juni 2025 n. Chr. um 14 Uhr',
+    (TimePrecision.hour, DateTimeLength.long, null, YearStyle.noEra):
+        '8. Juni 2025 um 14 Uhr',
     (TimePrecision.hour, DateTimeLength.long, null, null):
         '8. Juni 2025 um 14 Uhr',
     (
@@ -1480,6 +1860,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '08.06.2025 n. Chr., 14 Uhr',
+    (
+      TimePrecision.hour,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '08.06.2025, 14 Uhr',
     (TimePrecision.hour, DateTimeLength.medium, DateTimeAlignment.auto, null):
         '08.06.2025, 14 Uhr',
     (
@@ -1500,6 +1886,12 @@ final ymdtOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08.06.2025 n. Chr., 14 Uhr',
+    (
+      TimePrecision.hour,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08.06.2025, 14 Uhr',
     (TimePrecision.hour, DateTimeLength.medium, DateTimeAlignment.column, null):
         '08.06.2025, 14 Uhr',
     (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.auto):
@@ -1508,6 +1900,8 @@ final ymdtOptions = {
         '08.06.2025, 14 Uhr',
     (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.withEra):
         '08.06.2025 n. Chr., 14 Uhr',
+    (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.noEra):
+        '08.06.2025, 14 Uhr',
     (TimePrecision.hour, DateTimeLength.medium, null, null):
         '08.06.2025, 14 Uhr',
     (
@@ -1528,6 +1922,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '08.06.2025 n. Chr., 14 Uhr',
+    (
+      TimePrecision.hour,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '08.06.25, 14 Uhr',
     (TimePrecision.hour, DateTimeLength.short, DateTimeAlignment.auto, null):
         '08.06.25, 14 Uhr',
     (
@@ -1548,6 +1948,12 @@ final ymdtOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08.06.2025 n. Chr., 14 Uhr',
+    (
+      TimePrecision.hour,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08.06.25, 14 Uhr',
     (TimePrecision.hour, DateTimeLength.short, DateTimeAlignment.column, null):
         '08.06.25, 14 Uhr',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.auto):
@@ -1556,6 +1962,8 @@ final ymdtOptions = {
         '08.06.2025, 14 Uhr',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.withEra):
         '08.06.2025 n. Chr., 14 Uhr',
+    (TimePrecision.hour, DateTimeLength.short, null, YearStyle.noEra):
+        '08.06.25, 14 Uhr',
     (TimePrecision.hour, DateTimeLength.short, null, null): '08.06.25, 14 Uhr',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.auto):
         '08.06.25, 14 Uhr',
@@ -1563,6 +1971,8 @@ final ymdtOptions = {
         '08.06.2025, 14 Uhr',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.withEra):
         '08.06.2025 n. Chr., 14 Uhr',
+    (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.noEra):
+        '08.06.25, 14 Uhr',
     (TimePrecision.hour, null, DateTimeAlignment.auto, null):
         '08.06.25, 14 Uhr',
     (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.auto):
@@ -1571,12 +1981,15 @@ final ymdtOptions = {
         '08.06.2025, 14 Uhr',
     (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.withEra):
         '08.06.2025 n. Chr., 14 Uhr',
+    (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.noEra):
+        '08.06.25, 14 Uhr',
     (TimePrecision.hour, null, DateTimeAlignment.column, null):
         '08.06.25, 14 Uhr',
     (TimePrecision.hour, null, null, YearStyle.auto): '08.06.25, 14 Uhr',
     (TimePrecision.hour, null, null, YearStyle.full): '08.06.2025, 14 Uhr',
     (TimePrecision.hour, null, null, YearStyle.withEra):
         '08.06.2025 n. Chr., 14 Uhr',
+    (TimePrecision.hour, null, null, YearStyle.noEra): '08.06.25, 14 Uhr',
     (TimePrecision.hour, null, null, null): '08.06.25, 14 Uhr',
     (
       TimePrecision.minute,
@@ -1596,6 +2009,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '8. Juni 2025 n. Chr. um 14:30',
+    (
+      TimePrecision.minute,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8. Juni 2025 um 14:30',
     (TimePrecision.minute, DateTimeLength.long, DateTimeAlignment.auto, null):
         '8. Juni 2025 um 14:30',
     (
@@ -1616,6 +2035,12 @@ final ymdtOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08. Juni 2025 n. Chr. um 14:30',
+    (
+      TimePrecision.minute,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08. Juni 2025 um 14:30',
     (TimePrecision.minute, DateTimeLength.long, DateTimeAlignment.column, null):
         '08. Juni 2025 um 14:30',
     (TimePrecision.minute, DateTimeLength.long, null, YearStyle.auto):
@@ -1624,6 +2049,8 @@ final ymdtOptions = {
         '8. Juni 2025 um 14:30',
     (TimePrecision.minute, DateTimeLength.long, null, YearStyle.withEra):
         '8. Juni 2025 n. Chr. um 14:30',
+    (TimePrecision.minute, DateTimeLength.long, null, YearStyle.noEra):
+        '8. Juni 2025 um 14:30',
     (TimePrecision.minute, DateTimeLength.long, null, null):
         '8. Juni 2025 um 14:30',
     (
@@ -1644,6 +2071,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '08.06.2025 n. Chr., 14:30',
+    (
+      TimePrecision.minute,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '08.06.2025, 14:30',
     (TimePrecision.minute, DateTimeLength.medium, DateTimeAlignment.auto, null):
         '08.06.2025, 14:30',
     (
@@ -1668,6 +2101,12 @@ final ymdtOptions = {
       TimePrecision.minute,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08.06.2025, 14:30',
+    (
+      TimePrecision.minute,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08.06.2025, 14:30',
     (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.auto):
@@ -1676,6 +2115,8 @@ final ymdtOptions = {
         '08.06.2025, 14:30',
     (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30',
+    (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.noEra):
+        '08.06.2025, 14:30',
     (TimePrecision.minute, DateTimeLength.medium, null, null):
         '08.06.2025, 14:30',
     (
@@ -1696,6 +2137,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '08.06.2025 n. Chr., 14:30',
+    (
+      TimePrecision.minute,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '08.06.25, 14:30',
     (TimePrecision.minute, DateTimeLength.short, DateTimeAlignment.auto, null):
         '08.06.25, 14:30',
     (
@@ -1720,6 +2167,12 @@ final ymdtOptions = {
       TimePrecision.minute,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08.06.25, 14:30',
+    (
+      TimePrecision.minute,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08.06.25, 14:30',
     (TimePrecision.minute, DateTimeLength.short, null, YearStyle.auto):
@@ -1728,6 +2181,8 @@ final ymdtOptions = {
         '08.06.2025, 14:30',
     (TimePrecision.minute, DateTimeLength.short, null, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30',
+    (TimePrecision.minute, DateTimeLength.short, null, YearStyle.noEra):
+        '08.06.25, 14:30',
     (TimePrecision.minute, DateTimeLength.short, null, null): '08.06.25, 14:30',
     (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.auto):
         '08.06.25, 14:30',
@@ -1735,6 +2190,8 @@ final ymdtOptions = {
         '08.06.2025, 14:30',
     (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30',
+    (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.noEra):
+        '08.06.25, 14:30',
     (TimePrecision.minute, null, DateTimeAlignment.auto, null):
         '08.06.25, 14:30',
     (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.auto):
@@ -1743,12 +2200,15 @@ final ymdtOptions = {
         '08.06.2025, 14:30',
     (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30',
+    (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.noEra):
+        '08.06.25, 14:30',
     (TimePrecision.minute, null, DateTimeAlignment.column, null):
         '08.06.25, 14:30',
     (TimePrecision.minute, null, null, YearStyle.auto): '08.06.25, 14:30',
     (TimePrecision.minute, null, null, YearStyle.full): '08.06.2025, 14:30',
     (TimePrecision.minute, null, null, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30',
+    (TimePrecision.minute, null, null, YearStyle.noEra): '08.06.25, 14:30',
     (TimePrecision.minute, null, null, null): '08.06.25, 14:30',
     (
       TimePrecision.minuteOptional,
@@ -1768,6 +2228,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '8. Juni 2025 n. Chr. um 14:30',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8. Juni 2025 um 14:30',
     (
       TimePrecision.minuteOptional,
       DateTimeLength.long,
@@ -1796,6 +2262,12 @@ final ymdtOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08. Juni 2025 um 14:30',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '08. Juni 2025 um 14:30',
     (TimePrecision.minuteOptional, DateTimeLength.long, null, YearStyle.auto):
@@ -1808,6 +2280,8 @@ final ymdtOptions = {
       null,
       YearStyle.withEra,
     ): '8. Juni 2025 n. Chr. um 14:30',
+    (TimePrecision.minuteOptional, DateTimeLength.long, null, YearStyle.noEra):
+        '8. Juni 2025 um 14:30',
     (TimePrecision.minuteOptional, DateTimeLength.long, null, null):
         '8. Juni 2025 um 14:30',
     (
@@ -1832,6 +2306,12 @@ final ymdtOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '08.06.2025, 14:30',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '08.06.2025, 14:30',
     (
@@ -1856,6 +2336,12 @@ final ymdtOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08.06.2025, 14:30',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08.06.2025, 14:30',
     (TimePrecision.minuteOptional, DateTimeLength.medium, null, YearStyle.auto):
@@ -1868,6 +2354,12 @@ final ymdtOptions = {
       null,
       YearStyle.withEra,
     ): '08.06.2025 n. Chr., 14:30',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      null,
+      YearStyle.noEra,
+    ): '08.06.2025, 14:30',
     (TimePrecision.minuteOptional, DateTimeLength.medium, null, null):
         '08.06.2025, 14:30',
     (
@@ -1892,6 +2384,12 @@ final ymdtOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '08.06.25, 14:30',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '08.06.25, 14:30',
     (
@@ -1916,6 +2414,12 @@ final ymdtOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08.06.25, 14:30',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08.06.25, 14:30',
     (TimePrecision.minuteOptional, DateTimeLength.short, null, YearStyle.auto):
@@ -1928,6 +2432,8 @@ final ymdtOptions = {
       null,
       YearStyle.withEra,
     ): '08.06.2025 n. Chr., 14:30',
+    (TimePrecision.minuteOptional, DateTimeLength.short, null, YearStyle.noEra):
+        '08.06.25, 14:30',
     (TimePrecision.minuteOptional, DateTimeLength.short, null, null):
         '08.06.25, 14:30',
     (
@@ -1948,6 +2454,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '08.06.2025 n. Chr., 14:30',
+    (
+      TimePrecision.minuteOptional,
+      null,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '08.06.25, 14:30',
     (TimePrecision.minuteOptional, null, DateTimeAlignment.auto, null):
         '08.06.25, 14:30',
     (
@@ -1968,6 +2480,12 @@ final ymdtOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08.06.2025 n. Chr., 14:30',
+    (
+      TimePrecision.minuteOptional,
+      null,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08.06.25, 14:30',
     (TimePrecision.minuteOptional, null, DateTimeAlignment.column, null):
         '08.06.25, 14:30',
     (TimePrecision.minuteOptional, null, null, YearStyle.auto):
@@ -1976,6 +2494,8 @@ final ymdtOptions = {
         '08.06.2025, 14:30',
     (TimePrecision.minuteOptional, null, null, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30',
+    (TimePrecision.minuteOptional, null, null, YearStyle.noEra):
+        '08.06.25, 14:30',
     (TimePrecision.minuteOptional, null, null, null): '08.06.25, 14:30',
     (
       TimePrecision.second,
@@ -1995,6 +2515,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '8. Juni 2025 n. Chr. um 14:30:45',
+    (
+      TimePrecision.second,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8. Juni 2025 um 14:30:45',
     (TimePrecision.second, DateTimeLength.long, DateTimeAlignment.auto, null):
         '8. Juni 2025 um 14:30:45',
     (
@@ -2015,6 +2541,12 @@ final ymdtOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08. Juni 2025 n. Chr. um 14:30:45',
+    (
+      TimePrecision.second,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08. Juni 2025 um 14:30:45',
     (TimePrecision.second, DateTimeLength.long, DateTimeAlignment.column, null):
         '08. Juni 2025 um 14:30:45',
     (TimePrecision.second, DateTimeLength.long, null, YearStyle.auto):
@@ -2023,6 +2555,8 @@ final ymdtOptions = {
         '8. Juni 2025 um 14:30:45',
     (TimePrecision.second, DateTimeLength.long, null, YearStyle.withEra):
         '8. Juni 2025 n. Chr. um 14:30:45',
+    (TimePrecision.second, DateTimeLength.long, null, YearStyle.noEra):
+        '8. Juni 2025 um 14:30:45',
     (TimePrecision.second, DateTimeLength.long, null, null):
         '8. Juni 2025 um 14:30:45',
     (
@@ -2043,6 +2577,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '08.06.2025 n. Chr., 14:30:45',
+    (
+      TimePrecision.second,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '08.06.2025, 14:30:45',
     (TimePrecision.second, DateTimeLength.medium, DateTimeAlignment.auto, null):
         '08.06.2025, 14:30:45',
     (
@@ -2067,6 +2607,12 @@ final ymdtOptions = {
       TimePrecision.second,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08.06.2025, 14:30:45',
+    (
+      TimePrecision.second,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08.06.2025, 14:30:45',
     (TimePrecision.second, DateTimeLength.medium, null, YearStyle.auto):
@@ -2075,6 +2621,8 @@ final ymdtOptions = {
         '08.06.2025, 14:30:45',
     (TimePrecision.second, DateTimeLength.medium, null, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45',
+    (TimePrecision.second, DateTimeLength.medium, null, YearStyle.noEra):
+        '08.06.2025, 14:30:45',
     (TimePrecision.second, DateTimeLength.medium, null, null):
         '08.06.2025, 14:30:45',
     (
@@ -2095,6 +2643,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '08.06.2025 n. Chr., 14:30:45',
+    (
+      TimePrecision.second,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '08.06.25, 14:30:45',
     (TimePrecision.second, DateTimeLength.short, DateTimeAlignment.auto, null):
         '08.06.25, 14:30:45',
     (
@@ -2119,6 +2673,12 @@ final ymdtOptions = {
       TimePrecision.second,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08.06.25, 14:30:45',
+    (
+      TimePrecision.second,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08.06.25, 14:30:45',
     (TimePrecision.second, DateTimeLength.short, null, YearStyle.auto):
@@ -2127,6 +2687,8 @@ final ymdtOptions = {
         '08.06.2025, 14:30:45',
     (TimePrecision.second, DateTimeLength.short, null, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45',
+    (TimePrecision.second, DateTimeLength.short, null, YearStyle.noEra):
+        '08.06.25, 14:30:45',
     (TimePrecision.second, DateTimeLength.short, null, null):
         '08.06.25, 14:30:45',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.auto):
@@ -2135,6 +2697,8 @@ final ymdtOptions = {
         '08.06.2025, 14:30:45',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45',
+    (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.noEra):
+        '08.06.25, 14:30:45',
     (TimePrecision.second, null, DateTimeAlignment.auto, null):
         '08.06.25, 14:30:45',
     (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.auto):
@@ -2143,12 +2707,15 @@ final ymdtOptions = {
         '08.06.2025, 14:30:45',
     (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45',
+    (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.noEra):
+        '08.06.25, 14:30:45',
     (TimePrecision.second, null, DateTimeAlignment.column, null):
         '08.06.25, 14:30:45',
     (TimePrecision.second, null, null, YearStyle.auto): '08.06.25, 14:30:45',
     (TimePrecision.second, null, null, YearStyle.full): '08.06.2025, 14:30:45',
     (TimePrecision.second, null, null, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45',
+    (TimePrecision.second, null, null, YearStyle.noEra): '08.06.25, 14:30:45',
     (TimePrecision.second, null, null, null): '08.06.25, 14:30:45',
     (
       TimePrecision.subsecond1,
@@ -2168,6 +2735,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '8. Juni 2025 n. Chr. um 14:30:45,1',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8. Juni 2025 um 14:30:45,1',
     (
       TimePrecision.subsecond1,
       DateTimeLength.long,
@@ -2196,6 +2769,12 @@ final ymdtOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08. Juni 2025 um 14:30:45,1',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '08. Juni 2025 um 14:30:45,1',
     (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.auto):
@@ -2204,6 +2783,8 @@ final ymdtOptions = {
         '8. Juni 2025 um 14:30:45,1',
     (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.withEra):
         '8. Juni 2025 n. Chr. um 14:30:45,1',
+    (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.noEra):
+        '8. Juni 2025 um 14:30:45,1',
     (TimePrecision.subsecond1, DateTimeLength.long, null, null):
         '8. Juni 2025 um 14:30:45,1',
     (
@@ -2228,6 +2809,12 @@ final ymdtOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '08.06.2025, 14:30:45,1',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '08.06.2025, 14:30:45,1',
     (
@@ -2252,6 +2839,12 @@ final ymdtOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08.06.2025, 14:30:45,1',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08.06.2025, 14:30:45,1',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.auto):
@@ -2260,6 +2853,8 @@ final ymdtOptions = {
         '08.06.2025, 14:30:45,1',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45,1',
+    (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.noEra):
+        '08.06.2025, 14:30:45,1',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, null):
         '08.06.2025, 14:30:45,1',
     (
@@ -2284,6 +2879,12 @@ final ymdtOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '08.06.25, 14:30:45,1',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '08.06.25, 14:30:45,1',
     (
@@ -2308,6 +2909,12 @@ final ymdtOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08.06.25, 14:30:45,1',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08.06.25, 14:30:45,1',
     (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.auto):
@@ -2316,6 +2923,8 @@ final ymdtOptions = {
         '08.06.2025, 14:30:45,1',
     (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45,1',
+    (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.noEra):
+        '08.06.25, 14:30:45,1',
     (TimePrecision.subsecond1, DateTimeLength.short, null, null):
         '08.06.25, 14:30:45,1',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.auto):
@@ -2324,6 +2933,8 @@ final ymdtOptions = {
         '08.06.2025, 14:30:45,1',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45,1',
+    (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.noEra):
+        '08.06.25, 14:30:45,1',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, null):
         '08.06.25, 14:30:45,1',
     (TimePrecision.subsecond1, null, DateTimeAlignment.column, YearStyle.auto):
@@ -2336,6 +2947,8 @@ final ymdtOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08.06.2025 n. Chr., 14:30:45,1',
+    (TimePrecision.subsecond1, null, DateTimeAlignment.column, YearStyle.noEra):
+        '08.06.25, 14:30:45,1',
     (TimePrecision.subsecond1, null, DateTimeAlignment.column, null):
         '08.06.25, 14:30:45,1',
     (TimePrecision.subsecond1, null, null, YearStyle.auto):
@@ -2344,6 +2957,8 @@ final ymdtOptions = {
         '08.06.2025, 14:30:45,1',
     (TimePrecision.subsecond1, null, null, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45,1',
+    (TimePrecision.subsecond1, null, null, YearStyle.noEra):
+        '08.06.25, 14:30:45,1',
     (TimePrecision.subsecond1, null, null, null): '08.06.25, 14:30:45,1',
     (
       TimePrecision.subsecond2,
@@ -2363,6 +2978,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '8. Juni 2025 n. Chr. um 14:30:45,12',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8. Juni 2025 um 14:30:45,12',
     (
       TimePrecision.subsecond2,
       DateTimeLength.long,
@@ -2391,6 +3012,12 @@ final ymdtOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08. Juni 2025 um 14:30:45,12',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '08. Juni 2025 um 14:30:45,12',
     (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.auto):
@@ -2399,6 +3026,8 @@ final ymdtOptions = {
         '8. Juni 2025 um 14:30:45,12',
     (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.withEra):
         '8. Juni 2025 n. Chr. um 14:30:45,12',
+    (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.noEra):
+        '8. Juni 2025 um 14:30:45,12',
     (TimePrecision.subsecond2, DateTimeLength.long, null, null):
         '8. Juni 2025 um 14:30:45,12',
     (
@@ -2423,6 +3052,12 @@ final ymdtOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '08.06.2025, 14:30:45,12',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '08.06.2025, 14:30:45,12',
     (
@@ -2447,6 +3082,12 @@ final ymdtOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08.06.2025, 14:30:45,12',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08.06.2025, 14:30:45,12',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.auto):
@@ -2455,6 +3096,8 @@ final ymdtOptions = {
         '08.06.2025, 14:30:45,12',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45,12',
+    (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.noEra):
+        '08.06.2025, 14:30:45,12',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, null):
         '08.06.2025, 14:30:45,12',
     (
@@ -2479,6 +3122,12 @@ final ymdtOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '08.06.25, 14:30:45,12',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '08.06.25, 14:30:45,12',
     (
@@ -2503,6 +3152,12 @@ final ymdtOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08.06.25, 14:30:45,12',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08.06.25, 14:30:45,12',
     (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.auto):
@@ -2511,6 +3166,8 @@ final ymdtOptions = {
         '08.06.2025, 14:30:45,12',
     (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45,12',
+    (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.noEra):
+        '08.06.25, 14:30:45,12',
     (TimePrecision.subsecond2, DateTimeLength.short, null, null):
         '08.06.25, 14:30:45,12',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.auto):
@@ -2519,6 +3176,8 @@ final ymdtOptions = {
         '08.06.2025, 14:30:45,12',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45,12',
+    (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.noEra):
+        '08.06.25, 14:30:45,12',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, null):
         '08.06.25, 14:30:45,12',
     (TimePrecision.subsecond2, null, DateTimeAlignment.column, YearStyle.auto):
@@ -2531,6 +3190,8 @@ final ymdtOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08.06.2025 n. Chr., 14:30:45,12',
+    (TimePrecision.subsecond2, null, DateTimeAlignment.column, YearStyle.noEra):
+        '08.06.25, 14:30:45,12',
     (TimePrecision.subsecond2, null, DateTimeAlignment.column, null):
         '08.06.25, 14:30:45,12',
     (TimePrecision.subsecond2, null, null, YearStyle.auto):
@@ -2539,6 +3200,8 @@ final ymdtOptions = {
         '08.06.2025, 14:30:45,12',
     (TimePrecision.subsecond2, null, null, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45,12',
+    (TimePrecision.subsecond2, null, null, YearStyle.noEra):
+        '08.06.25, 14:30:45,12',
     (TimePrecision.subsecond2, null, null, null): '08.06.25, 14:30:45,12',
     (
       TimePrecision.subsecond3,
@@ -2558,6 +3221,12 @@ final ymdtOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '8. Juni 2025 n. Chr. um 14:30:45,123',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '8. Juni 2025 um 14:30:45,123',
     (
       TimePrecision.subsecond3,
       DateTimeLength.long,
@@ -2586,6 +3255,12 @@ final ymdtOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08. Juni 2025 um 14:30:45,123',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '08. Juni 2025 um 14:30:45,123',
     (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.auto):
@@ -2594,6 +3269,8 @@ final ymdtOptions = {
         '8. Juni 2025 um 14:30:45,123',
     (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.withEra):
         '8. Juni 2025 n. Chr. um 14:30:45,123',
+    (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.noEra):
+        '8. Juni 2025 um 14:30:45,123',
     (TimePrecision.subsecond3, DateTimeLength.long, null, null):
         '8. Juni 2025 um 14:30:45,123',
     (
@@ -2618,6 +3295,12 @@ final ymdtOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '08.06.2025, 14:30:45,123',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '08.06.2025, 14:30:45,123',
     (
@@ -2642,6 +3325,12 @@ final ymdtOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08.06.2025, 14:30:45,123',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '08.06.2025, 14:30:45,123',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.auto):
@@ -2650,6 +3339,8 @@ final ymdtOptions = {
         '08.06.2025, 14:30:45,123',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45,123',
+    (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.noEra):
+        '08.06.2025, 14:30:45,123',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, null):
         '08.06.2025, 14:30:45,123',
     (
@@ -2674,6 +3365,12 @@ final ymdtOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '08.06.25, 14:30:45,123',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '08.06.25, 14:30:45,123',
     (
@@ -2698,6 +3395,12 @@ final ymdtOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '08.06.25, 14:30:45,123',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '08.06.25, 14:30:45,123',
     (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.auto):
@@ -2706,6 +3409,8 @@ final ymdtOptions = {
         '08.06.2025, 14:30:45,123',
     (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45,123',
+    (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.noEra):
+        '08.06.25, 14:30:45,123',
     (TimePrecision.subsecond3, DateTimeLength.short, null, null):
         '08.06.25, 14:30:45,123',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.auto):
@@ -2714,6 +3419,8 @@ final ymdtOptions = {
         '08.06.2025, 14:30:45,123',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45,123',
+    (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.noEra):
+        '08.06.25, 14:30:45,123',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, null):
         '08.06.25, 14:30:45,123',
     (TimePrecision.subsecond3, null, DateTimeAlignment.column, YearStyle.auto):
@@ -2726,6 +3433,8 @@ final ymdtOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '08.06.2025 n. Chr., 14:30:45,123',
+    (TimePrecision.subsecond3, null, DateTimeAlignment.column, YearStyle.noEra):
+        '08.06.25, 14:30:45,123',
     (TimePrecision.subsecond3, null, DateTimeAlignment.column, null):
         '08.06.25, 14:30:45,123',
     (TimePrecision.subsecond3, null, null, YearStyle.auto):
@@ -2734,6 +3443,8 @@ final ymdtOptions = {
         '08.06.2025, 14:30:45,123',
     (TimePrecision.subsecond3, null, null, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45,123',
+    (TimePrecision.subsecond3, null, null, YearStyle.noEra):
+        '08.06.25, 14:30:45,123',
     (TimePrecision.subsecond3, null, null, null): '08.06.25, 14:30:45,123',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.auto):
         '8. Juni 2025 um 14:30:45',
@@ -2741,6 +3452,8 @@ final ymdtOptions = {
         '8. Juni 2025 um 14:30:45',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.withEra):
         '8. Juni 2025 n. Chr. um 14:30:45',
+    (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.noEra):
+        '8. Juni 2025 um 14:30:45',
     (null, DateTimeLength.long, DateTimeAlignment.auto, null):
         '8. Juni 2025 um 14:30:45',
     (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.auto):
@@ -2749,6 +3462,8 @@ final ymdtOptions = {
         '08. Juni 2025 um 14:30:45',
     (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.withEra):
         '08. Juni 2025 n. Chr. um 14:30:45',
+    (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.noEra):
+        '08. Juni 2025 um 14:30:45',
     (null, DateTimeLength.long, DateTimeAlignment.column, null):
         '08. Juni 2025 um 14:30:45',
     (null, DateTimeLength.long, null, YearStyle.auto):
@@ -2757,6 +3472,8 @@ final ymdtOptions = {
         '8. Juni 2025 um 14:30:45',
     (null, DateTimeLength.long, null, YearStyle.withEra):
         '8. Juni 2025 n. Chr. um 14:30:45',
+    (null, DateTimeLength.long, null, YearStyle.noEra):
+        '8. Juni 2025 um 14:30:45',
     (null, DateTimeLength.long, null, null): '8. Juni 2025 um 14:30:45',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.auto):
         '08.06.2025, 14:30:45',
@@ -2764,6 +3481,8 @@ final ymdtOptions = {
         '08.06.2025, 14:30:45',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45',
+    (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.noEra):
+        '08.06.2025, 14:30:45',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, null):
         '08.06.2025, 14:30:45',
     (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.auto):
@@ -2772,12 +3491,16 @@ final ymdtOptions = {
         '08.06.2025, 14:30:45',
     (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45',
+    (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.noEra):
+        '08.06.2025, 14:30:45',
     (null, DateTimeLength.medium, DateTimeAlignment.column, null):
         '08.06.2025, 14:30:45',
     (null, DateTimeLength.medium, null, YearStyle.auto): '08.06.2025, 14:30:45',
     (null, DateTimeLength.medium, null, YearStyle.full): '08.06.2025, 14:30:45',
     (null, DateTimeLength.medium, null, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45',
+    (null, DateTimeLength.medium, null, YearStyle.noEra):
+        '08.06.2025, 14:30:45',
     (null, DateTimeLength.medium, null, null): '08.06.2025, 14:30:45',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.auto):
         '08.06.25, 14:30:45',
@@ -2785,6 +3508,8 @@ final ymdtOptions = {
         '08.06.2025, 14:30:45',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45',
+    (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.noEra):
+        '08.06.25, 14:30:45',
     (null, DateTimeLength.short, DateTimeAlignment.auto, null):
         '08.06.25, 14:30:45',
     (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.auto):
@@ -2793,18 +3518,22 @@ final ymdtOptions = {
         '08.06.2025, 14:30:45',
     (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45',
+    (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.noEra):
+        '08.06.25, 14:30:45',
     (null, DateTimeLength.short, DateTimeAlignment.column, null):
         '08.06.25, 14:30:45',
     (null, DateTimeLength.short, null, YearStyle.auto): '08.06.25, 14:30:45',
     (null, DateTimeLength.short, null, YearStyle.full): '08.06.2025, 14:30:45',
     (null, DateTimeLength.short, null, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45',
+    (null, DateTimeLength.short, null, YearStyle.noEra): '08.06.25, 14:30:45',
     (null, DateTimeLength.short, null, null): '08.06.25, 14:30:45',
     (null, null, DateTimeAlignment.auto, YearStyle.auto): '08.06.25, 14:30:45',
     (null, null, DateTimeAlignment.auto, YearStyle.full):
         '08.06.2025, 14:30:45',
     (null, null, DateTimeAlignment.auto, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45',
+    (null, null, DateTimeAlignment.auto, YearStyle.noEra): '08.06.25, 14:30:45',
     (null, null, DateTimeAlignment.auto, null): '08.06.25, 14:30:45',
     (null, null, DateTimeAlignment.column, YearStyle.auto):
         '08.06.25, 14:30:45',
@@ -2812,10 +3541,13 @@ final ymdtOptions = {
         '08.06.2025, 14:30:45',
     (null, null, DateTimeAlignment.column, YearStyle.withEra):
         '08.06.2025 n. Chr., 14:30:45',
+    (null, null, DateTimeAlignment.column, YearStyle.noEra):
+        '08.06.25, 14:30:45',
     (null, null, DateTimeAlignment.column, null): '08.06.25, 14:30:45',
     (null, null, null, YearStyle.auto): '08.06.25, 14:30:45',
     (null, null, null, YearStyle.full): '08.06.2025, 14:30:45',
     (null, null, null, YearStyle.withEra): '08.06.2025 n. Chr., 14:30:45',
+    (null, null, null, YearStyle.noEra): '08.06.25, 14:30:45',
     (null, null, null, null): '08.06.25, 14:30:45',
   },
 };

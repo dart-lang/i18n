@@ -27,6 +27,12 @@ final tOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '2 PM',
+    (
+      TimePrecision.hour,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '2 PM',
     (TimePrecision.hour, DateTimeLength.long, DateTimeAlignment.auto, null):
         '2 PM',
     (
@@ -47,11 +53,18 @@ final tOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '02 PM',
+    (
+      TimePrecision.hour,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '02 PM',
     (TimePrecision.hour, DateTimeLength.long, DateTimeAlignment.column, null):
         '02 PM',
     (TimePrecision.hour, DateTimeLength.long, null, YearStyle.auto): '2 PM',
     (TimePrecision.hour, DateTimeLength.long, null, YearStyle.full): '2 PM',
     (TimePrecision.hour, DateTimeLength.long, null, YearStyle.withEra): '2 PM',
+    (TimePrecision.hour, DateTimeLength.long, null, YearStyle.noEra): '2 PM',
     (TimePrecision.hour, DateTimeLength.long, null, null): '2 PM',
     (
       TimePrecision.hour,
@@ -70,6 +83,12 @@ final tOptions = {
       DateTimeLength.medium,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '2 PM',
+    (
+      TimePrecision.hour,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '2 PM',
     (TimePrecision.hour, DateTimeLength.medium, DateTimeAlignment.auto, null):
         '2 PM',
@@ -91,12 +110,19 @@ final tOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '02 PM',
+    (
+      TimePrecision.hour,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '02 PM',
     (TimePrecision.hour, DateTimeLength.medium, DateTimeAlignment.column, null):
         '02 PM',
     (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.auto): '2 PM',
     (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.full): '2 PM',
     (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.withEra):
         '2 PM',
+    (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.noEra): '2 PM',
     (TimePrecision.hour, DateTimeLength.medium, null, null): '2 PM',
     (
       TimePrecision.hour,
@@ -115,6 +141,12 @@ final tOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '2 PM',
+    (
+      TimePrecision.hour,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '2 PM',
     (TimePrecision.hour, DateTimeLength.short, DateTimeAlignment.auto, null):
         '2 PM',
@@ -136,16 +168,24 @@ final tOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '02 PM',
+    (
+      TimePrecision.hour,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '02 PM',
     (TimePrecision.hour, DateTimeLength.short, DateTimeAlignment.column, null):
         '02 PM',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.auto): '2 PM',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.full): '2 PM',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.withEra): '2 PM',
+    (TimePrecision.hour, DateTimeLength.short, null, YearStyle.noEra): '2 PM',
     (TimePrecision.hour, DateTimeLength.short, null, null): '2 PM',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.auto): '2 PM',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.full): '2 PM',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.withEra):
         '2 PM',
+    (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.noEra): '2 PM',
     (TimePrecision.hour, null, DateTimeAlignment.auto, null): '2 PM',
     (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.auto):
         '02 PM',
@@ -153,10 +193,13 @@ final tOptions = {
         '02 PM',
     (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.withEra):
         '02 PM',
+    (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.noEra):
+        '02 PM',
     (TimePrecision.hour, null, DateTimeAlignment.column, null): '02 PM',
     (TimePrecision.hour, null, null, YearStyle.auto): '2 PM',
     (TimePrecision.hour, null, null, YearStyle.full): '2 PM',
     (TimePrecision.hour, null, null, YearStyle.withEra): '2 PM',
+    (TimePrecision.hour, null, null, YearStyle.noEra): '2 PM',
     (TimePrecision.hour, null, null, null): '2 PM',
     (
       TimePrecision.minute,
@@ -175,6 +218,12 @@ final tOptions = {
       DateTimeLength.long,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '2:30 PM',
+    (
+      TimePrecision.minute,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '2:30 PM',
     (TimePrecision.minute, DateTimeLength.long, DateTimeAlignment.auto, null):
         '2:30 PM',
@@ -196,6 +245,12 @@ final tOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '02:30 PM',
+    (
+      TimePrecision.minute,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '02:30 PM',
     (TimePrecision.minute, DateTimeLength.long, DateTimeAlignment.column, null):
         '02:30 PM',
     (TimePrecision.minute, DateTimeLength.long, null, YearStyle.auto):
@@ -203,6 +258,8 @@ final tOptions = {
     (TimePrecision.minute, DateTimeLength.long, null, YearStyle.full):
         '2:30 PM',
     (TimePrecision.minute, DateTimeLength.long, null, YearStyle.withEra):
+        '2:30 PM',
+    (TimePrecision.minute, DateTimeLength.long, null, YearStyle.noEra):
         '2:30 PM',
     (TimePrecision.minute, DateTimeLength.long, null, null): '2:30 PM',
     (
@@ -222,6 +279,12 @@ final tOptions = {
       DateTimeLength.medium,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '2:30 PM',
+    (
+      TimePrecision.minute,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '2:30 PM',
     (TimePrecision.minute, DateTimeLength.medium, DateTimeAlignment.auto, null):
         '2:30 PM',
@@ -247,6 +310,12 @@ final tOptions = {
       TimePrecision.minute,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '02:30 PM',
+    (
+      TimePrecision.minute,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '02:30 PM',
     (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.auto):
@@ -254,6 +323,8 @@ final tOptions = {
     (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.full):
         '2:30 PM',
     (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.withEra):
+        '2:30 PM',
+    (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.noEra):
         '2:30 PM',
     (TimePrecision.minute, DateTimeLength.medium, null, null): '2:30 PM',
     (
@@ -273,6 +344,12 @@ final tOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '2:30 PM',
+    (
+      TimePrecision.minute,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '2:30 PM',
     (TimePrecision.minute, DateTimeLength.short, DateTimeAlignment.auto, null):
         '2:30 PM',
@@ -298,6 +375,12 @@ final tOptions = {
       TimePrecision.minute,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '02:30 PM',
+    (
+      TimePrecision.minute,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '02:30 PM',
     (TimePrecision.minute, DateTimeLength.short, null, YearStyle.auto):
@@ -306,12 +389,16 @@ final tOptions = {
         '2:30 PM',
     (TimePrecision.minute, DateTimeLength.short, null, YearStyle.withEra):
         '2:30 PM',
+    (TimePrecision.minute, DateTimeLength.short, null, YearStyle.noEra):
+        '2:30 PM',
     (TimePrecision.minute, DateTimeLength.short, null, null): '2:30 PM',
     (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.auto):
         '2:30 PM',
     (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.full):
         '2:30 PM',
     (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '2:30 PM',
+    (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.noEra):
         '2:30 PM',
     (TimePrecision.minute, null, DateTimeAlignment.auto, null): '2:30 PM',
     (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.auto):
@@ -320,10 +407,13 @@ final tOptions = {
         '02:30 PM',
     (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.withEra):
         '02:30 PM',
+    (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.noEra):
+        '02:30 PM',
     (TimePrecision.minute, null, DateTimeAlignment.column, null): '02:30 PM',
     (TimePrecision.minute, null, null, YearStyle.auto): '2:30 PM',
     (TimePrecision.minute, null, null, YearStyle.full): '2:30 PM',
     (TimePrecision.minute, null, null, YearStyle.withEra): '2:30 PM',
+    (TimePrecision.minute, null, null, YearStyle.noEra): '2:30 PM',
     (TimePrecision.minute, null, null, null): '2:30 PM',
     (
       TimePrecision.minuteOptional,
@@ -347,6 +437,12 @@ final tOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '2:30 PM',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): '2:30 PM',
     (
@@ -371,6 +467,12 @@ final tOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '02:30 PM',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '02:30 PM',
     (TimePrecision.minuteOptional, DateTimeLength.long, null, YearStyle.auto):
@@ -383,6 +485,8 @@ final tOptions = {
       null,
       YearStyle.withEra,
     ): '2:30 PM',
+    (TimePrecision.minuteOptional, DateTimeLength.long, null, YearStyle.noEra):
+        '2:30 PM',
     (TimePrecision.minuteOptional, DateTimeLength.long, null, null): '2:30 PM',
     (
       TimePrecision.minuteOptional,
@@ -406,6 +510,12 @@ final tOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '2:30 PM',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '2:30 PM',
     (
@@ -430,6 +540,12 @@ final tOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '02:30 PM',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '02:30 PM',
     (TimePrecision.minuteOptional, DateTimeLength.medium, null, YearStyle.auto):
@@ -441,6 +557,12 @@ final tOptions = {
       DateTimeLength.medium,
       null,
       YearStyle.withEra,
+    ): '2:30 PM',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      null,
+      YearStyle.noEra,
     ): '2:30 PM',
     (TimePrecision.minuteOptional, DateTimeLength.medium, null, null):
         '2:30 PM',
@@ -466,6 +588,12 @@ final tOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '2:30 PM',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '2:30 PM',
     (
@@ -490,6 +618,12 @@ final tOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '02:30 PM',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '02:30 PM',
     (TimePrecision.minuteOptional, DateTimeLength.short, null, YearStyle.auto):
@@ -502,6 +636,8 @@ final tOptions = {
       null,
       YearStyle.withEra,
     ): '2:30 PM',
+    (TimePrecision.minuteOptional, DateTimeLength.short, null, YearStyle.noEra):
+        '2:30 PM',
     (TimePrecision.minuteOptional, DateTimeLength.short, null, null): '2:30 PM',
     (
       TimePrecision.minuteOptional,
@@ -520,6 +656,12 @@ final tOptions = {
       null,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '2:30 PM',
+    (
+      TimePrecision.minuteOptional,
+      null,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '2:30 PM',
     (TimePrecision.minuteOptional, null, DateTimeAlignment.auto, null):
         '2:30 PM',
@@ -541,11 +683,18 @@ final tOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '02:30 PM',
+    (
+      TimePrecision.minuteOptional,
+      null,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '02:30 PM',
     (TimePrecision.minuteOptional, null, DateTimeAlignment.column, null):
         '02:30 PM',
     (TimePrecision.minuteOptional, null, null, YearStyle.auto): '2:30 PM',
     (TimePrecision.minuteOptional, null, null, YearStyle.full): '2:30 PM',
     (TimePrecision.minuteOptional, null, null, YearStyle.withEra): '2:30 PM',
+    (TimePrecision.minuteOptional, null, null, YearStyle.noEra): '2:30 PM',
     (TimePrecision.minuteOptional, null, null, null): '2:30 PM',
     (
       TimePrecision.second,
@@ -564,6 +713,12 @@ final tOptions = {
       DateTimeLength.long,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '2:30:45 PM',
+    (
+      TimePrecision.second,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '2:30:45 PM',
     (TimePrecision.second, DateTimeLength.long, DateTimeAlignment.auto, null):
         '2:30:45 PM',
@@ -585,6 +740,12 @@ final tOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '02:30:45 PM',
+    (
+      TimePrecision.second,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '02:30:45 PM',
     (TimePrecision.second, DateTimeLength.long, DateTimeAlignment.column, null):
         '02:30:45 PM',
     (TimePrecision.second, DateTimeLength.long, null, YearStyle.auto):
@@ -592,6 +753,8 @@ final tOptions = {
     (TimePrecision.second, DateTimeLength.long, null, YearStyle.full):
         '2:30:45 PM',
     (TimePrecision.second, DateTimeLength.long, null, YearStyle.withEra):
+        '2:30:45 PM',
+    (TimePrecision.second, DateTimeLength.long, null, YearStyle.noEra):
         '2:30:45 PM',
     (TimePrecision.second, DateTimeLength.long, null, null): '2:30:45 PM',
     (
@@ -611,6 +774,12 @@ final tOptions = {
       DateTimeLength.medium,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '2:30:45 PM',
+    (
+      TimePrecision.second,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '2:30:45 PM',
     (TimePrecision.second, DateTimeLength.medium, DateTimeAlignment.auto, null):
         '2:30:45 PM',
@@ -636,6 +805,12 @@ final tOptions = {
       TimePrecision.second,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '02:30:45 PM',
+    (
+      TimePrecision.second,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '02:30:45 PM',
     (TimePrecision.second, DateTimeLength.medium, null, YearStyle.auto):
@@ -643,6 +818,8 @@ final tOptions = {
     (TimePrecision.second, DateTimeLength.medium, null, YearStyle.full):
         '2:30:45 PM',
     (TimePrecision.second, DateTimeLength.medium, null, YearStyle.withEra):
+        '2:30:45 PM',
+    (TimePrecision.second, DateTimeLength.medium, null, YearStyle.noEra):
         '2:30:45 PM',
     (TimePrecision.second, DateTimeLength.medium, null, null): '2:30:45 PM',
     (
@@ -662,6 +839,12 @@ final tOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '2:30:45 PM',
+    (
+      TimePrecision.second,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '2:30:45 PM',
     (TimePrecision.second, DateTimeLength.short, DateTimeAlignment.auto, null):
         '2:30:45 PM',
@@ -687,6 +870,12 @@ final tOptions = {
       TimePrecision.second,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '02:30:45 PM',
+    (
+      TimePrecision.second,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '02:30:45 PM',
     (TimePrecision.second, DateTimeLength.short, null, YearStyle.auto):
@@ -695,12 +884,16 @@ final tOptions = {
         '2:30:45 PM',
     (TimePrecision.second, DateTimeLength.short, null, YearStyle.withEra):
         '2:30:45 PM',
+    (TimePrecision.second, DateTimeLength.short, null, YearStyle.noEra):
+        '2:30:45 PM',
     (TimePrecision.second, DateTimeLength.short, null, null): '2:30:45 PM',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.auto):
         '2:30:45 PM',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.full):
         '2:30:45 PM',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '2:30:45 PM',
+    (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.noEra):
         '2:30:45 PM',
     (TimePrecision.second, null, DateTimeAlignment.auto, null): '2:30:45 PM',
     (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.auto):
@@ -709,10 +902,13 @@ final tOptions = {
         '02:30:45 PM',
     (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.withEra):
         '02:30:45 PM',
+    (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.noEra):
+        '02:30:45 PM',
     (TimePrecision.second, null, DateTimeAlignment.column, null): '02:30:45 PM',
     (TimePrecision.second, null, null, YearStyle.auto): '2:30:45 PM',
     (TimePrecision.second, null, null, YearStyle.full): '2:30:45 PM',
     (TimePrecision.second, null, null, YearStyle.withEra): '2:30:45 PM',
+    (TimePrecision.second, null, null, YearStyle.noEra): '2:30:45 PM',
     (TimePrecision.second, null, null, null): '2:30:45 PM',
     (
       TimePrecision.subsecond1,
@@ -736,6 +932,12 @@ final tOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '2:30:45.1 PM',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): '2:30:45.1 PM',
     (
@@ -760,6 +962,12 @@ final tOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '02:30:45.1 PM',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '02:30:45.1 PM',
     (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.auto):
@@ -767,6 +975,8 @@ final tOptions = {
     (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.full):
         '2:30:45.1 PM',
     (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.withEra):
+        '2:30:45.1 PM',
+    (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.noEra):
         '2:30:45.1 PM',
     (TimePrecision.subsecond1, DateTimeLength.long, null, null): '2:30:45.1 PM',
     (
@@ -791,6 +1001,12 @@ final tOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '2:30:45.1 PM',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '2:30:45.1 PM',
     (
@@ -815,6 +1031,12 @@ final tOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '02:30:45.1 PM',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '02:30:45.1 PM',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.auto):
@@ -822,6 +1044,8 @@ final tOptions = {
     (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.full):
         '2:30:45.1 PM',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.withEra):
+        '2:30:45.1 PM',
+    (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.noEra):
         '2:30:45.1 PM',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, null):
         '2:30:45.1 PM',
@@ -847,6 +1071,12 @@ final tOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '2:30:45.1 PM',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '2:30:45.1 PM',
     (
@@ -871,6 +1101,12 @@ final tOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '02:30:45.1 PM',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '02:30:45.1 PM',
     (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.auto):
@@ -879,6 +1115,8 @@ final tOptions = {
         '2:30:45.1 PM',
     (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.withEra):
         '2:30:45.1 PM',
+    (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.noEra):
+        '2:30:45.1 PM',
     (TimePrecision.subsecond1, DateTimeLength.short, null, null):
         '2:30:45.1 PM',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.auto):
@@ -886,6 +1124,8 @@ final tOptions = {
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.full):
         '2:30:45.1 PM',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '2:30:45.1 PM',
+    (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.noEra):
         '2:30:45.1 PM',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, null):
         '2:30:45.1 PM',
@@ -899,11 +1139,14 @@ final tOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '02:30:45.1 PM',
+    (TimePrecision.subsecond1, null, DateTimeAlignment.column, YearStyle.noEra):
+        '02:30:45.1 PM',
     (TimePrecision.subsecond1, null, DateTimeAlignment.column, null):
         '02:30:45.1 PM',
     (TimePrecision.subsecond1, null, null, YearStyle.auto): '2:30:45.1 PM',
     (TimePrecision.subsecond1, null, null, YearStyle.full): '2:30:45.1 PM',
     (TimePrecision.subsecond1, null, null, YearStyle.withEra): '2:30:45.1 PM',
+    (TimePrecision.subsecond1, null, null, YearStyle.noEra): '2:30:45.1 PM',
     (TimePrecision.subsecond1, null, null, null): '2:30:45.1 PM',
     (
       TimePrecision.subsecond2,
@@ -927,6 +1170,12 @@ final tOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '2:30:45.12 PM',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): '2:30:45.12 PM',
     (
@@ -951,6 +1200,12 @@ final tOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '02:30:45.12 PM',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '02:30:45.12 PM',
     (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.auto):
@@ -958,6 +1213,8 @@ final tOptions = {
     (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.full):
         '2:30:45.12 PM',
     (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.withEra):
+        '2:30:45.12 PM',
+    (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.noEra):
         '2:30:45.12 PM',
     (TimePrecision.subsecond2, DateTimeLength.long, null, null):
         '2:30:45.12 PM',
@@ -983,6 +1240,12 @@ final tOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '2:30:45.12 PM',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '2:30:45.12 PM',
     (
@@ -1007,6 +1270,12 @@ final tOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '02:30:45.12 PM',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '02:30:45.12 PM',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.auto):
@@ -1014,6 +1283,8 @@ final tOptions = {
     (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.full):
         '2:30:45.12 PM',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.withEra):
+        '2:30:45.12 PM',
+    (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.noEra):
         '2:30:45.12 PM',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, null):
         '2:30:45.12 PM',
@@ -1039,6 +1310,12 @@ final tOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '2:30:45.12 PM',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '2:30:45.12 PM',
     (
@@ -1063,6 +1340,12 @@ final tOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '02:30:45.12 PM',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '02:30:45.12 PM',
     (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.auto):
@@ -1071,6 +1354,8 @@ final tOptions = {
         '2:30:45.12 PM',
     (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.withEra):
         '2:30:45.12 PM',
+    (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.noEra):
+        '2:30:45.12 PM',
     (TimePrecision.subsecond2, DateTimeLength.short, null, null):
         '2:30:45.12 PM',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.auto):
@@ -1078,6 +1363,8 @@ final tOptions = {
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.full):
         '2:30:45.12 PM',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '2:30:45.12 PM',
+    (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.noEra):
         '2:30:45.12 PM',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, null):
         '2:30:45.12 PM',
@@ -1091,11 +1378,14 @@ final tOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '02:30:45.12 PM',
+    (TimePrecision.subsecond2, null, DateTimeAlignment.column, YearStyle.noEra):
+        '02:30:45.12 PM',
     (TimePrecision.subsecond2, null, DateTimeAlignment.column, null):
         '02:30:45.12 PM',
     (TimePrecision.subsecond2, null, null, YearStyle.auto): '2:30:45.12 PM',
     (TimePrecision.subsecond2, null, null, YearStyle.full): '2:30:45.12 PM',
     (TimePrecision.subsecond2, null, null, YearStyle.withEra): '2:30:45.12 PM',
+    (TimePrecision.subsecond2, null, null, YearStyle.noEra): '2:30:45.12 PM',
     (TimePrecision.subsecond2, null, null, null): '2:30:45.12 PM',
     (
       TimePrecision.subsecond3,
@@ -1119,6 +1409,12 @@ final tOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '2:30:45.123 PM',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): '2:30:45.123 PM',
     (
@@ -1143,6 +1439,12 @@ final tOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '02:30:45.123 PM',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '02:30:45.123 PM',
     (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.auto):
@@ -1150,6 +1452,8 @@ final tOptions = {
     (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.full):
         '2:30:45.123 PM',
     (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.withEra):
+        '2:30:45.123 PM',
+    (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.noEra):
         '2:30:45.123 PM',
     (TimePrecision.subsecond3, DateTimeLength.long, null, null):
         '2:30:45.123 PM',
@@ -1175,6 +1479,12 @@ final tOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '2:30:45.123 PM',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '2:30:45.123 PM',
     (
@@ -1199,6 +1509,12 @@ final tOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '02:30:45.123 PM',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '02:30:45.123 PM',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.auto):
@@ -1206,6 +1522,8 @@ final tOptions = {
     (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.full):
         '2:30:45.123 PM',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.withEra):
+        '2:30:45.123 PM',
+    (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.noEra):
         '2:30:45.123 PM',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, null):
         '2:30:45.123 PM',
@@ -1231,6 +1549,12 @@ final tOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '2:30:45.123 PM',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '2:30:45.123 PM',
     (
@@ -1255,6 +1579,12 @@ final tOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '02:30:45.123 PM',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '02:30:45.123 PM',
     (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.auto):
@@ -1263,6 +1593,8 @@ final tOptions = {
         '2:30:45.123 PM',
     (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.withEra):
         '2:30:45.123 PM',
+    (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.noEra):
+        '2:30:45.123 PM',
     (TimePrecision.subsecond3, DateTimeLength.short, null, null):
         '2:30:45.123 PM',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.auto):
@@ -1270,6 +1602,8 @@ final tOptions = {
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.full):
         '2:30:45.123 PM',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '2:30:45.123 PM',
+    (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.noEra):
         '2:30:45.123 PM',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, null):
         '2:30:45.123 PM',
@@ -1283,17 +1617,22 @@ final tOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '02:30:45.123 PM',
+    (TimePrecision.subsecond3, null, DateTimeAlignment.column, YearStyle.noEra):
+        '02:30:45.123 PM',
     (TimePrecision.subsecond3, null, DateTimeAlignment.column, null):
         '02:30:45.123 PM',
     (TimePrecision.subsecond3, null, null, YearStyle.auto): '2:30:45.123 PM',
     (TimePrecision.subsecond3, null, null, YearStyle.full): '2:30:45.123 PM',
     (TimePrecision.subsecond3, null, null, YearStyle.withEra): '2:30:45.123 PM',
+    (TimePrecision.subsecond3, null, null, YearStyle.noEra): '2:30:45.123 PM',
     (TimePrecision.subsecond3, null, null, null): '2:30:45.123 PM',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.auto):
         '2:30:45 PM',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.full):
         '2:30:45 PM',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.withEra):
+        '2:30:45 PM',
+    (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.noEra):
         '2:30:45 PM',
     (null, DateTimeLength.long, DateTimeAlignment.auto, null): '2:30:45 PM',
     (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.auto):
@@ -1302,16 +1641,21 @@ final tOptions = {
         '02:30:45 PM',
     (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.withEra):
         '02:30:45 PM',
+    (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.noEra):
+        '02:30:45 PM',
     (null, DateTimeLength.long, DateTimeAlignment.column, null): '02:30:45 PM',
     (null, DateTimeLength.long, null, YearStyle.auto): '2:30:45 PM',
     (null, DateTimeLength.long, null, YearStyle.full): '2:30:45 PM',
     (null, DateTimeLength.long, null, YearStyle.withEra): '2:30:45 PM',
+    (null, DateTimeLength.long, null, YearStyle.noEra): '2:30:45 PM',
     (null, DateTimeLength.long, null, null): '2:30:45 PM',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.auto):
         '2:30:45 PM',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.full):
         '2:30:45 PM',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.withEra):
+        '2:30:45 PM',
+    (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.noEra):
         '2:30:45 PM',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, null): '2:30:45 PM',
     (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.auto):
@@ -1320,17 +1664,22 @@ final tOptions = {
         '02:30:45 PM',
     (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.withEra):
         '02:30:45 PM',
+    (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.noEra):
+        '02:30:45 PM',
     (null, DateTimeLength.medium, DateTimeAlignment.column, null):
         '02:30:45 PM',
     (null, DateTimeLength.medium, null, YearStyle.auto): '2:30:45 PM',
     (null, DateTimeLength.medium, null, YearStyle.full): '2:30:45 PM',
     (null, DateTimeLength.medium, null, YearStyle.withEra): '2:30:45 PM',
+    (null, DateTimeLength.medium, null, YearStyle.noEra): '2:30:45 PM',
     (null, DateTimeLength.medium, null, null): '2:30:45 PM',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.auto):
         '2:30:45 PM',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.full):
         '2:30:45 PM',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.withEra):
+        '2:30:45 PM',
+    (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.noEra):
         '2:30:45 PM',
     (null, DateTimeLength.short, DateTimeAlignment.auto, null): '2:30:45 PM',
     (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.auto):
@@ -1339,22 +1688,28 @@ final tOptions = {
         '02:30:45 PM',
     (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.withEra):
         '02:30:45 PM',
+    (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.noEra):
+        '02:30:45 PM',
     (null, DateTimeLength.short, DateTimeAlignment.column, null): '02:30:45 PM',
     (null, DateTimeLength.short, null, YearStyle.auto): '2:30:45 PM',
     (null, DateTimeLength.short, null, YearStyle.full): '2:30:45 PM',
     (null, DateTimeLength.short, null, YearStyle.withEra): '2:30:45 PM',
+    (null, DateTimeLength.short, null, YearStyle.noEra): '2:30:45 PM',
     (null, DateTimeLength.short, null, null): '2:30:45 PM',
     (null, null, DateTimeAlignment.auto, YearStyle.auto): '2:30:45 PM',
     (null, null, DateTimeAlignment.auto, YearStyle.full): '2:30:45 PM',
     (null, null, DateTimeAlignment.auto, YearStyle.withEra): '2:30:45 PM',
+    (null, null, DateTimeAlignment.auto, YearStyle.noEra): '2:30:45 PM',
     (null, null, DateTimeAlignment.auto, null): '2:30:45 PM',
     (null, null, DateTimeAlignment.column, YearStyle.auto): '02:30:45 PM',
     (null, null, DateTimeAlignment.column, YearStyle.full): '02:30:45 PM',
     (null, null, DateTimeAlignment.column, YearStyle.withEra): '02:30:45 PM',
+    (null, null, DateTimeAlignment.column, YearStyle.noEra): '02:30:45 PM',
     (null, null, DateTimeAlignment.column, null): '02:30:45 PM',
     (null, null, null, YearStyle.auto): '2:30:45 PM',
     (null, null, null, YearStyle.full): '2:30:45 PM',
     (null, null, null, YearStyle.withEra): '2:30:45 PM',
+    (null, null, null, YearStyle.noEra): '2:30:45 PM',
     (null, null, null, null): '2:30:45 PM',
   },
   'de-DE': {
@@ -1376,6 +1731,12 @@ final tOptions = {
       DateTimeAlignment.auto,
       YearStyle.withEra,
     ): '14 Uhr',
+    (
+      TimePrecision.hour,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '14 Uhr',
     (TimePrecision.hour, DateTimeLength.long, DateTimeAlignment.auto, null):
         '14 Uhr',
     (
@@ -1396,12 +1757,19 @@ final tOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '14 Uhr',
+    (
+      TimePrecision.hour,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '14 Uhr',
     (TimePrecision.hour, DateTimeLength.long, DateTimeAlignment.column, null):
         '14 Uhr',
     (TimePrecision.hour, DateTimeLength.long, null, YearStyle.auto): '14 Uhr',
     (TimePrecision.hour, DateTimeLength.long, null, YearStyle.full): '14 Uhr',
     (TimePrecision.hour, DateTimeLength.long, null, YearStyle.withEra):
         '14 Uhr',
+    (TimePrecision.hour, DateTimeLength.long, null, YearStyle.noEra): '14 Uhr',
     (TimePrecision.hour, DateTimeLength.long, null, null): '14 Uhr',
     (
       TimePrecision.hour,
@@ -1420,6 +1788,12 @@ final tOptions = {
       DateTimeLength.medium,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '14 Uhr',
+    (
+      TimePrecision.hour,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '14 Uhr',
     (TimePrecision.hour, DateTimeLength.medium, DateTimeAlignment.auto, null):
         '14 Uhr',
@@ -1441,11 +1815,19 @@ final tOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '14 Uhr',
+    (
+      TimePrecision.hour,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '14 Uhr',
     (TimePrecision.hour, DateTimeLength.medium, DateTimeAlignment.column, null):
         '14 Uhr',
     (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.auto): '14 Uhr',
     (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.full): '14 Uhr',
     (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.withEra):
+        '14 Uhr',
+    (TimePrecision.hour, DateTimeLength.medium, null, YearStyle.noEra):
         '14 Uhr',
     (TimePrecision.hour, DateTimeLength.medium, null, null): '14 Uhr',
     (
@@ -1465,6 +1847,12 @@ final tOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '14 Uhr',
+    (
+      TimePrecision.hour,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '14 Uhr',
     (TimePrecision.hour, DateTimeLength.short, DateTimeAlignment.auto, null):
         '14 Uhr',
@@ -1486,18 +1874,27 @@ final tOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '14 Uhr',
+    (
+      TimePrecision.hour,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '14 Uhr',
     (TimePrecision.hour, DateTimeLength.short, DateTimeAlignment.column, null):
         '14 Uhr',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.auto): '14 Uhr',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.full): '14 Uhr',
     (TimePrecision.hour, DateTimeLength.short, null, YearStyle.withEra):
         '14 Uhr',
+    (TimePrecision.hour, DateTimeLength.short, null, YearStyle.noEra): '14 Uhr',
     (TimePrecision.hour, DateTimeLength.short, null, null): '14 Uhr',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.auto):
         '14 Uhr',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.full):
         '14 Uhr',
     (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '14 Uhr',
+    (TimePrecision.hour, null, DateTimeAlignment.auto, YearStyle.noEra):
         '14 Uhr',
     (TimePrecision.hour, null, DateTimeAlignment.auto, null): '14 Uhr',
     (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.auto):
@@ -1506,10 +1903,13 @@ final tOptions = {
         '14 Uhr',
     (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.withEra):
         '14 Uhr',
+    (TimePrecision.hour, null, DateTimeAlignment.column, YearStyle.noEra):
+        '14 Uhr',
     (TimePrecision.hour, null, DateTimeAlignment.column, null): '14 Uhr',
     (TimePrecision.hour, null, null, YearStyle.auto): '14 Uhr',
     (TimePrecision.hour, null, null, YearStyle.full): '14 Uhr',
     (TimePrecision.hour, null, null, YearStyle.withEra): '14 Uhr',
+    (TimePrecision.hour, null, null, YearStyle.noEra): '14 Uhr',
     (TimePrecision.hour, null, null, null): '14 Uhr',
     (
       TimePrecision.minute,
@@ -1528,6 +1928,12 @@ final tOptions = {
       DateTimeLength.long,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '14:30',
+    (
+      TimePrecision.minute,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '14:30',
     (TimePrecision.minute, DateTimeLength.long, DateTimeAlignment.auto, null):
         '14:30',
@@ -1549,12 +1955,19 @@ final tOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '14:30',
+    (
+      TimePrecision.minute,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '14:30',
     (TimePrecision.minute, DateTimeLength.long, DateTimeAlignment.column, null):
         '14:30',
     (TimePrecision.minute, DateTimeLength.long, null, YearStyle.auto): '14:30',
     (TimePrecision.minute, DateTimeLength.long, null, YearStyle.full): '14:30',
     (TimePrecision.minute, DateTimeLength.long, null, YearStyle.withEra):
         '14:30',
+    (TimePrecision.minute, DateTimeLength.long, null, YearStyle.noEra): '14:30',
     (TimePrecision.minute, DateTimeLength.long, null, null): '14:30',
     (
       TimePrecision.minute,
@@ -1573,6 +1986,12 @@ final tOptions = {
       DateTimeLength.medium,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '14:30',
+    (
+      TimePrecision.minute,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '14:30',
     (TimePrecision.minute, DateTimeLength.medium, DateTimeAlignment.auto, null):
         '14:30',
@@ -1598,6 +2017,12 @@ final tOptions = {
       TimePrecision.minute,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '14:30',
+    (
+      TimePrecision.minute,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '14:30',
     (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.auto):
@@ -1605,6 +2030,8 @@ final tOptions = {
     (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.full):
         '14:30',
     (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.withEra):
+        '14:30',
+    (TimePrecision.minute, DateTimeLength.medium, null, YearStyle.noEra):
         '14:30',
     (TimePrecision.minute, DateTimeLength.medium, null, null): '14:30',
     (
@@ -1624,6 +2051,12 @@ final tOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '14:30',
+    (
+      TimePrecision.minute,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '14:30',
     (TimePrecision.minute, DateTimeLength.short, DateTimeAlignment.auto, null):
         '14:30',
@@ -1649,11 +2082,19 @@ final tOptions = {
       TimePrecision.minute,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '14:30',
+    (
+      TimePrecision.minute,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '14:30',
     (TimePrecision.minute, DateTimeLength.short, null, YearStyle.auto): '14:30',
     (TimePrecision.minute, DateTimeLength.short, null, YearStyle.full): '14:30',
     (TimePrecision.minute, DateTimeLength.short, null, YearStyle.withEra):
+        '14:30',
+    (TimePrecision.minute, DateTimeLength.short, null, YearStyle.noEra):
         '14:30',
     (TimePrecision.minute, DateTimeLength.short, null, null): '14:30',
     (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.auto):
@@ -1662,6 +2103,8 @@ final tOptions = {
         '14:30',
     (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.withEra):
         '14:30',
+    (TimePrecision.minute, null, DateTimeAlignment.auto, YearStyle.noEra):
+        '14:30',
     (TimePrecision.minute, null, DateTimeAlignment.auto, null): '14:30',
     (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.auto):
         '14:30',
@@ -1669,10 +2112,13 @@ final tOptions = {
         '14:30',
     (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.withEra):
         '14:30',
+    (TimePrecision.minute, null, DateTimeAlignment.column, YearStyle.noEra):
+        '14:30',
     (TimePrecision.minute, null, DateTimeAlignment.column, null): '14:30',
     (TimePrecision.minute, null, null, YearStyle.auto): '14:30',
     (TimePrecision.minute, null, null, YearStyle.full): '14:30',
     (TimePrecision.minute, null, null, YearStyle.withEra): '14:30',
+    (TimePrecision.minute, null, null, YearStyle.noEra): '14:30',
     (TimePrecision.minute, null, null, null): '14:30',
     (
       TimePrecision.minuteOptional,
@@ -1696,6 +2142,12 @@ final tOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '14:30',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): '14:30',
     (
@@ -1720,6 +2172,12 @@ final tOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '14:30',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '14:30',
     (TimePrecision.minuteOptional, DateTimeLength.long, null, YearStyle.auto):
@@ -1732,6 +2190,8 @@ final tOptions = {
       null,
       YearStyle.withEra,
     ): '14:30',
+    (TimePrecision.minuteOptional, DateTimeLength.long, null, YearStyle.noEra):
+        '14:30',
     (TimePrecision.minuteOptional, DateTimeLength.long, null, null): '14:30',
     (
       TimePrecision.minuteOptional,
@@ -1755,6 +2215,12 @@ final tOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '14:30',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '14:30',
     (
@@ -1779,6 +2245,12 @@ final tOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '14:30',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '14:30',
     (TimePrecision.minuteOptional, DateTimeLength.medium, null, YearStyle.auto):
@@ -1790,6 +2262,12 @@ final tOptions = {
       DateTimeLength.medium,
       null,
       YearStyle.withEra,
+    ): '14:30',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.medium,
+      null,
+      YearStyle.noEra,
     ): '14:30',
     (TimePrecision.minuteOptional, DateTimeLength.medium, null, null): '14:30',
     (
@@ -1814,6 +2292,12 @@ final tOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '14:30',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '14:30',
     (
@@ -1838,6 +2322,12 @@ final tOptions = {
       TimePrecision.minuteOptional,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '14:30',
+    (
+      TimePrecision.minuteOptional,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '14:30',
     (TimePrecision.minuteOptional, DateTimeLength.short, null, YearStyle.auto):
@@ -1850,6 +2340,8 @@ final tOptions = {
       null,
       YearStyle.withEra,
     ): '14:30',
+    (TimePrecision.minuteOptional, DateTimeLength.short, null, YearStyle.noEra):
+        '14:30',
     (TimePrecision.minuteOptional, DateTimeLength.short, null, null): '14:30',
     (
       TimePrecision.minuteOptional,
@@ -1868,6 +2360,12 @@ final tOptions = {
       null,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '14:30',
+    (
+      TimePrecision.minuteOptional,
+      null,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '14:30',
     (TimePrecision.minuteOptional, null, DateTimeAlignment.auto, null): '14:30',
     (
@@ -1888,11 +2386,18 @@ final tOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '14:30',
+    (
+      TimePrecision.minuteOptional,
+      null,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '14:30',
     (TimePrecision.minuteOptional, null, DateTimeAlignment.column, null):
         '14:30',
     (TimePrecision.minuteOptional, null, null, YearStyle.auto): '14:30',
     (TimePrecision.minuteOptional, null, null, YearStyle.full): '14:30',
     (TimePrecision.minuteOptional, null, null, YearStyle.withEra): '14:30',
+    (TimePrecision.minuteOptional, null, null, YearStyle.noEra): '14:30',
     (TimePrecision.minuteOptional, null, null, null): '14:30',
     (
       TimePrecision.second,
@@ -1911,6 +2416,12 @@ final tOptions = {
       DateTimeLength.long,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '14:30:45',
+    (
+      TimePrecision.second,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '14:30:45',
     (TimePrecision.second, DateTimeLength.long, DateTimeAlignment.auto, null):
         '14:30:45',
@@ -1932,6 +2443,12 @@ final tOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '14:30:45',
+    (
+      TimePrecision.second,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '14:30:45',
     (TimePrecision.second, DateTimeLength.long, DateTimeAlignment.column, null):
         '14:30:45',
     (TimePrecision.second, DateTimeLength.long, null, YearStyle.auto):
@@ -1939,6 +2456,8 @@ final tOptions = {
     (TimePrecision.second, DateTimeLength.long, null, YearStyle.full):
         '14:30:45',
     (TimePrecision.second, DateTimeLength.long, null, YearStyle.withEra):
+        '14:30:45',
+    (TimePrecision.second, DateTimeLength.long, null, YearStyle.noEra):
         '14:30:45',
     (TimePrecision.second, DateTimeLength.long, null, null): '14:30:45',
     (
@@ -1958,6 +2477,12 @@ final tOptions = {
       DateTimeLength.medium,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '14:30:45',
+    (
+      TimePrecision.second,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '14:30:45',
     (TimePrecision.second, DateTimeLength.medium, DateTimeAlignment.auto, null):
         '14:30:45',
@@ -1983,6 +2508,12 @@ final tOptions = {
       TimePrecision.second,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '14:30:45',
+    (
+      TimePrecision.second,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '14:30:45',
     (TimePrecision.second, DateTimeLength.medium, null, YearStyle.auto):
@@ -1990,6 +2521,8 @@ final tOptions = {
     (TimePrecision.second, DateTimeLength.medium, null, YearStyle.full):
         '14:30:45',
     (TimePrecision.second, DateTimeLength.medium, null, YearStyle.withEra):
+        '14:30:45',
+    (TimePrecision.second, DateTimeLength.medium, null, YearStyle.noEra):
         '14:30:45',
     (TimePrecision.second, DateTimeLength.medium, null, null): '14:30:45',
     (
@@ -2009,6 +2542,12 @@ final tOptions = {
       DateTimeLength.short,
       DateTimeAlignment.auto,
       YearStyle.withEra,
+    ): '14:30:45',
+    (
+      TimePrecision.second,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
+      YearStyle.noEra,
     ): '14:30:45',
     (TimePrecision.second, DateTimeLength.short, DateTimeAlignment.auto, null):
         '14:30:45',
@@ -2034,6 +2573,12 @@ final tOptions = {
       TimePrecision.second,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '14:30:45',
+    (
+      TimePrecision.second,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '14:30:45',
     (TimePrecision.second, DateTimeLength.short, null, YearStyle.auto):
@@ -2042,12 +2587,16 @@ final tOptions = {
         '14:30:45',
     (TimePrecision.second, DateTimeLength.short, null, YearStyle.withEra):
         '14:30:45',
+    (TimePrecision.second, DateTimeLength.short, null, YearStyle.noEra):
+        '14:30:45',
     (TimePrecision.second, DateTimeLength.short, null, null): '14:30:45',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.auto):
         '14:30:45',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.full):
         '14:30:45',
     (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '14:30:45',
+    (TimePrecision.second, null, DateTimeAlignment.auto, YearStyle.noEra):
         '14:30:45',
     (TimePrecision.second, null, DateTimeAlignment.auto, null): '14:30:45',
     (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.auto):
@@ -2056,10 +2605,13 @@ final tOptions = {
         '14:30:45',
     (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.withEra):
         '14:30:45',
+    (TimePrecision.second, null, DateTimeAlignment.column, YearStyle.noEra):
+        '14:30:45',
     (TimePrecision.second, null, DateTimeAlignment.column, null): '14:30:45',
     (TimePrecision.second, null, null, YearStyle.auto): '14:30:45',
     (TimePrecision.second, null, null, YearStyle.full): '14:30:45',
     (TimePrecision.second, null, null, YearStyle.withEra): '14:30:45',
+    (TimePrecision.second, null, null, YearStyle.noEra): '14:30:45',
     (TimePrecision.second, null, null, null): '14:30:45',
     (
       TimePrecision.subsecond1,
@@ -2083,6 +2635,12 @@ final tOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '14:30:45,1',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): '14:30:45,1',
     (
@@ -2107,6 +2665,12 @@ final tOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '14:30:45,1',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '14:30:45,1',
     (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.auto):
@@ -2114,6 +2678,8 @@ final tOptions = {
     (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.full):
         '14:30:45,1',
     (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.withEra):
+        '14:30:45,1',
+    (TimePrecision.subsecond1, DateTimeLength.long, null, YearStyle.noEra):
         '14:30:45,1',
     (TimePrecision.subsecond1, DateTimeLength.long, null, null): '14:30:45,1',
     (
@@ -2138,6 +2704,12 @@ final tOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '14:30:45,1',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '14:30:45,1',
     (
@@ -2162,6 +2734,12 @@ final tOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '14:30:45,1',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '14:30:45,1',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.auto):
@@ -2169,6 +2747,8 @@ final tOptions = {
     (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.full):
         '14:30:45,1',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.withEra):
+        '14:30:45,1',
+    (TimePrecision.subsecond1, DateTimeLength.medium, null, YearStyle.noEra):
         '14:30:45,1',
     (TimePrecision.subsecond1, DateTimeLength.medium, null, null): '14:30:45,1',
     (
@@ -2193,6 +2773,12 @@ final tOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '14:30:45,1',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '14:30:45,1',
     (
@@ -2217,6 +2803,12 @@ final tOptions = {
       TimePrecision.subsecond1,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '14:30:45,1',
+    (
+      TimePrecision.subsecond1,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '14:30:45,1',
     (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.auto):
@@ -2225,12 +2817,16 @@ final tOptions = {
         '14:30:45,1',
     (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.withEra):
         '14:30:45,1',
+    (TimePrecision.subsecond1, DateTimeLength.short, null, YearStyle.noEra):
+        '14:30:45,1',
     (TimePrecision.subsecond1, DateTimeLength.short, null, null): '14:30:45,1',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.auto):
         '14:30:45,1',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.full):
         '14:30:45,1',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '14:30:45,1',
+    (TimePrecision.subsecond1, null, DateTimeAlignment.auto, YearStyle.noEra):
         '14:30:45,1',
     (TimePrecision.subsecond1, null, DateTimeAlignment.auto, null):
         '14:30:45,1',
@@ -2244,11 +2840,14 @@ final tOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '14:30:45,1',
+    (TimePrecision.subsecond1, null, DateTimeAlignment.column, YearStyle.noEra):
+        '14:30:45,1',
     (TimePrecision.subsecond1, null, DateTimeAlignment.column, null):
         '14:30:45,1',
     (TimePrecision.subsecond1, null, null, YearStyle.auto): '14:30:45,1',
     (TimePrecision.subsecond1, null, null, YearStyle.full): '14:30:45,1',
     (TimePrecision.subsecond1, null, null, YearStyle.withEra): '14:30:45,1',
+    (TimePrecision.subsecond1, null, null, YearStyle.noEra): '14:30:45,1',
     (TimePrecision.subsecond1, null, null, null): '14:30:45,1',
     (
       TimePrecision.subsecond2,
@@ -2272,6 +2871,12 @@ final tOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '14:30:45,12',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): '14:30:45,12',
     (
@@ -2296,6 +2901,12 @@ final tOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '14:30:45,12',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '14:30:45,12',
     (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.auto):
@@ -2303,6 +2914,8 @@ final tOptions = {
     (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.full):
         '14:30:45,12',
     (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.withEra):
+        '14:30:45,12',
+    (TimePrecision.subsecond2, DateTimeLength.long, null, YearStyle.noEra):
         '14:30:45,12',
     (TimePrecision.subsecond2, DateTimeLength.long, null, null): '14:30:45,12',
     (
@@ -2327,6 +2940,12 @@ final tOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '14:30:45,12',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '14:30:45,12',
     (
@@ -2351,6 +2970,12 @@ final tOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '14:30:45,12',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '14:30:45,12',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.auto):
@@ -2358,6 +2983,8 @@ final tOptions = {
     (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.full):
         '14:30:45,12',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.withEra):
+        '14:30:45,12',
+    (TimePrecision.subsecond2, DateTimeLength.medium, null, YearStyle.noEra):
         '14:30:45,12',
     (TimePrecision.subsecond2, DateTimeLength.medium, null, null):
         '14:30:45,12',
@@ -2383,6 +3010,12 @@ final tOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '14:30:45,12',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '14:30:45,12',
     (
@@ -2407,6 +3040,12 @@ final tOptions = {
       TimePrecision.subsecond2,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '14:30:45,12',
+    (
+      TimePrecision.subsecond2,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '14:30:45,12',
     (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.auto):
@@ -2415,12 +3054,16 @@ final tOptions = {
         '14:30:45,12',
     (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.withEra):
         '14:30:45,12',
+    (TimePrecision.subsecond2, DateTimeLength.short, null, YearStyle.noEra):
+        '14:30:45,12',
     (TimePrecision.subsecond2, DateTimeLength.short, null, null): '14:30:45,12',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.auto):
         '14:30:45,12',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.full):
         '14:30:45,12',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '14:30:45,12',
+    (TimePrecision.subsecond2, null, DateTimeAlignment.auto, YearStyle.noEra):
         '14:30:45,12',
     (TimePrecision.subsecond2, null, DateTimeAlignment.auto, null):
         '14:30:45,12',
@@ -2434,11 +3077,14 @@ final tOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '14:30:45,12',
+    (TimePrecision.subsecond2, null, DateTimeAlignment.column, YearStyle.noEra):
+        '14:30:45,12',
     (TimePrecision.subsecond2, null, DateTimeAlignment.column, null):
         '14:30:45,12',
     (TimePrecision.subsecond2, null, null, YearStyle.auto): '14:30:45,12',
     (TimePrecision.subsecond2, null, null, YearStyle.full): '14:30:45,12',
     (TimePrecision.subsecond2, null, null, YearStyle.withEra): '14:30:45,12',
+    (TimePrecision.subsecond2, null, null, YearStyle.noEra): '14:30:45,12',
     (TimePrecision.subsecond2, null, null, null): '14:30:45,12',
     (
       TimePrecision.subsecond3,
@@ -2462,6 +3108,12 @@ final tOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.long,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '14:30:45,123',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.long,
+      DateTimeAlignment.auto,
       null,
     ): '14:30:45,123',
     (
@@ -2486,6 +3138,12 @@ final tOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.long,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '14:30:45,123',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.long,
+      DateTimeAlignment.column,
       null,
     ): '14:30:45,123',
     (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.auto):
@@ -2493,6 +3151,8 @@ final tOptions = {
     (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.full):
         '14:30:45,123',
     (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.withEra):
+        '14:30:45,123',
+    (TimePrecision.subsecond3, DateTimeLength.long, null, YearStyle.noEra):
         '14:30:45,123',
     (TimePrecision.subsecond3, DateTimeLength.long, null, null): '14:30:45,123',
     (
@@ -2517,6 +3177,12 @@ final tOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.medium,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '14:30:45,123',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.medium,
+      DateTimeAlignment.auto,
       null,
     ): '14:30:45,123',
     (
@@ -2541,6 +3207,12 @@ final tOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.medium,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '14:30:45,123',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.medium,
+      DateTimeAlignment.column,
       null,
     ): '14:30:45,123',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.auto):
@@ -2548,6 +3220,8 @@ final tOptions = {
     (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.full):
         '14:30:45,123',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.withEra):
+        '14:30:45,123',
+    (TimePrecision.subsecond3, DateTimeLength.medium, null, YearStyle.noEra):
         '14:30:45,123',
     (TimePrecision.subsecond3, DateTimeLength.medium, null, null):
         '14:30:45,123',
@@ -2573,6 +3247,12 @@ final tOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.short,
       DateTimeAlignment.auto,
+      YearStyle.noEra,
+    ): '14:30:45,123',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.short,
+      DateTimeAlignment.auto,
       null,
     ): '14:30:45,123',
     (
@@ -2597,6 +3277,12 @@ final tOptions = {
       TimePrecision.subsecond3,
       DateTimeLength.short,
       DateTimeAlignment.column,
+      YearStyle.noEra,
+    ): '14:30:45,123',
+    (
+      TimePrecision.subsecond3,
+      DateTimeLength.short,
+      DateTimeAlignment.column,
       null,
     ): '14:30:45,123',
     (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.auto):
@@ -2605,6 +3291,8 @@ final tOptions = {
         '14:30:45,123',
     (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.withEra):
         '14:30:45,123',
+    (TimePrecision.subsecond3, DateTimeLength.short, null, YearStyle.noEra):
+        '14:30:45,123',
     (TimePrecision.subsecond3, DateTimeLength.short, null, null):
         '14:30:45,123',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.auto):
@@ -2612,6 +3300,8 @@ final tOptions = {
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.full):
         '14:30:45,123',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.withEra):
+        '14:30:45,123',
+    (TimePrecision.subsecond3, null, DateTimeAlignment.auto, YearStyle.noEra):
         '14:30:45,123',
     (TimePrecision.subsecond3, null, DateTimeAlignment.auto, null):
         '14:30:45,123',
@@ -2625,17 +3315,22 @@ final tOptions = {
       DateTimeAlignment.column,
       YearStyle.withEra,
     ): '14:30:45,123',
+    (TimePrecision.subsecond3, null, DateTimeAlignment.column, YearStyle.noEra):
+        '14:30:45,123',
     (TimePrecision.subsecond3, null, DateTimeAlignment.column, null):
         '14:30:45,123',
     (TimePrecision.subsecond3, null, null, YearStyle.auto): '14:30:45,123',
     (TimePrecision.subsecond3, null, null, YearStyle.full): '14:30:45,123',
     (TimePrecision.subsecond3, null, null, YearStyle.withEra): '14:30:45,123',
+    (TimePrecision.subsecond3, null, null, YearStyle.noEra): '14:30:45,123',
     (TimePrecision.subsecond3, null, null, null): '14:30:45,123',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.auto):
         '14:30:45',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.full):
         '14:30:45',
     (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.withEra):
+        '14:30:45',
+    (null, DateTimeLength.long, DateTimeAlignment.auto, YearStyle.noEra):
         '14:30:45',
     (null, DateTimeLength.long, DateTimeAlignment.auto, null): '14:30:45',
     (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.auto):
@@ -2644,16 +3339,21 @@ final tOptions = {
         '14:30:45',
     (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.withEra):
         '14:30:45',
+    (null, DateTimeLength.long, DateTimeAlignment.column, YearStyle.noEra):
+        '14:30:45',
     (null, DateTimeLength.long, DateTimeAlignment.column, null): '14:30:45',
     (null, DateTimeLength.long, null, YearStyle.auto): '14:30:45',
     (null, DateTimeLength.long, null, YearStyle.full): '14:30:45',
     (null, DateTimeLength.long, null, YearStyle.withEra): '14:30:45',
+    (null, DateTimeLength.long, null, YearStyle.noEra): '14:30:45',
     (null, DateTimeLength.long, null, null): '14:30:45',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.auto):
         '14:30:45',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.full):
         '14:30:45',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.withEra):
+        '14:30:45',
+    (null, DateTimeLength.medium, DateTimeAlignment.auto, YearStyle.noEra):
         '14:30:45',
     (null, DateTimeLength.medium, DateTimeAlignment.auto, null): '14:30:45',
     (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.auto):
@@ -2662,16 +3362,21 @@ final tOptions = {
         '14:30:45',
     (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.withEra):
         '14:30:45',
+    (null, DateTimeLength.medium, DateTimeAlignment.column, YearStyle.noEra):
+        '14:30:45',
     (null, DateTimeLength.medium, DateTimeAlignment.column, null): '14:30:45',
     (null, DateTimeLength.medium, null, YearStyle.auto): '14:30:45',
     (null, DateTimeLength.medium, null, YearStyle.full): '14:30:45',
     (null, DateTimeLength.medium, null, YearStyle.withEra): '14:30:45',
+    (null, DateTimeLength.medium, null, YearStyle.noEra): '14:30:45',
     (null, DateTimeLength.medium, null, null): '14:30:45',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.auto):
         '14:30:45',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.full):
         '14:30:45',
     (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.withEra):
+        '14:30:45',
+    (null, DateTimeLength.short, DateTimeAlignment.auto, YearStyle.noEra):
         '14:30:45',
     (null, DateTimeLength.short, DateTimeAlignment.auto, null): '14:30:45',
     (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.auto):
@@ -2680,22 +3385,28 @@ final tOptions = {
         '14:30:45',
     (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.withEra):
         '14:30:45',
+    (null, DateTimeLength.short, DateTimeAlignment.column, YearStyle.noEra):
+        '14:30:45',
     (null, DateTimeLength.short, DateTimeAlignment.column, null): '14:30:45',
     (null, DateTimeLength.short, null, YearStyle.auto): '14:30:45',
     (null, DateTimeLength.short, null, YearStyle.full): '14:30:45',
     (null, DateTimeLength.short, null, YearStyle.withEra): '14:30:45',
+    (null, DateTimeLength.short, null, YearStyle.noEra): '14:30:45',
     (null, DateTimeLength.short, null, null): '14:30:45',
     (null, null, DateTimeAlignment.auto, YearStyle.auto): '14:30:45',
     (null, null, DateTimeAlignment.auto, YearStyle.full): '14:30:45',
     (null, null, DateTimeAlignment.auto, YearStyle.withEra): '14:30:45',
+    (null, null, DateTimeAlignment.auto, YearStyle.noEra): '14:30:45',
     (null, null, DateTimeAlignment.auto, null): '14:30:45',
     (null, null, DateTimeAlignment.column, YearStyle.auto): '14:30:45',
     (null, null, DateTimeAlignment.column, YearStyle.full): '14:30:45',
     (null, null, DateTimeAlignment.column, YearStyle.withEra): '14:30:45',
+    (null, null, DateTimeAlignment.column, YearStyle.noEra): '14:30:45',
     (null, null, DateTimeAlignment.column, null): '14:30:45',
     (null, null, null, YearStyle.auto): '14:30:45',
     (null, null, null, YearStyle.full): '14:30:45',
     (null, null, null, YearStyle.withEra): '14:30:45',
+    (null, null, null, YearStyle.noEra): '14:30:45',
     (null, null, null, null): '14:30:45',
   },
 };

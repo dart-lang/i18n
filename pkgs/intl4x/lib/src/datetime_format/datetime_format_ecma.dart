@@ -112,10 +112,12 @@ enum _MonthStyle {
 
 /// How explicitly the year is shown, beyond the formatter's base options.
 ///
-/// ICU4X disambiguates the year for [YearStyle.auto] and [YearStyle.full]:
-/// two-digit years are only used for 1950 to 2049, and the era is shown for
-/// years below 1000, including all BC years. `Intl.DateTimeFormat` options
-/// are fixed at construction, so formatters lazily build and cache a variant
+/// ICU4X disambiguates the year for [YearStyle.auto], [YearStyle.full], and
+/// [YearStyle.noEra]: two-digit years are only used for 1950 to 2049, and
+/// the era is shown for years below 1000, including all BC years, except
+/// for [YearStyle.noEra], which shows a full year without the era instead.
+/// `Intl.DateTimeFormat` options are fixed at construction, so formatters
+/// lazily build and cache a variant
 /// per value of this enum and pick one based on the year being formatted.
 enum _YearVariant {
   /// The base options, as constructed.
@@ -146,7 +148,10 @@ _YearVariant _yearVariantFor(
     // No year to disambiguate, or the era is always shown already.
     return _YearVariant.standard;
   }
-  if (year < 1000 || (endYear != null && endYear < 1000)) {
+  // `YearStyle.noEra` omits the era and falls through below, as ECMA numbers
+  // BC years without an era the same way ICU4X does - year 0 formats as "1".
+  if (yearStyle != YearStyle.noEra &&
+      (year < 1000 || (endYear != null && endYear < 1000))) {
     return _YearVariant.fullYearWithEra;
   }
   bool outsideTwoDigitRange(int year) => year < 1950 || year > 2049;
